@@ -1,0 +1,881 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:36:37 CST cmd: taskset -c 4-7 /opt/oai/k3_port/T2a/test_dfts_compare /opt/oai/openairinterface5g/cmake_targets/ran_build/build/libdfts.so /opt/oai/k3_port/T2a/libdfts_spacemit.so
+seed=0x00261114 ref=/opt/oai/openairinterface5g/cmake_targets/ran_build/build/libdfts.so new=/opt/oai/k3_port/T2a/libdfts_spacemit.so
+note numeric max_abs/mse/snr_db are reported only; no pass threshold
+CONVERT PASS domain=65536 grid_and_specials lens=23 offs=1,2,3,7
+FLAGCHECK idx=0 n=12 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=0 n=12 dir=dft amp=typical max_abs=3 mse=1.750000 snr_db=64.5219
+ERR idx=0 n=12 dir=dft amp=small max_abs=3 mse=1.041667 snr_db=20.3471
+ERR idx=0 n=12 dir=dft amp=full max_abs=4412 mse=1561684.708333 snr_db=23.4670
+TIME idx=0 n=12 dir=dft reps=51 warmup=3 ref_ns=875 new_ns=209
+ALIAS idx=0 n=12 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=0 n=12 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=0 n=12 dir=idft amp=typical max_abs=2 mse=0.708333 snr_db=68.2689
+ERR idx=0 n=12 dir=idft amp=small max_abs=2 mse=0.875000 snr_db=19.3281
+ERR idx=0 n=12 dir=idft amp=full max_abs=3708 mse=2219612.083333 snr_db=20.8660
+TIME idx=0 n=12 dir=idft reps=51 warmup=3 ref_ns=792 new_ns=209
+ALIAS idx=0 n=12 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=1 n=16 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=1 n=16 dir=dft amp=typical max_abs=3 mse=1.250000 snr_db=66.2507
+ERR idx=1 n=16 dir=dft amp=small max_abs=3 mse=1.531250 snr_db=16.7078
+ERR idx=1 n=16 dir=dft amp=full max_abs=3564 mse=1923038.000000 snr_db=21.5609
+TIME idx=1 n=16 dir=dft reps=51 warmup=3 ref_ns=959 new_ns=250
+ALIAS idx=1 n=16 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=1 n=16 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=1 n=16 dir=idft amp=typical max_abs=5 mse=1.750000 snr_db=65.1559
+ERR idx=1 n=16 dir=idft amp=small max_abs=3 mse=0.750000 snr_db=20.4007
+ERR idx=1 n=16 dir=idft amp=full max_abs=8188 mse=15113551.125000 snr_db=12.8550
+TIME idx=1 n=16 dir=idft reps=51 warmup=3 ref_ns=917 new_ns=250
+ALIAS idx=1 n=16 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=2 n=24 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=2 n=24 dir=dft amp=typical max_abs=5 mse=1.812500 snr_db=65.1844
+ERR idx=2 n=24 dir=dft amp=small max_abs=3 mse=1.562500 snr_db=17.9024
+ERR idx=2 n=24 dir=dft amp=full max_abs=18206 mse=23921355.791667 snr_db=10.8646
+TIME idx=2 n=24 dir=dft reps=51 warmup=3 ref_ns=2084 new_ns=417
+ALIAS idx=2 n=24 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=2 n=24 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=2 n=24 dir=idft amp=typical max_abs=5 mse=2.312500 snr_db=63.1655
+ERR idx=2 n=24 dir=idft amp=small max_abs=3 mse=1.395833 snr_db=16.9388
+ERR idx=2 n=24 dir=idft amp=full max_abs=11098 mse=10429639.604167 snr_db=13.0419
+TIME idx=2 n=24 dir=idft reps=51 warmup=3 ref_ns=2041 new_ns=416
+ALIAS idx=2 n=24 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=3 n=32 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=3 n=32 dir=dft amp=typical max_abs=3 mse=1.343750 snr_db=66.0607
+ERR idx=3 n=32 dir=dft amp=small max_abs=4 mse=1.625000 snr_db=17.5160
+ERR idx=3 n=32 dir=dft amp=full max_abs=8719 mse=6435533.250000 snr_db=16.1347
+TIME idx=3 n=32 dir=dft reps=51 warmup=3 ref_ns=2250 new_ns=375
+ALIAS idx=3 n=32 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=3 n=32 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=3 n=32 dir=idft amp=typical max_abs=6 mse=2.031250 snr_db=64.6779
+ERR idx=3 n=32 dir=idft amp=small max_abs=5 mse=1.781250 snr_db=17.5171
+ERR idx=3 n=32 dir=idft amp=full max_abs=12591 mse=12848696.484375 snr_db=13.1141
+TIME idx=3 n=32 dir=idft reps=51 warmup=3 ref_ns=2125 new_ns=375
+ALIAS idx=3 n=32 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=4 n=36 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=4 n=36 dir=dft amp=typical max_abs=3 mse=1.736111 snr_db=64.7867
+ERR idx=4 n=36 dir=dft amp=small max_abs=3 mse=1.291667 snr_db=18.6403
+ERR idx=4 n=36 dir=dft amp=full max_abs=16481 mse=14313861.000000 snr_db=12.3824
+TIME idx=4 n=36 dir=dft reps=51 warmup=3 ref_ns=4041 new_ns=542
+ALIAS idx=4 n=36 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=4 n=36 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=4 n=36 dir=idft amp=typical max_abs=4 mse=1.527778 snr_db=66.1277
+ERR idx=4 n=36 dir=idft amp=small max_abs=4 mse=1.583333 snr_db=18.4056
+ERR idx=4 n=36 dir=idft amp=full max_abs=8511 mse=9890256.819444 snr_db=13.5907
+TIME idx=4 n=36 dir=idft reps=51 warmup=3 ref_ns=3833 new_ns=542
+ALIAS idx=4 n=36 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=5 n=48 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=5 n=48 dir=dft amp=typical max_abs=7 mse=2.135417 snr_db=64.6195
+ERR idx=5 n=48 dir=dft amp=small max_abs=6 mse=1.885417 snr_db=17.4371
+ERR idx=5 n=48 dir=dft amp=full max_abs=10848 mse=11483037.125000 snr_db=13.6529
+TIME idx=5 n=48 dir=dft reps=51 warmup=3 ref_ns=5125 new_ns=625
+ALIAS idx=5 n=48 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=5 n=48 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=5 n=48 dir=idft amp=typical max_abs=6 mse=1.843750 snr_db=64.9115
+ERR idx=5 n=48 dir=idft amp=small max_abs=6 mse=2.093750 snr_db=16.7835
+ERR idx=5 n=48 dir=idft amp=full max_abs=14051 mse=16214846.750000 snr_db=11.8886
+TIME idx=5 n=48 dir=idft reps=51 warmup=3 ref_ns=4875 new_ns=625
+ALIAS idx=5 n=48 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=6 n=60 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=6 n=60 dir=dft amp=typical max_abs=4 mse=2.366667 snr_db=63.2884
+ERR idx=6 n=60 dir=dft amp=small max_abs=4 mse=2.058333 snr_db=16.0127
+ERR idx=6 n=60 dir=dft amp=full max_abs=8555 mse=6516397.666667 snr_db=15.9861
+TIME idx=6 n=60 dir=dft reps=51 warmup=3 ref_ns=7375 new_ns=792
+ALIAS idx=6 n=60 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=6 n=60 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=6 n=60 dir=idft amp=typical max_abs=4 mse=1.716667 snr_db=65.3111
+ERR idx=6 n=60 dir=idft amp=small max_abs=4 mse=1.741667 snr_db=17.8352
+ERR idx=6 n=60 dir=idft amp=full max_abs=11395 mse=11067336.400000 snr_db=13.4153
+TIME idx=6 n=60 dir=idft reps=51 warmup=3 ref_ns=7167 new_ns=792
+ALIAS idx=6 n=60 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=7 n=64 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=7 n=64 dir=dft amp=typical max_abs=3 mse=1.515625 snr_db=65.1106
+ERR idx=7 n=64 dir=dft amp=small max_abs=3 mse=1.273438 snr_db=18.5178
+ERR idx=7 n=64 dir=dft amp=full max_abs=27082 mse=140074749.335938 snr_db=-3.2028
+TIME idx=7 n=64 dir=dft reps=51 warmup=3 ref_ns=2500 new_ns=791
+ALIAS idx=7 n=64 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=7 n=64 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=7 n=64 dir=idft amp=typical max_abs=3 mse=1.226562 snr_db=66.1717
+ERR idx=7 n=64 dir=idft amp=small max_abs=3 mse=1.328125 snr_db=17.7934
+ERR idx=7 n=64 dir=idft amp=full max_abs=30239 mse=141215861.507812 snr_db=-3.2872
+TIME idx=7 n=64 dir=idft reps=51 warmup=3 ref_ns=2500 new_ns=792
+ALIAS idx=7 n=64 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=8 n=72 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=8 n=72 dir=dft amp=typical max_abs=5 mse=1.812500 snr_db=64.4444
+ERR idx=8 n=72 dir=dft amp=small max_abs=6 mse=2.006944 snr_db=17.1906
+ERR idx=8 n=72 dir=dft amp=full max_abs=13105 mse=13468741.180556 snr_db=12.4146
+TIME idx=8 n=72 dir=dft reps=51 warmup=3 ref_ns=9292 new_ns=958
+ALIAS idx=8 n=72 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=8 n=72 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=8 n=72 dir=idft amp=typical max_abs=6 mse=2.152778 snr_db=63.9939
+ERR idx=8 n=72 dir=idft amp=small max_abs=5 mse=1.722222 snr_db=17.9526
+ERR idx=8 n=72 dir=idft amp=full max_abs=14062 mse=8119836.923611 snr_db=14.9536
+TIME idx=8 n=72 dir=idft reps=51 warmup=3 ref_ns=8833 new_ns=958
+ALIAS idx=8 n=72 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=9 n=96 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=9 n=96 dir=dft amp=typical max_abs=8 mse=2.375000 snr_db=63.3961
+ERR idx=9 n=96 dir=dft amp=small max_abs=7 mse=2.208333 snr_db=16.1426
+ERR idx=9 n=96 dir=dft amp=full max_abs=17219 mse=16165337.322917 snr_db=11.5572
+TIME idx=9 n=96 dir=dft reps=51 warmup=3 ref_ns=11250 new_ns=1084
+ALIAS idx=9 n=96 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=9 n=96 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=9 n=96 dir=idft amp=typical max_abs=8 mse=2.401042 snr_db=63.5237
+ERR idx=9 n=96 dir=idft amp=small max_abs=7 mse=2.161458 snr_db=16.7132
+ERR idx=9 n=96 dir=idft amp=full max_abs=16775 mse=16063393.979167 snr_db=11.7752
+TIME idx=9 n=96 dir=idft reps=51 warmup=3 ref_ns=10750 new_ns=1084
+ALIAS idx=9 n=96 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=10 n=108 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=10 n=108 dir=dft amp=typical max_abs=5 mse=2.500000 snr_db=63.7185
+ERR idx=10 n=108 dir=dft amp=small max_abs=7 mse=2.263889 snr_db=15.9487
+ERR idx=10 n=108 dir=dft amp=full max_abs=12242 mse=16059710.208333 snr_db=11.9671
+TIME idx=10 n=108 dir=dft reps=51 warmup=3 ref_ns=16500 new_ns=1333
+ALIAS idx=10 n=108 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=10 n=108 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=10 n=108 dir=idft amp=typical max_abs=7 mse=2.287037 snr_db=64.1194
+ERR idx=10 n=108 dir=idft amp=small max_abs=5 mse=1.861111 snr_db=17.3904
+ERR idx=10 n=108 dir=idft amp=full max_abs=10171 mse=11076218.138889 snr_db=13.0778
+TIME idx=10 n=108 dir=idft reps=51 warmup=3 ref_ns=15500 new_ns=1333
+ALIAS idx=10 n=108 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=11 n=120 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=11 n=120 dir=dft amp=typical max_abs=8 mse=2.604167 snr_db=63.3804
+ERR idx=11 n=120 dir=dft amp=small max_abs=6 mse=2.670833 snr_db=15.0490
+ERR idx=11 n=120 dir=dft amp=full max_abs=13405 mse=12442448.154167 snr_db=12.8936
+TIME idx=11 n=120 dir=dft reps=51 warmup=3 ref_ns=17125 new_ns=1459
+ALIAS idx=11 n=120 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=11 n=120 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=11 n=120 dir=idft amp=typical max_abs=7 mse=2.537500 snr_db=63.2282
+ERR idx=11 n=120 dir=idft amp=small max_abs=5 mse=2.125000 snr_db=16.1696
+ERR idx=11 n=120 dir=idft amp=full max_abs=12624 mse=7272710.283333 snr_db=14.9455
+TIME idx=11 n=120 dir=idft reps=51 warmup=3 ref_ns=16208 new_ns=1459
+ALIAS idx=11 n=120 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=12 n=128 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=12 n=128 dir=dft amp=typical max_abs=4 mse=1.769531 snr_db=64.9756
+ERR idx=12 n=128 dir=dft amp=small max_abs=3 mse=1.355469 snr_db=18.2805
+ERR idx=12 n=128 dir=dft amp=full max_abs=28285 mse=118114298.183594 snr_db=-2.5138
+TIME idx=12 n=128 dir=dft reps=51 warmup=3 ref_ns=6292 new_ns=1708
+ALIAS idx=12 n=128 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=12 n=128 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=12 n=128 dir=idft amp=typical max_abs=3 mse=1.515625 snr_db=65.6050
+ERR idx=12 n=128 dir=idft amp=small max_abs=4 mse=1.570312 snr_db=17.8070
+ERR idx=12 n=128 dir=idft amp=full max_abs=25225 mse=121953427.636719 snr_db=-2.4515
+TIME idx=12 n=128 dir=idft reps=51 warmup=3 ref_ns=6333 new_ns=1750
+ALIAS idx=12 n=128 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=13 n=144 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=13 n=144 dir=dft amp=typical max_abs=10 mse=2.524306 snr_db=63.6235
+ERR idx=13 n=144 dir=dft amp=small max_abs=9 mse=2.256944 snr_db=16.4869
+ERR idx=13 n=144 dir=dft amp=full max_abs=23989 mse=21434316.274306 snr_db=10.2456
+TIME idx=13 n=144 dir=dft reps=51 warmup=3 ref_ns=21000 new_ns=2083
+ALIAS idx=13 n=144 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=13 n=144 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=13 n=144 dir=idft amp=typical max_abs=10 mse=2.552083 snr_db=63.0375
+ERR idx=13 n=144 dir=idft amp=small max_abs=9 mse=2.579861 snr_db=15.4171
+ERR idx=13 n=144 dir=idft amp=full max_abs=12825 mse=13947427.288194 snr_db=12.5913
+TIME idx=13 n=144 dir=idft reps=51 warmup=3 ref_ns=20208 new_ns=2041
+ALIAS idx=13 n=144 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=14 n=180 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=14 n=180 dir=dft amp=typical max_abs=6 mse=2.616667 snr_db=63.1299
+ERR idx=14 n=180 dir=dft amp=small max_abs=8 mse=2.783333 snr_db=15.4696
+ERR idx=14 n=180 dir=dft amp=full max_abs=12819 mse=14961215.888889 snr_db=12.2833
+TIME idx=14 n=180 dir=dft reps=51 warmup=3 ref_ns=29500 new_ns=2333
+ALIAS idx=14 n=180 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=14 n=180 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=14 n=180 dir=idft amp=typical max_abs=7 mse=2.747222 snr_db=63.1816
+ERR idx=14 n=180 dir=idft amp=small max_abs=8 mse=2.508333 snr_db=15.5213
+ERR idx=14 n=180 dir=idft amp=full max_abs=44797 mse=22064257.752778 snr_db=10.4674
+TIME idx=14 n=180 dir=idft reps=51 warmup=3 ref_ns=28083 new_ns=2375
+ALIAS idx=14 n=180 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=15 n=192 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=15 n=192 dir=dft amp=typical max_abs=4 mse=2.057292 snr_db=64.1048
+ERR idx=15 n=192 dir=dft amp=small max_abs=4 mse=1.848958 snr_db=16.9980
+ERR idx=15 n=192 dir=dft amp=full max_abs=31314 mse=149586666.372396 snr_db=-3.1381
+TIME idx=15 n=192 dir=dft reps=51 warmup=3 ref_ns=15333 new_ns=2125
+ALIAS idx=15 n=192 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=15 n=192 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=15 n=192 dir=idft amp=typical max_abs=5 mse=2.015625 snr_db=64.5516
+ERR idx=15 n=192 dir=idft amp=small max_abs=4 mse=1.796875 snr_db=17.3502
+ERR idx=15 n=192 dir=idft amp=full max_abs=27977 mse=141896392.388021 snr_db=-3.1088
+TIME idx=15 n=192 dir=idft reps=51 warmup=3 ref_ns=15042 new_ns=2167
+ALIAS idx=15 n=192 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=16 n=216 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=16 n=216 dir=dft amp=typical max_abs=7 mse=2.337963 snr_db=63.8577
+ERR idx=16 n=216 dir=dft amp=small max_abs=6 mse=2.196759 snr_db=16.2194
+ERR idx=16 n=216 dir=dft amp=full max_abs=15656 mse=17061924.034722 snr_db=11.5106
+TIME idx=16 n=216 dir=dft reps=51 warmup=3 ref_ns=36875 new_ns=3125
+ALIAS idx=16 n=216 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=16 n=216 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=16 n=216 dir=idft amp=typical max_abs=8 mse=2.641204 snr_db=63.0652
+ERR idx=16 n=216 dir=idft amp=small max_abs=8 mse=2.662037 snr_db=15.5347
+ERR idx=16 n=216 dir=idft amp=full max_abs=13490 mse=16019801.284722 snr_db=11.7298
+TIME idx=16 n=216 dir=idft reps=51 warmup=3 ref_ns=35000 new_ns=3084
+ALIAS idx=16 n=216 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=17 n=240 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=17 n=240 dir=dft amp=typical max_abs=13 mse=2.795833 snr_db=62.9564
+ERR idx=17 n=240 dir=dft amp=small max_abs=11 mse=2.858333 snr_db=15.2191
+ERR idx=17 n=240 dir=dft amp=full max_abs=14942 mse=14941079.972917 snr_db=12.0912
+TIME idx=17 n=240 dir=dft reps=51 warmup=3 ref_ns=38000 new_ns=2750
+ALIAS idx=17 n=240 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=17 n=240 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=17 n=240 dir=idft amp=typical max_abs=12 mse=2.975000 snr_db=62.5831
+ERR idx=17 n=240 dir=idft amp=small max_abs=12 mse=2.652083 snr_db=15.4769
+ERR idx=17 n=240 dir=idft amp=full max_abs=56624 mse=23356130.533333 snr_db=10.2344
+TIME idx=17 n=240 dir=idft reps=51 warmup=3 ref_ns=36542 new_ns=2709
+ALIAS idx=17 n=240 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=18 n=256 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=18 n=256 dir=dft amp=typical max_abs=4 mse=1.886719 snr_db=64.7551
+ERR idx=18 n=256 dir=dft amp=small max_abs=4 mse=1.792969 snr_db=17.1328
+ERR idx=18 n=256 dir=dft amp=full max_abs=29592 mse=138307698.869141 snr_db=-2.7970
+TIME idx=18 n=256 dir=dft reps=51 warmup=3 ref_ns=16042 new_ns=2959
+ALIAS idx=18 n=256 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=18 n=256 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=18 n=256 dir=idft amp=typical max_abs=4 mse=1.628906 snr_db=65.5469
+ERR idx=18 n=256 dir=idft amp=small max_abs=4 mse=1.521484 snr_db=17.6393
+ERR idx=18 n=256 dir=idft amp=full max_abs=32026 mse=140647377.783203 snr_db=-3.0106
+TIME idx=18 n=256 dir=idft reps=51 warmup=3 ref_ns=16041 new_ns=2958
+ALIAS idx=18 n=256 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=19 n=288 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=19 n=288 dir=dft amp=typical max_abs=12 mse=2.789931 snr_db=62.8798
+ERR idx=19 n=288 dir=dft amp=small max_abs=14 mse=2.993056 snr_db=15.0123
+ERR idx=19 n=288 dir=dft amp=full max_abs=14725 mse=14175213.857639 snr_db=12.2180
+TIME idx=19 n=288 dir=dft reps=51 warmup=3 ref_ns=45458 new_ns=4167
+ALIAS idx=19 n=288 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=19 n=288 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=19 n=288 dir=idft amp=typical max_abs=13 mse=2.822917 snr_db=62.9730
+ERR idx=19 n=288 dir=idft amp=small max_abs=13 mse=2.690972 snr_db=15.1120
+ERR idx=19 n=288 dir=idft amp=full max_abs=12833 mse=17001472.321181 snr_db=11.5761
+TIME idx=19 n=288 dir=idft reps=51 warmup=3 ref_ns=42917 new_ns=4208
+ALIAS idx=19 n=288 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=20 n=300 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=20 n=300 dir=dft amp=typical max_abs=11 mse=3.238333 snr_db=62.3796
+ERR idx=20 n=300 dir=dft amp=small max_abs=10 mse=3.156667 snr_db=14.8261
+ERR idx=20 n=300 dir=dft amp=full max_abs=32463 mse=23706933.428333 snr_db=9.8691
+TIME idx=20 n=300 dir=dft reps=51 warmup=3 ref_ns=53167 new_ns=3709
+ALIAS idx=20 n=300 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=20 n=300 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=20 n=300 dir=idft amp=typical max_abs=11 mse=2.936667 snr_db=62.8338
+ERR idx=20 n=300 dir=idft amp=small max_abs=10 mse=3.173333 snr_db=14.8281
+ERR idx=20 n=300 dir=idft amp=full max_abs=65535 mse=19234965.433333 snr_db=11.0641
+TIME idx=20 n=300 dir=idft reps=51 warmup=3 ref_ns=50708 new_ns=3750
+ALIAS idx=20 n=300 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=21 n=324 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=21 n=324 dir=dft amp=typical max_abs=8 mse=2.966049 snr_db=62.7623
+ERR idx=21 n=324 dir=dft amp=small max_abs=9 mse=2.780864 snr_db=15.2581
+ERR idx=21 n=324 dir=dft amp=full max_abs=17005 mse=21310352.270062 snr_db=10.2715
+TIME idx=21 n=324 dir=dft reps=51 warmup=3 ref_ns=62583 new_ns=4583
+ALIAS idx=21 n=324 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=21 n=324 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=21 n=324 dir=idft amp=typical max_abs=9 mse=2.822531 snr_db=62.9614
+ERR idx=21 n=324 dir=idft amp=small max_abs=10 mse=2.785494 snr_db=15.2809
+ERR idx=21 n=324 dir=idft amp=full max_abs=17520 mse=18754242.990741 snr_db=10.7157
+TIME idx=21 n=324 dir=idft reps=51 warmup=3 ref_ns=59000 new_ns=4541
+ALIAS idx=21 n=324 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=22 n=360 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=22 n=360 dir=dft amp=typical max_abs=10 mse=3.158333 snr_db=62.0968
+ERR idx=22 n=360 dir=dft amp=small max_abs=10 mse=2.977778 snr_db=15.0805
+ERR idx=22 n=360 dir=dft amp=full max_abs=55864 mse=26563489.397222 snr_db=9.4878
+TIME idx=22 n=360 dir=dft reps=51 warmup=3 ref_ns=66083 new_ns=5291
+ALIAS idx=22 n=360 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=22 n=360 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=22 n=360 dir=idft amp=typical max_abs=9 mse=2.959722 snr_db=62.5087
+ERR idx=22 n=360 dir=idft amp=small max_abs=10 mse=3.318056 snr_db=14.8907
+ERR idx=22 n=360 dir=idft amp=full max_abs=65535 mse=21504425.034722 snr_db=10.3031
+TIME idx=22 n=360 dir=idft reps=51 warmup=3 ref_ns=63542 new_ns=5209
+ALIAS idx=22 n=360 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=23 n=384 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=23 n=384 dir=dft amp=typical max_abs=5 mse=2.285156 snr_db=63.8407
+ERR idx=23 n=384 dir=dft amp=small max_abs=4 mse=1.944010 snr_db=16.4557
+ERR idx=23 n=384 dir=dft amp=full max_abs=36979 mse=141167201.200521 snr_db=-3.2456
+TIME idx=23 n=384 dir=dft reps=51 warmup=3 ref_ns=34417 new_ns=4375
+ALIAS idx=23 n=384 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=23 n=384 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=23 n=384 dir=idft amp=typical max_abs=5 mse=2.337240 snr_db=63.5838
+ERR idx=23 n=384 dir=idft amp=small max_abs=5 mse=1.919271 snr_db=16.5716
+ERR idx=23 n=384 dir=idft amp=full max_abs=35639 mse=156582898.016927 snr_db=-3.4555
+TIME idx=23 n=384 dir=idft reps=51 warmup=3 ref_ns=33875 new_ns=4458
+ALIAS idx=23 n=384 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=24 n=432 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=24 n=432 dir=dft amp=typical max_abs=16 mse=3.091435 snr_db=62.5400
+ERR idx=24 n=432 dir=dft amp=small max_abs=16 mse=3.226852 snr_db=14.6213
+ERR idx=24 n=432 dir=dft amp=full max_abs=20531 mse=18783473.636574 snr_db=10.7277
+TIME idx=24 n=432 dir=dft reps=51 warmup=3 ref_ns=80375 new_ns=6417
+ALIAS idx=24 n=432 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=24 n=432 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=24 n=432 dir=idft amp=typical max_abs=17 mse=3.234954 snr_db=62.5487
+ERR idx=24 n=432 dir=idft amp=small max_abs=17 mse=3.248843 snr_db=14.5991
+ERR idx=24 n=432 dir=idft amp=full max_abs=17798 mse=21590879.682870 snr_db=10.2677
+TIME idx=24 n=432 dir=idft reps=51 warmup=3 ref_ns=77417 new_ns=6458
+ALIAS idx=24 n=432 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=25 n=480 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=25 n=480 dir=dft amp=typical max_abs=17 mse=3.282292 snr_db=62.2771
+ERR idx=25 n=480 dir=dft amp=small max_abs=16 mse=2.887500 snr_db=15.1414
+ERR idx=25 n=480 dir=dft amp=full max_abs=13583 mse=14894120.501042 snr_db=12.0212
+TIME idx=25 n=480 dir=dft reps=51 warmup=3 ref_ns=80625 new_ns=6791
+ALIAS idx=25 n=480 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=25 n=480 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=25 n=480 dir=idft amp=typical max_abs=17 mse=3.436458 snr_db=62.2678
+ERR idx=25 n=480 dir=idft amp=small max_abs=17 mse=3.184375 snr_db=14.7134
+ERR idx=25 n=480 dir=idft amp=full max_abs=17940 mse=19849687.158333 snr_db=10.7472
+TIME idx=25 n=480 dir=idft reps=51 warmup=3 ref_ns=79000 new_ns=6833
+ALIAS idx=25 n=480 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=26 n=512 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=26 n=512 dir=dft amp=typical max_abs=5 mse=2.131836 snr_db=64.1728
+ERR idx=26 n=512 dir=dft amp=small max_abs=4 mse=1.727539 snr_db=17.0556
+ERR idx=26 n=512 dir=dft amp=full max_abs=33864 mse=147209432.819336 snr_db=-3.4052
+TIME idx=26 n=512 dir=dft reps=51 warmup=3 ref_ns=38041 new_ns=6459
+ALIAS idx=26 n=512 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=26 n=512 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=26 n=512 dir=idft amp=typical max_abs=5 mse=2.005859 snr_db=64.4648
+ERR idx=26 n=512 dir=idft amp=small max_abs=5 mse=1.777344 snr_db=17.2780
+ERR idx=26 n=512 dir=idft amp=full max_abs=36705 mse=153199057.505859 snr_db=-3.6110
+TIME idx=26 n=512 dir=idft reps=51 warmup=3 ref_ns=38042 new_ns=6458
+ALIAS idx=26 n=512 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=27 n=540 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=27 n=540 dir=dft amp=typical max_abs=12 mse=3.166667 snr_db=62.3077
+ERR idx=27 n=540 dir=dft amp=small max_abs=11 mse=3.091667 snr_db=14.9692
+ERR idx=27 n=540 dir=dft amp=full max_abs=15525 mse=18818675.176852 snr_db=10.7245
+TIME idx=27 n=540 dir=dft reps=51 warmup=3 ref_ns=110750 new_ns=8292
+ALIAS idx=27 n=540 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=27 n=540 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=27 n=540 dir=idft amp=typical max_abs=12 mse=3.182407 snr_db=62.1298
+ERR idx=27 n=540 dir=idft amp=small max_abs=12 mse=3.131481 snr_db=14.7890
+ERR idx=27 n=540 dir=idft amp=full max_abs=16419 mse=22503913.629630 snr_db=10.0435
+TIME idx=27 n=540 dir=idft reps=51 warmup=3 ref_ns=106250 new_ns=8292
+ALIAS idx=27 n=540 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=28 n=576 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=28 n=576 dir=dft amp=typical max_abs=7 mse=2.657986 snr_db=63.1446
+ERR idx=28 n=576 dir=dft amp=small max_abs=5 mse=2.399306 snr_db=15.9503
+ERR idx=28 n=576 dir=dft amp=full max_abs=41582 mse=152112282.368924 snr_db=-3.3464
+TIME idx=28 n=576 dir=dft reps=51 warmup=3 ref_ns=68667 new_ns=8000
+ALIAS idx=28 n=576 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=28 n=576 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=28 n=576 dir=idft amp=typical max_abs=6 mse=2.645833 snr_db=63.0860
+ERR idx=28 n=576 dir=idft amp=small max_abs=5 mse=2.547743 snr_db=15.5460
+ERR idx=28 n=576 dir=idft amp=full max_abs=34080 mse=153841868.827257 snr_db=-3.4184
+TIME idx=28 n=576 dir=idft reps=51 warmup=3 ref_ns=67125 new_ns=7958
+ALIAS idx=28 n=576 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=29 n=600 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=29 n=600 dir=dft amp=typical max_abs=12 mse=3.634167 snr_db=61.8621
+ERR idx=29 n=600 dir=dft amp=small max_abs=12 mse=3.480000 snr_db=14.2983
+ERR idx=29 n=600 dir=dft amp=full max_abs=14847 mse=21433449.857500 snr_db=10.3114
+TIME idx=29 n=600 dir=dft reps=51 warmup=3 ref_ns=117917 new_ns=9250
+ALIAS idx=29 n=600 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=29 n=600 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=29 n=600 dir=idft amp=typical max_abs=14 mse=3.835833 snr_db=61.2825
+ERR idx=29 n=600 dir=idft amp=small max_abs=14 mse=3.514167 snr_db=14.1009
+ERR idx=29 n=600 dir=idft amp=full max_abs=63210 mse=23235136.192500 snr_db=10.0230
+TIME idx=29 n=600 dir=idft reps=51 warmup=3 ref_ns=114917 new_ns=9250
+ALIAS idx=29 n=600 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=30 n=648 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=30 n=648 dir=dft amp=typical max_abs=15 mse=3.238426 snr_db=62.2371
+ERR idx=30 n=648 dir=dft amp=small max_abs=12 mse=3.170525 snr_db=14.7488
+ERR idx=30 n=648 dir=dft amp=full max_abs=21073 mse=22871083.591049 snr_db=9.8003
+TIME idx=30 n=648 dir=dft reps=51 warmup=3 ref_ns=137333 new_ns=9667
+ALIAS idx=30 n=648 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=30 n=648 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=30 n=648 dir=idft amp=typical max_abs=13 mse=3.217593 snr_db=62.6162
+ERR idx=30 n=648 dir=idft amp=small max_abs=12 mse=3.091821 snr_db=14.9009
+ERR idx=30 n=648 dir=idft amp=full max_abs=22308 mse=17795303.264660 snr_db=11.1523
+TIME idx=30 n=648 dir=idft reps=51 warmup=3 ref_ns=129625 new_ns=9708
+ALIAS idx=30 n=648 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=31 n=720 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=31 n=720 dir=dft amp=typical max_abs=21 mse=3.573611 snr_db=61.9431
+ERR idx=31 n=720 dir=dft amp=small max_abs=18 mse=3.373611 snr_db=14.4778
+ERR idx=31 n=720 dir=dft amp=full max_abs=65535 mse=30244509.522917 snr_db=8.7207
+TIME idx=31 n=720 dir=dft reps=51 warmup=3 ref_ns=144125 new_ns=10209
+ALIAS idx=31 n=720 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=31 n=720 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=31 n=720 dir=idft amp=typical max_abs=23 mse=3.693750 snr_db=61.7727
+ERR idx=31 n=720 dir=idft amp=small max_abs=21 mse=3.600694 snr_db=14.1394
+ERR idx=31 n=720 dir=idft amp=full max_abs=17954 mse=22139830.406250 snr_db=9.9917
+TIME idx=31 n=720 dir=idft reps=51 warmup=3 ref_ns=139583 new_ns=10208
+ALIAS idx=31 n=720 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=32 n=768 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=32 n=768 dir=dft amp=typical max_abs=5 mse=2.429688 snr_db=63.7637
+ERR idx=32 n=768 dir=dft amp=small max_abs=4 mse=2.180990 snr_db=16.3372
+ERR idx=32 n=768 dir=dft amp=full max_abs=32050 mse=144360768.856771 snr_db=-3.0541
+TIME idx=32 n=768 dir=dft reps=51 warmup=3 ref_ns=76209 new_ns=9958
+ALIAS idx=32 n=768 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=32 n=768 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=32 n=768 dir=idft amp=typical max_abs=6 mse=2.528646 snr_db=63.4699
+ERR idx=32 n=768 dir=idft amp=small max_abs=4 mse=2.148438 snr_db=16.4184
+ERR idx=32 n=768 dir=idft amp=full max_abs=32074 mse=147251305.585286 snr_db=-3.1347
+TIME idx=32 n=768 dir=idft reps=51 warmup=3 ref_ns=75125 new_ns=10041
+ALIAS idx=32 n=768 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=33 n=864 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=33 n=864 dir=dft amp=typical max_abs=25 mse=3.618056 snr_db=61.7843
+ERR idx=33 n=864 dir=dft amp=small max_abs=23 mse=3.513310 snr_db=14.2322
+ERR idx=33 n=864 dir=dft amp=full max_abs=18115 mse=21572471.587384 snr_db=10.0320
+TIME idx=33 n=864 dir=dft reps=51 warmup=3 ref_ns=170833 new_ns=13333
+ALIAS idx=33 n=864 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=33 n=864 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=33 n=864 dir=idft amp=typical max_abs=23 mse=3.454861 snr_db=62.1944
+ERR idx=33 n=864 dir=idft amp=small max_abs=23 mse=3.519676 snr_db=14.1806
+ERR idx=33 n=864 dir=idft amp=full max_abs=19086 mse=24024474.993056 snr_db=9.5309
+TIME idx=33 n=864 dir=idft reps=51 warmup=3 ref_ns=161917 new_ns=13291
+ALIAS idx=33 n=864 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=34 n=900 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=34 n=900 dir=dft amp=typical max_abs=15 mse=3.675556 snr_db=61.8048
+ERR idx=34 n=900 dir=dft amp=small max_abs=15 mse=3.595000 snr_db=14.2709
+ERR idx=34 n=900 dir=dft amp=full max_abs=35909 mse=23266992.732778 snr_db=9.8279
+TIME idx=34 n=900 dir=dft reps=51 warmup=3 ref_ns=196375 new_ns=15292
+ALIAS idx=34 n=900 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=34 n=900 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=34 n=900 dir=idft amp=typical max_abs=14 mse=3.587222 snr_db=61.9313
+ERR idx=34 n=900 dir=idft amp=small max_abs=15 mse=3.489444 snr_db=14.3650
+ERR idx=34 n=900 dir=idft amp=full max_abs=36113 mse=26000933.190000 snr_db=9.4056
+TIME idx=34 n=900 dir=idft reps=51 warmup=3 ref_ns=187750 new_ns=15292
+ALIAS idx=34 n=900 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=35 n=960 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=35 n=960 dir=dft amp=typical max_abs=6 mse=2.953125 snr_db=62.7187
+ERR idx=35 n=960 dir=dft amp=small max_abs=6 mse=2.842188 snr_db=15.1642
+ERR idx=35 n=960 dir=dft amp=full max_abs=46164 mse=139894040.290104 snr_db=-2.9347
+TIME idx=35 n=960 dir=dft reps=51 warmup=3 ref_ns=126584 new_ns=13458
+ALIAS idx=35 n=960 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=35 n=960 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=35 n=960 dir=idft amp=typical max_abs=7 mse=3.255729 snr_db=62.4376
+ERR idx=35 n=960 dir=idft amp=small max_abs=6 mse=2.871354 snr_db=15.1639
+ERR idx=35 n=960 dir=idft amp=full max_abs=33417 mse=151919959.344792 snr_db=-3.3371
+TIME idx=35 n=960 dir=idft reps=51 warmup=3 ref_ns=126375 new_ns=13459
+ALIAS idx=35 n=960 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=36 n=972 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=36 n=972 dir=dft amp=typical max_abs=15 mse=3.616770 snr_db=61.9245
+ERR idx=36 n=972 dir=dft amp=small max_abs=15 mse=3.420782 snr_db=14.4578
+ERR idx=36 n=972 dir=dft amp=full max_abs=22049 mse=24395727.785494 snr_db=9.6102
+TIME idx=36 n=972 dir=dft reps=51 warmup=3 ref_ns=226750 new_ns=14541
+ALIAS idx=36 n=972 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=36 n=972 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=36 n=972 dir=idft amp=typical max_abs=17 mse=3.419239 snr_db=62.0863
+ERR idx=36 n=972 dir=idft amp=small max_abs=16 mse=3.491770 snr_db=14.3920
+ERR idx=36 n=972 dir=idft amp=full max_abs=18737 mse=21513371.272119 snr_db=10.1593
+TIME idx=36 n=972 dir=idft reps=51 warmup=3 ref_ns=214458 new_ns=14500
+ALIAS idx=36 n=972 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=37 n=1024 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=37 n=1024 dir=dft amp=typical max_abs=5 mse=2.199219 snr_db=63.9958
+ERR idx=37 n=1024 dir=dft amp=small max_abs=5 mse=1.799805 snr_db=17.0015
+ERR idx=37 n=1024 dir=dft amp=full max_abs=32961 mse=148927790.890625 snr_db=-3.4117
+TIME idx=37 n=1024 dir=dft reps=51 warmup=3 ref_ns=88667 new_ns=13917
+ALIAS idx=37 n=1024 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=37 n=1024 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=37 n=1024 dir=idft amp=typical max_abs=5 mse=2.352539 snr_db=63.8594
+ERR idx=37 n=1024 dir=idft amp=small max_abs=5 mse=1.966309 snr_db=16.8127
+ERR idx=37 n=1024 dir=idft amp=full max_abs=43494 mse=151437985.083008 snr_db=-3.4509
+TIME idx=37 n=1024 dir=idft reps=51 warmup=3 ref_ns=88708 new_ns=13875
+ALIAS idx=37 n=1024 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=38 n=1080 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=38 n=1080 dir=dft amp=typical max_abs=17 mse=3.697222 snr_db=61.8053
+ERR idx=38 n=1080 dir=dft amp=small max_abs=16 mse=3.387963 snr_db=14.4396
+ERR idx=38 n=1080 dir=dft amp=full max_abs=56127 mse=24040816.058333 snr_db=9.6927
+TIME idx=38 n=1080 dir=dft reps=21 warmup=3 ref_ns=242625 new_ns=17291
+ALIAS idx=38 n=1080 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=38 n=1080 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=38 n=1080 dir=idft amp=typical max_abs=17 mse=3.650463 snr_db=61.9206
+ERR idx=38 n=1080 dir=idft amp=small max_abs=16 mse=3.450926 snr_db=14.3657
+ERR idx=38 n=1080 dir=idft amp=full max_abs=15339 mse=21055860.315278 snr_db=10.3135
+TIME idx=38 n=1080 dir=idft reps=21 warmup=3 ref_ns=228292 new_ns=17166
+ALIAS idx=38 n=1080 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=39 n=1152 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=39 n=1152 dir=dft amp=typical max_abs=6 mse=2.749132 snr_db=63.0290
+ERR idx=39 n=1152 dir=dft amp=small max_abs=7 mse=2.514757 snr_db=15.5487
+ERR idx=39 n=1152 dir=dft amp=full max_abs=33876 mse=136934353.771701 snr_db=-3.0597
+TIME idx=39 n=1152 dir=dft reps=21 warmup=3 ref_ns=149583 new_ns=17250
+ALIAS idx=39 n=1152 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=39 n=1152 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=39 n=1152 dir=idft amp=typical max_abs=6 mse=2.888021 snr_db=62.8769
+ERR idx=39 n=1152 dir=idft amp=small max_abs=5 mse=2.500000 snr_db=15.6394
+ERR idx=39 n=1152 dir=idft amp=full max_abs=37490 mse=139279191.385417 snr_db=-3.1148
+TIME idx=39 n=1152 dir=idft reps=21 warmup=3 ref_ns=146458 new_ns=17291
+ALIAS idx=39 n=1152 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=40 n=1200 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=40 n=1200 dir=dft amp=typical max_abs=26 mse=4.012500 snr_db=61.4068
+ERR idx=40 n=1200 dir=dft amp=small max_abs=27 mse=4.021667 snr_db=13.7682
+ERR idx=40 n=1200 dir=dft amp=full max_abs=34371 mse=22883476.697083 snr_db=9.9978
+TIME idx=40 n=1200 dir=dft reps=21 warmup=3 ref_ns=253458 new_ns=20166
+ALIAS idx=40 n=1200 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=40 n=1200 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=40 n=1200 dir=idft amp=typical max_abs=27 mse=4.148333 snr_db=61.2811
+ERR idx=40 n=1200 dir=idft amp=small max_abs=27 mse=3.853333 snr_db=13.9348
+ERR idx=40 n=1200 dir=idft amp=full max_abs=49569 mse=26829281.619583 snr_db=9.2917
+TIME idx=40 n=1200 dir=idft reps=21 warmup=3 ref_ns=245583 new_ns=20167
+ALIAS idx=40 n=1200 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=41 n=1296 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=41 n=1296 dir=dft amp=typical max_abs=27 mse=3.788194 snr_db=61.6739
+ERR idx=41 n=1296 dir=dft amp=small max_abs=29 mse=3.700231 snr_db=14.1121
+ERR idx=41 n=1296 dir=dft amp=full max_abs=22679 mse=22425447.903164 snr_db=9.7697
+TIME idx=41 n=1296 dir=dft reps=21 warmup=3 ref_ns=295250 new_ns=20666
+ALIAS idx=41 n=1296 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=41 n=1296 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=41 n=1296 dir=idft amp=typical max_abs=26 mse=3.865741 snr_db=61.6985
+ERR idx=41 n=1296 dir=idft amp=small max_abs=28 mse=3.667438 snr_db=13.9408
+ERR idx=41 n=1296 dir=idft amp=full max_abs=18084 mse=25134951.280093 snr_db=9.3472
+TIME idx=41 n=1296 dir=idft reps=21 warmup=3 ref_ns=284000 new_ns=20583
+ALIAS idx=41 n=1296 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=42 n=1440 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=42 n=1440 dir=dft amp=typical max_abs=30 mse=3.954861 snr_db=61.4510
+ERR idx=42 n=1440 dir=dft amp=small max_abs=30 mse=3.808681 snr_db=14.0007
+ERR idx=42 n=1440 dir=dft amp=full max_abs=18761 mse=24710633.584722 snr_db=9.4508
+TIME idx=42 n=1440 dir=dft reps=21 warmup=3 ref_ns=303875 new_ns=22167
+ALIAS idx=42 n=1440 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=42 n=1440 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=42 n=1440 dir=idft amp=typical max_abs=27 mse=3.901042 snr_db=61.5938
+ERR idx=42 n=1440 dir=idft amp=small max_abs=29 mse=3.834028 snr_db=13.9727
+ERR idx=42 n=1440 dir=idft amp=full max_abs=16612 mse=20105834.890625 snr_db=10.3613
+TIME idx=42 n=1440 dir=idft reps=21 warmup=3 ref_ns=292292 new_ns=22167
+ALIAS idx=42 n=1440 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=43 n=1500 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=43 n=1500 dir=dft amp=typical max_abs=20 mse=4.339667 snr_db=61.0624
+ERR idx=43 n=1500 dir=dft amp=small max_abs=19 mse=4.303000 snr_db=13.5368
+ERR idx=43 n=1500 dir=dft amp=full max_abs=65535 mse=29993722.652667 snr_db=8.8807
+TIME idx=43 n=1500 dir=dft reps=21 warmup=3 ref_ns=339417 new_ns=26167
+ALIAS idx=43 n=1500 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=43 n=1500 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=43 n=1500 dir=idft amp=typical max_abs=20 mse=4.176333 snr_db=61.2993
+ERR idx=43 n=1500 dir=idft amp=small max_abs=20 mse=4.222000 snr_db=13.4835
+ERR idx=43 n=1500 dir=idft amp=full max_abs=30269 mse=28685679.650000 snr_db=8.9791
+TIME idx=43 n=1500 dir=idft reps=21 warmup=3 ref_ns=332542 new_ns=26125
+ALIAS idx=43 n=1500 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=44 n=1536 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=44 n=1536 dir=dft amp=typical max_abs=7 mse=2.611654 snr_db=63.2145
+ERR idx=44 n=1536 dir=dft amp=small max_abs=6 mse=2.321615 snr_db=16.1018
+ERR idx=44 n=1536 dir=dft amp=full max_abs=36401 mse=140592191.387695 snr_db=-3.0364
+TIME idx=44 n=1536 dir=dft reps=21 warmup=3 ref_ns=168166 new_ns=25209
+ALIAS idx=44 n=1536 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=44 n=1536 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=44 n=1536 dir=idft amp=typical max_abs=6 mse=2.640951 snr_db=63.2229
+ERR idx=44 n=1536 dir=idft amp=small max_abs=6 mse=2.319987 snr_db=16.1138
+ERR idx=44 n=1536 dir=idft amp=full max_abs=34449 mse=144490462.479818 snr_db=-3.1601
+TIME idx=44 n=1536 dir=idft reps=21 warmup=3 ref_ns=165125 new_ns=25166
+ALIAS idx=44 n=1536 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=45 n=1620 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=45 n=1620 dir=dft amp=typical max_abs=22 mse=3.798457 snr_db=61.6660
+ERR idx=45 n=1620 dir=dft amp=small max_abs=20 mse=3.709568 snr_db=14.1060
+ERR idx=45 n=1620 dir=dft amp=full max_abs=54521 mse=21414786.714815 snr_db=10.0747
+TIME idx=45 n=1620 dir=dft reps=21 warmup=3 ref_ns=393625 new_ns=26750
+ALIAS idx=45 n=1620 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=45 n=1620 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=45 n=1620 dir=idft amp=typical max_abs=21 mse=3.880864 snr_db=61.6562
+ERR idx=45 n=1620 dir=idft amp=small max_abs=19 mse=3.653086 snr_db=14.1214
+ERR idx=45 n=1620 dir=idft amp=full max_abs=20346 mse=23829080.913272 snr_db=9.6350
+TIME idx=45 n=1620 dir=idft reps=21 warmup=3 ref_ns=375542 new_ns=26625
+ALIAS idx=45 n=1620 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=46 n=1728 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=46 n=1728 dir=dft amp=typical max_abs=7 mse=3.188947 snr_db=62.4541
+ERR idx=46 n=1728 dir=dft amp=small max_abs=6 mse=3.009838 snr_db=14.9645
+ERR idx=46 n=1728 dir=dft amp=full max_abs=54199 mse=152516890.396123 snr_db=-3.3267
+TIME idx=46 n=1728 dir=dft reps=21 warmup=3 ref_ns=276083 new_ns=28417
+ALIAS idx=46 n=1728 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=46 n=1728 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=46 n=1728 dir=idft amp=typical max_abs=7 mse=3.253183 snr_db=62.2089
+ERR idx=46 n=1728 dir=idft amp=small max_abs=8 mse=3.240451 snr_db=14.5525
+ERR idx=46 n=1728 dir=idft amp=full max_abs=47833 mse=145703867.842882 snr_db=-3.1679
+TIME idx=46 n=1728 dir=idft reps=21 warmup=3 ref_ns=266292 new_ns=28584
+ALIAS idx=46 n=1728 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=47 n=1800 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=47 n=1800 dir=dft amp=typical max_abs=24 mse=4.203056 snr_db=61.2745
+ERR idx=47 n=1800 dir=dft amp=small max_abs=22 mse=3.745833 snr_db=14.1060
+ERR idx=47 n=1800 dir=dft amp=full max_abs=35224 mse=24472189.498611 snr_db=9.5901
+TIME idx=47 n=1800 dir=dft reps=21 warmup=3 ref_ns=427250 new_ns=32667
+ALIAS idx=47 n=1800 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=47 n=1800 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=47 n=1800 dir=idft amp=typical max_abs=23 mse=4.235833 snr_db=61.1699
+ERR idx=47 n=1800 dir=idft amp=small max_abs=23 mse=3.974722 snr_db=13.8050
+ERR idx=47 n=1800 dir=idft amp=full max_abs=65535 mse=27212750.480000 snr_db=9.0209
+TIME idx=47 n=1800 dir=idft reps=21 warmup=3 ref_ns=415333 new_ns=32708
+ALIAS idx=47 n=1800 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=48 n=1920 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=48 n=1920 dir=dft amp=typical max_abs=7 mse=3.340104 snr_db=62.3010
+ERR idx=48 n=1920 dir=dft amp=small max_abs=6 mse=2.930469 snr_db=15.0275
+ERR idx=48 n=1920 dir=dft amp=full max_abs=35996 mse=140220710.875000 snr_db=-3.0777
+TIME idx=48 n=1920 dir=dft reps=21 warmup=3 ref_ns=273625 new_ns=27583
+ALIAS idx=48 n=1920 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=48 n=1920 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=48 n=1920 dir=idft amp=typical max_abs=7 mse=3.427865 snr_db=62.0611
+ERR idx=48 n=1920 dir=idft amp=small max_abs=6 mse=2.896875 snr_db=15.0056
+ERR idx=48 n=1920 dir=idft amp=full max_abs=47790 mse=147950374.079948 snr_db=-3.3779
+TIME idx=48 n=1920 dir=idft reps=21 warmup=3 ref_ns=270709 new_ns=27625
+ALIAS idx=48 n=1920 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=49 n=1944 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=49 n=1944 dir=dft amp=typical max_abs=22 mse=3.671811 snr_db=61.8641
+ERR idx=49 n=1944 dir=dft amp=small max_abs=22 mse=3.919496 snr_db=13.8752
+ERR idx=49 n=1944 dir=dft amp=full max_abs=25070 mse=23880173.087449 snr_db=9.4847
+TIME idx=49 n=1944 dir=dft reps=21 warmup=3 ref_ns=491042 new_ns=35375
+ALIAS idx=49 n=1944 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=49 n=1944 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=49 n=1944 dir=idft amp=typical max_abs=22 mse=3.877829 snr_db=61.4485
+ERR idx=49 n=1944 dir=idft amp=small max_abs=23 mse=3.843364 snr_db=13.8967
+ERR idx=49 n=1944 dir=idft amp=full max_abs=19803 mse=23452399.704475 snr_db=9.5688
+TIME idx=49 n=1944 dir=idft reps=21 warmup=3 ref_ns=465375 new_ns=35417
+ALIAS idx=49 n=1944 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=50 n=2048 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=50 n=2048 dir=dft amp=typical max_abs=6 mse=2.568115 snr_db=63.2812
+ERR idx=50 n=2048 dir=dft amp=small max_abs=5 mse=2.082764 snr_db=16.4508
+ERR idx=50 n=2048 dir=dft amp=full max_abs=39942 mse=146928865.002686 snr_db=-3.2414
+TIME idx=50 n=2048 dir=dft reps=21 warmup=3 ref_ns=203917 new_ns=29375
+ALIAS idx=50 n=2048 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=50 n=2048 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=50 n=2048 dir=idft amp=typical max_abs=6 mse=2.608643 snr_db=63.3136
+ERR idx=50 n=2048 dir=idft amp=small max_abs=5 mse=2.109863 snr_db=16.3795
+ERR idx=50 n=2048 dir=idft amp=full max_abs=34486 mse=147498725.966064 snr_db=-3.3091
+TIME idx=50 n=2048 dir=idft reps=21 warmup=3 ref_ns=203375 new_ns=29375
+ALIAS idx=50 n=2048 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=51 n=2160 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=51 n=2160 dir=dft amp=typical max_abs=37 mse=4.184028 snr_db=61.1441
+ERR idx=51 n=2160 dir=dft amp=small max_abs=37 mse=4.156713 snr_db=13.5820
+ERR idx=51 n=2160 dir=dft amp=full max_abs=59092 mse=25257722.805093 snr_db=9.3118
+TIME idx=51 n=2160 dir=dft reps=21 warmup=3 ref_ns=515167 new_ns=33500
+ALIAS idx=51 n=2160 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=51 n=2160 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=51 n=2160 dir=idft amp=typical max_abs=35 mse=4.198380 snr_db=61.3167
+ERR idx=51 n=2160 dir=idft amp=small max_abs=35 mse=4.153704 snr_db=13.6947
+ERR idx=51 n=2160 dir=idft amp=full max_abs=65535 mse=24404063.225694 snr_db=9.5457
+TIME idx=51 n=2160 dir=idft reps=21 warmup=3 ref_ns=493292 new_ns=33375
+ALIAS idx=51 n=2160 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=52 n=2304 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=52 n=2304 dir=dft amp=typical max_abs=7 mse=3.106554 snr_db=62.4704
+ERR idx=52 n=2304 dir=dft amp=small max_abs=7 mse=2.697483 snr_db=15.4109
+ERR idx=52 n=2304 dir=dft amp=full max_abs=45706 mse=152742711.958767 snr_db=-3.3997
+TIME idx=52 n=2304 dir=dft reps=21 warmup=3 ref_ns=321542 new_ns=40000
+ALIAS idx=52 n=2304 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=52 n=2304 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=52 n=2304 dir=idft amp=typical max_abs=7 mse=2.931641 snr_db=62.7491
+ERR idx=52 n=2304 dir=idft amp=small max_abs=7 mse=2.689453 snr_db=15.3725
+ERR idx=52 n=2304 dir=idft amp=full max_abs=35923 mse=138129003.144965 snr_db=-2.9708
+TIME idx=52 n=2304 dir=idft reps=21 warmup=3 ref_ns=316333 new_ns=39541
+ALIAS idx=52 n=2304 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=53 n=2400 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=53 n=2400 dir=dft amp=typical max_abs=36 mse=4.449792 snr_db=61.1037
+ERR idx=53 n=2400 dir=dft amp=small max_abs=38 mse=4.269792 snr_db=13.4393
+ERR idx=53 n=2400 dir=dft amp=full max_abs=20924 mse=22154129.096042 snr_db=9.9202
+TIME idx=53 n=2400 dir=dft reps=21 warmup=3 ref_ns=531667 new_ns=41750
+ALIAS idx=53 n=2400 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=53 n=2400 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=53 n=2400 dir=idft amp=typical max_abs=37 mse=4.454375 snr_db=60.9685
+ERR idx=53 n=2400 dir=idft amp=small max_abs=34 mse=4.168958 snr_db=13.5933
+ERR idx=53 n=2400 dir=idft amp=full max_abs=56915 mse=28101569.289375 snr_db=8.9363
+TIME idx=53 n=2400 dir=idft reps=21 warmup=3 ref_ns=519875 new_ns=41666
+ALIAS idx=53 n=2400 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=54 n=2592 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=54 n=2592 dir=dft amp=typical max_abs=39 mse=4.146605 snr_db=61.2860
+ERR idx=54 n=2592 dir=dft amp=small max_abs=37 mse=3.955440 snr_db=13.8875
+ERR idx=54 n=2592 dir=dft amp=full max_abs=21900 mse=24975105.817130 snr_db=9.2717
+TIME idx=54 n=2592 dir=dft reps=21 warmup=3 ref_ns=617791 new_ns=45667
+ALIAS idx=54 n=2592 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=54 n=2592 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=54 n=2592 dir=idft amp=typical max_abs=37 mse=4.088156 snr_db=61.3988
+ERR idx=54 n=2592 dir=idft amp=small max_abs=39 mse=4.085841 snr_db=13.7102
+ERR idx=54 n=2592 dir=idft amp=full max_abs=25764 mse=25026674.764853 snr_db=9.3081
+TIME idx=54 n=2592 dir=idft reps=21 warmup=3 ref_ns=592000 new_ns=45542
+ALIAS idx=54 n=2592 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=55 n=2700 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=55 n=2700 dir=dft amp=typical max_abs=25 mse=4.241852 snr_db=61.1906
+ERR idx=55 n=2700 dir=dft amp=small max_abs=28 mse=4.116852 snr_db=13.6918
+ERR idx=55 n=2700 dir=dft amp=full max_abs=60924 mse=25621177.336667 snr_db=9.2915
+TIME idx=55 n=2700 dir=dft reps=21 warmup=3 ref_ns=689625 new_ns=50459
+ALIAS idx=55 n=2700 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=55 n=2700 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=55 n=2700 dir=idft amp=typical max_abs=26 mse=4.276111 snr_db=61.0839
+ERR idx=55 n=2700 dir=idft amp=small max_abs=25 mse=4.215741 snr_db=13.5975
+ERR idx=55 n=2700 dir=idft amp=full max_abs=41446 mse=21864697.004074 snr_db=9.9909
+TIME idx=55 n=2700 dir=idft reps=21 warmup=3 ref_ns=666041 new_ns=50458
+ALIAS idx=55 n=2700 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=56 n=2880 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=56 n=2880 dir=dft amp=typical max_abs=7 mse=3.674132 snr_db=61.8625
+ERR idx=56 n=2880 dir=dft amp=small max_abs=7 mse=3.360417 snr_db=14.4714
+ERR idx=56 n=2880 dir=dft amp=full max_abs=42083 mse=149034199.908507 snr_db=-3.2488
+TIME idx=56 n=2880 dir=dft reps=21 warmup=3 ref_ns=495917 new_ns=52625
+ALIAS idx=56 n=2880 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=56 n=2880 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=56 n=2880 dir=idft amp=typical max_abs=7 mse=3.767014 snr_db=61.6790
+ERR idx=56 n=2880 dir=idft amp=small max_abs=7 mse=3.291146 snr_db=14.5488
+ERR idx=56 n=2880 dir=idft amp=full max_abs=48401 mse=145353234.857465 snr_db=-3.0582
+TIME idx=56 n=2880 dir=idft reps=21 warmup=3 ref_ns=488834 new_ns=52541
+ALIAS idx=56 n=2880 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=57 n=2916 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=57 n=2916 dir=dft amp=typical max_abs=27 mse=4.072531 snr_db=61.3964
+ERR idx=57 n=2916 dir=dft amp=small max_abs=28 mse=4.131173 snr_db=13.6292
+ERR idx=57 n=2916 dir=dft amp=full max_abs=18746 mse=23980553.938443 snr_db=9.4640
+TIME idx=57 n=2916 dir=dft reps=21 warmup=3 ref_ns=800041 new_ns=57750
+ALIAS idx=57 n=2916 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=57 n=2916 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=57 n=2916 dir=idft amp=typical max_abs=27 mse=3.980967 snr_db=61.4271
+ERR idx=57 n=2916 dir=idft amp=small max_abs=26 mse=4.011831 snr_db=13.8148
+ERR idx=57 n=2916 dir=idft amp=full max_abs=19859 mse=24651400.779321 snr_db=9.3482
+TIME idx=57 n=2916 dir=idft reps=21 warmup=3 ref_ns=747417 new_ns=57917
+ALIAS idx=57 n=2916 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=58 n=3000 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=58 n=3000 dir=dft amp=typical max_abs=26 mse=4.484000 snr_db=60.9315
+ERR idx=58 n=3000 dir=dft amp=small max_abs=26 mse=4.622833 snr_db=13.2810
+ERR idx=58 n=3000 dir=dft amp=full max_abs=65535 mse=31783163.816167 snr_db=8.3472
+TIME idx=58 n=3000 dir=dft reps=21 warmup=3 ref_ns=749250 new_ns=56084
+ALIAS idx=58 n=3000 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=58 n=3000 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=58 n=3000 dir=idft amp=typical max_abs=27 mse=4.554167 snr_db=60.8548
+ERR idx=58 n=3000 dir=idft amp=small max_abs=26 mse=4.595333 snr_db=13.2979
+ERR idx=58 n=3000 dir=idft amp=full max_abs=65535 mse=29941836.024333 snr_db=8.5812
+TIME idx=58 n=3000 dir=idft reps=21 warmup=3 ref_ns=732584 new_ns=56041
+ALIAS idx=58 n=3000 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=59 n=3072 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=59 n=3072 dir=dft amp=typical max_abs=6 mse=2.977051 snr_db=62.8030
+ERR idx=59 n=3072 dir=dft amp=small max_abs=7 mse=2.448242 snr_db=15.7890
+ERR idx=59 n=3072 dir=dft amp=full max_abs=34187 mse=145335757.575684 snr_db=-3.2194
+TIME idx=59 n=3072 dir=dft reps=21 warmup=3 ref_ns=369875 new_ns=53292
+ALIAS idx=59 n=3072 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=59 n=3072 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=59 n=3072 dir=idft amp=typical max_abs=7 mse=2.913574 snr_db=62.8268
+ERR idx=59 n=3072 dir=idft amp=small max_abs=6 mse=2.481934 snr_db=15.6320
+ERR idx=59 n=3072 dir=idft amp=full max_abs=38445 mse=146518407.462891 snr_db=-3.3007
+TIME idx=59 n=3072 dir=idft reps=21 warmup=3 ref_ns=363375 new_ns=53458
+ALIAS idx=59 n=3072 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=60 n=3240 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=60 n=3240 dir=dft amp=typical max_abs=28 mse=4.260494 snr_db=61.1637
+ERR idx=60 n=3240 dir=dft amp=small max_abs=28 mse=4.282562 snr_db=13.5072
+ERR idx=60 n=3240 dir=dft amp=full max_abs=64091 mse=26350743.773611 snr_db=9.0532
+TIME idx=60 n=3240 dir=dft reps=21 warmup=3 ref_ns=861041 new_ns=63625
+ALIAS idx=60 n=3240 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=60 n=3240 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=60 n=3240 dir=idft amp=typical max_abs=28 mse=4.089198 snr_db=61.3006
+ERR idx=60 n=3240 dir=idft amp=small max_abs=30 mse=4.042901 snr_db=13.7154
+ERR idx=60 n=3240 dir=idft amp=full max_abs=65535 mse=26682968.975617 snr_db=9.0924
+TIME idx=60 n=3240 dir=idft reps=21 warmup=3 ref_ns=810083 new_ns=63583
+ALIAS idx=60 n=3240 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=61 n=4096 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=61 n=4096 dir=dft amp=typical max_abs=6 mse=2.672363 snr_db=63.2022
+ERR idx=61 n=4096 dir=dft amp=small max_abs=6 mse=2.212158 snr_db=16.1076
+ERR idx=61 n=4096 dir=dft amp=full max_abs=37130 mse=140583291.062256 snr_db=-3.0537
+TIME idx=61 n=4096 dir=dft reps=21 warmup=3 ref_ns=458667 new_ns=67958
+ALIAS idx=61 n=4096 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=61 n=4096 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=61 n=4096 dir=idft amp=typical max_abs=7 mse=2.789795 snr_db=63.0069
+ERR idx=61 n=4096 dir=idft amp=small max_abs=6 mse=2.264771 snr_db=16.1148
+ERR idx=61 n=4096 dir=idft amp=full max_abs=45826 mse=148973687.843262 snr_db=-3.3096
+TIME idx=61 n=4096 dir=idft reps=21 warmup=3 ref_ns=458208 new_ns=67958
+ALIAS idx=61 n=4096 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=62 n=6144 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=62 n=6144 dir=dft amp=typical max_abs=7 mse=3.158285 snr_db=62.4159
+ERR idx=62 n=6144 dir=dft amp=small max_abs=6 mse=2.619792 snr_db=15.4890
+ERR idx=62 n=6144 dir=dft amp=full max_abs=42305 mse=141931648.681641 snr_db=-3.1601
+TIME idx=62 n=6144 dir=dft reps=11 warmup=3 ref_ns=805167 new_ns=108625
+ALIAS idx=62 n=6144 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=62 n=6144 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=62 n=6144 dir=idft amp=typical max_abs=7 mse=3.132894 snr_db=62.4691
+ERR idx=62 n=6144 dir=idft amp=small max_abs=7 mse=2.573405 snr_db=15.5795
+ERR idx=62 n=6144 dir=idft amp=full max_abs=41354 mse=148518788.794434 snr_db=-3.3653
+TIME idx=62 n=6144 dir=idft reps=11 warmup=3 ref_ns=791958 new_ns=108500
+ALIAS idx=62 n=6144 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=63 n=8192 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=63 n=8192 dir=dft amp=typical max_abs=7 mse=3.084839 snr_db=62.5894
+ERR idx=63 n=8192 dir=dft amp=small max_abs=7 mse=2.455078 snr_db=15.6742
+ERR idx=63 n=8192 dir=dft amp=full max_abs=39065 mse=146067434.527649 snr_db=-3.2473
+TIME idx=63 n=8192 dir=dft reps=11 warmup=3 ref_ns=1020333 new_ns=159000
+ALIAS idx=63 n=8192 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=63 n=8192 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=63 n=8192 dir=idft amp=typical max_abs=8 mse=3.032043 snr_db=62.6191
+ERR idx=63 n=8192 dir=idft amp=small max_abs=6 mse=2.438599 snr_db=15.8092
+ERR idx=63 n=8192 dir=idft amp=full max_abs=65535 mse=147192596.926270 snr_db=-3.2324
+TIME idx=63 n=8192 dir=idft reps=11 warmup=3 ref_ns=1019250 new_ns=158875
+ALIAS idx=63 n=8192 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=64 n=12288 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=64 n=12288 dir=dft amp=typical max_abs=7 mse=3.404948 snr_db=62.1380
+ERR idx=64 n=12288 dir=dft amp=small max_abs=7 mse=2.846680 snr_db=15.0905
+ERR idx=64 n=12288 dir=dft amp=full max_abs=46011 mse=145679575.025391 snr_db=-3.2269
+TIME idx=64 n=12288 dir=dft reps=11 warmup=3 ref_ns=1745875 new_ns=293084
+ALIAS idx=64 n=12288 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=64 n=12288 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=64 n=12288 dir=idft amp=typical max_abs=7 mse=3.425171 snr_db=62.1499
+ERR idx=64 n=12288 dir=idft amp=small max_abs=7 mse=2.814657 snr_db=15.2020
+ERR idx=64 n=12288 dir=idft amp=full max_abs=59861 mse=145701294.114339 snr_db=-3.2469
+TIME idx=64 n=12288 dir=idft reps=11 warmup=3 ref_ns=1725208 new_ns=293333
+ALIAS idx=64 n=12288 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=65 n=16384 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=65 n=16384 dir=dft amp=typical max_abs=8 mse=3.288849 snr_db=62.2895
+ERR idx=65 n=16384 dir=dft amp=small max_abs=8 mse=2.559021 snr_db=15.5502
+ERR idx=65 n=16384 dir=dft amp=full max_abs=54067 mse=145480717.135376 snr_db=-3.2436
+TIME idx=65 n=16384 dir=dft reps=11 warmup=3 ref_ns=2246958 new_ns=565500
+ALIAS idx=65 n=16384 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=65 n=16384 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=65 n=16384 dir=idft amp=typical max_abs=7 mse=3.348450 snr_db=62.2018
+ERR idx=65 n=16384 dir=idft amp=small max_abs=7 mse=2.593018 snr_db=15.4791
+ERR idx=65 n=16384 dir=idft amp=full max_abs=62778 mse=146574573.834778 snr_db=-3.2684
+TIME idx=65 n=16384 dir=idft reps=11 warmup=3 ref_ns=2244708 new_ns=566125
+ALIAS idx=65 n=16384 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=66 n=18432 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=66 n=18432 dir=dft amp=typical max_abs=8 mse=3.831570 snr_db=61.6365
+ERR idx=66 n=18432 dir=dft amp=small max_abs=7 mse=3.259413 snr_db=14.5763
+ERR idx=66 n=18432 dir=dft amp=full max_abs=49688 mse=144216429.355387 snr_db=-3.1955
+TIME idx=66 n=18432 dir=dft reps=7 warmup=3 ref_ns=3195625 new_ns=576291
+ALIAS idx=66 n=18432 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=66 n=18432 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=66 n=18432 dir=idft amp=typical max_abs=8 mse=3.757297 snr_db=61.7026
+ERR idx=66 n=18432 dir=idft amp=small max_abs=7 mse=3.240207 snr_db=14.5529
+ERR idx=66 n=18432 dir=idft amp=full max_abs=53188 mse=144958011.638618 snr_db=-3.2282
+TIME idx=66 n=18432 dir=idft reps=7 warmup=3 ref_ns=3125000 new_ns=576834
+ALIAS idx=66 n=18432 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=67 n=24576 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=67 n=24576 dir=dft amp=typical max_abs=8 mse=3.653280 snr_db=61.8258
+ERR idx=67 n=24576 dir=dft amp=small max_abs=7 mse=2.943888 snr_db=14.9495
+ERR idx=67 n=24576 dir=dft amp=full max_abs=59014 mse=144920134.110840 snr_db=-3.2439
+TIME idx=67 n=24576 dir=dft reps=7 warmup=3 ref_ns=3835667 new_ns=745750
+ALIAS idx=67 n=24576 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=67 n=24576 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=67 n=24576 dir=idft amp=typical max_abs=8 mse=3.634318 snr_db=61.8355
+ERR idx=67 n=24576 dir=idft amp=small max_abs=9 mse=2.965210 snr_db=14.9235
+ERR idx=67 n=24576 dir=idft amp=full max_abs=60239 mse=144161004.794454 snr_db=-3.2166
+TIME idx=67 n=24576 dir=idft reps=7 warmup=3 ref_ns=3782584 new_ns=745625
+ALIAS idx=67 n=24576 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=68 n=32768 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=68 n=32768 dir=dft amp=typical max_abs=9 mse=3.558655 snr_db=61.9484
+ERR idx=68 n=32768 dir=dft amp=small max_abs=7 mse=2.771576 snr_db=15.2337
+ERR idx=68 n=32768 dir=dft amp=full max_abs=65535 mse=146114229.515106 snr_db=-3.2782
+TIME idx=68 n=32768 dir=dft reps=7 warmup=3 ref_ns=4900375 new_ns=1350375
+ALIAS idx=68 n=32768 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=68 n=32768 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=68 n=32768 dir=idft amp=typical max_abs=10 mse=3.587860 snr_db=61.9293
+ERR idx=68 n=32768 dir=idft amp=small max_abs=7 mse=2.766220 snr_db=15.2270
+ERR idx=68 n=32768 dir=idft amp=full max_abs=61015 mse=145061264.100525 snr_db=-3.2650
+TIME idx=68 n=32768 dir=idft reps=7 warmup=3 ref_ns=4903042 new_ns=1344375
+ALIAS idx=68 n=32768 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=69 n=36864 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=69 n=36864 dir=dft amp=typical max_abs=9 mse=4.046238 snr_db=61.3897
+ERR idx=69 n=36864 dir=dft amp=small max_abs=8 mse=3.397922 snr_db=14.4098
+ERR idx=69 n=36864 dir=dft amp=full max_abs=57981 mse=143588036.008287 snr_db=-3.1989
+TIME idx=69 n=36864 dir=dft reps=7 warmup=3 ref_ns=6837542 new_ns=1255125
+ALIAS idx=69 n=36864 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=69 n=36864 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=69 n=36864 dir=idft amp=typical max_abs=9 mse=4.068115 snr_db=61.3888
+ERR idx=69 n=36864 dir=idft amp=small max_abs=8 mse=3.377536 snr_db=14.4319
+ERR idx=69 n=36864 dir=idft amp=full max_abs=65535 mse=145807216.886570 snr_db=-3.2747
+TIME idx=69 n=36864 dir=idft reps=7 warmup=3 ref_ns=6729292 new_ns=1255375
+ALIAS idx=69 n=36864 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=70 n=49152 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=70 n=49152 dir=dft amp=typical max_abs=9 mse=3.885325 snr_db=61.5745
+ERR idx=70 n=49152 dir=dft amp=small max_abs=8 mse=3.127777 snr_db=14.7191
+ERR idx=70 n=49152 dir=dft amp=full max_abs=63474 mse=145794304.005381 snr_db=-3.2861
+TIME idx=70 n=49152 dir=dft reps=7 warmup=3 ref_ns=8200792 new_ns=1905583
+ALIAS idx=70 n=49152 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=70 n=49152 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=70 n=49152 dir=idft amp=typical max_abs=9 mse=3.922404 snr_db=61.5219
+ERR idx=70 n=49152 dir=idft amp=small max_abs=8 mse=3.116923 snr_db=14.7458
+ERR idx=70 n=49152 dir=idft amp=full max_abs=62272 mse=145373610.627899 snr_db=-3.2686
+TIME idx=70 n=49152 dir=idft reps=7 warmup=3 ref_ns=8123125 new_ns=1903875
+ALIAS idx=70 n=49152 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=71 n=65536 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=71 n=65536 dir=dft amp=typical max_abs=9 mse=3.796745 snr_db=61.6772
+ERR idx=71 n=65536 dir=dft amp=small max_abs=8 mse=2.926804 snr_db=14.9716
+ERR idx=71 n=65536 dir=dft amp=full max_abs=65535 mse=145477137.068932 snr_db=-3.2719
+TIME idx=71 n=65536 dir=dft reps=7 warmup=3 ref_ns=10623125 new_ns=2874292
+ALIAS idx=71 n=65536 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=71 n=65536 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=71 n=65536 dir=idft amp=typical max_abs=10 mse=3.993599 snr_db=61.4623
+ERR idx=71 n=65536 dir=idft amp=small max_abs=8 mse=2.900436 snr_db=15.0149
+ERR idx=71 n=65536 dir=idft amp=full max_abs=59010 mse=144656158.705902 snr_db=-3.2303
+TIME idx=71 n=65536 dir=idft reps=7 warmup=3 ref_ns=10613875 new_ns=2872375
+ALIAS idx=71 n=65536 dir=idft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=72 n=98304 dir=dft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=72 n=98304 dir=dft amp=typical max_abs=10 mse=4.181585 snr_db=61.2551
+ERR idx=72 n=98304 dir=dft amp=small max_abs=8 mse=3.305018 snr_db=14.4743
+ERR idx=72 n=98304 dir=dft amp=full max_abs=53285 mse=145711550.686289 snr_db=-3.2868
+TIME idx=72 n=98304 dir=dft reps=7 warmup=3 ref_ns=17377542 new_ns=4943791
+ALIAS idx=72 n=98304 dir=dft inplace_mismatch=0 unalign_mismatch=0
+FLAGCHECK idx=72 n=98304 dir=idft ref_0_vs_1=0 new_0_vs_1_vs_255=0
+ERR idx=72 n=98304 dir=idft amp=typical max_abs=9 mse=4.158554 snr_db=61.2889
+ERR idx=72 n=98304 dir=idft amp=small max_abs=8 mse=3.309514 snr_db=14.4820
+ERR idx=72 n=98304 dir=idft amp=full max_abs=63291 mse=145718702.185562 snr_db=-3.2906
+TIME idx=72 n=98304 dir=idft reps=7 warmup=3 ref_ns=17260333 new_ns=4952666
+ALIAS idx=72 n=98304 dir=idft inplace_mismatch=0 unalign_mismatch=0
+HARDFAIL_COUNT 0

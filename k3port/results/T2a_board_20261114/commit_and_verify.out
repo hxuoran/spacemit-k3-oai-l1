@@ -1,0 +1,79 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:40:03 CST cmd: T2a/commit_and_verify.sh
+status_before:
+ M CMakeLists.txt
+?? openair1/PHY/TOOLS/dfts_spacemit.c
+commit_rc=0
+6dd027f k3 T2a: libdfts_spacemit.so, FFTW single-precision DFT backend with RVV int16/float conversion
+aa374dc k3 T0c: time gNB OFDM demod + RX rotation in nr_ulsim -P
+26c65fc k3 baseline 2026-11-14: RVV LDPC (libldpc_spacemit), HMP helper, riscv64 fixes for oai_dfts.c and segment encoder bit packing
+=== regression with K3_DFTS_SUFFIX=_spacemit
+名称	基线	本次	比值
+ul51_rvv	1501.37	1431.33	0.953349
+ul106_rvv	3013.10	2871.32	0.952945
+ul273_rvv	7548.69	7176.88	0.950745
+ul51_rvv_c4	1093.89	1000.36	0.914498
+ul106_rvv_c4	1912.10	1763.95	0.922520
+ul273_rvv_c4	3979.34	3595.03	0.903424
+ul106_simde	6764.96	6611.05	0.977249
+dl106	575.24	588.84	1.023642
+dl273	1320.05	1314.75	0.995985
+ul51_rvv_a100	7975.93	6858.17	0.859858
+ul106_rvv_a100	15138.56	14968.45	0.988763
+ul273_rvv_a100	38308.87	37842.77	0.987833
+VERIFY T2a PASS
+verify_rc=0
+=== regression with the stock libdfts.so
+名称	基线	本次	比值
+ul51_rvv	1501.37	1503.78	1.001605
+ul106_rvv	3013.10	3009.43	0.998782
+ul273_rvv	7548.69	7557.18	1.001125
+ul51_rvv_c4	1093.89	1071.65	0.979669
+ul106_rvv_c4	1912.10	1928.97	1.008823
+ul273_rvv_c4	3979.34	3978.30	0.999739
+ul106_simde	6764.96	6783.52	1.002744
+dl106	575.24	590.52	1.026563
+dl273	1320.05	1313.27	0.994864
+ul51_rvv_a100	7975.93	7980.00	1.000510
+ul106_rvv_a100	15138.56	15223.32	1.005599
+ul273_rvv_a100	38308.87	38357.76	1.001276
+VERIFY T2a_stock PASS
+verify_rc=0
+=== name cluster total_phy_proc_rx_us ofdm_demod_us ul_chain_us phy_proc_tx_us rx_dft_stats_us
+--- /opt/oai/k3_port/results/20261114_094003_T2a
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:40:03 CST cmd: verify.sh T2a
+# build=/opt/oai/openairinterface5g/cmake_targets/ran_build/build
+# K3_DFTS_SUFFIX=_spacemit
+# K3_SKIP_A100=<unset>
+name	cluster	total_phy_proc_rx_us	ofdm_demod_us	ul_chain_us	phy_proc_tx_us	rx_dft_stats_us
+ul51_rvv	x100	1431.33	393.36	1824.69		
+ul106_rvv	x100	2871.32	826.36	3697.68		
+ul273_rvv	x100	7176.88	2022.69	9199.57		
+ul51_rvv_c4	x100	1000.36	400.68	1401.04		
+ul106_rvv_c4	x100	1763.95	857.95	2621.90		
+ul273_rvv_c4	x100	3595.03	2052.67	5647.70		
+ul106_simde	x100	6611.05	825.58	7436.63		
+dl106	x100				588.84	30.69
+dl273	x100				1314.75	71.21
+ul51_rvv_a100	a100	6858.17	2642.85	9501.02		
+ul106_rvv_a100	a100	14968.45	5393.05	20361.50		
+ul273_rvv_a100	a100	37842.77	14227.38	52070.15		
+--- /opt/oai/k3_port/results/20261114_094048_T2a_stock
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:40:48 CST cmd: verify.sh T2a_stock --no-build
+# build=/opt/oai/openairinterface5g/cmake_targets/ran_build/build
+# K3_DFTS_SUFFIX=<stock libdfts.so>
+# K3_SKIP_A100=<unset>
+name	cluster	total_phy_proc_rx_us	ofdm_demod_us	ul_chain_us	phy_proc_tx_us	rx_dft_stats_us
+ul51_rvv	x100	1503.78	1453.51	2957.29		
+ul106_rvv	x100	3009.43	3286.04	6295.47		
+ul273_rvv	x100	7557.18	7546.27	15103.45		
+ul51_rvv_c4	x100	1071.65	1472.24	2543.89		
+ul106_rvv_c4	x100	1928.97	3327.48	5256.45		
+ul273_rvv_c4	x100	3978.30	7563.46	11541.76		
+ul106_simde	x100	6783.52	3280.52	10064.04		
+dl106	x100				590.52	205.91
+dl273	x100				1313.27	462.74
+ul51_rvv_a100	a100	7980.00	11036.70	19016.70		
+ul106_rvv_a100	a100	15223.32	27074.28	42297.60		
+ul273_rvv_a100	a100	38357.76	57450.53	95808.29		
+status_after: []
+# end 2026-11-14 09:41:38 CST

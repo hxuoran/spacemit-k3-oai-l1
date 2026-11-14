@@ -1,0 +1,31 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 05:23:08 CST cmd: run_t0a.sh
+BEGIN t0a_run1 2026-11-14 05:23:08 CST
+END t0a_run1 exit=0 2026-11-14 05:23:58 CST
+VERIFY baseline PASS
+BEGIN t0a_run2 2026-11-14 05:23:58 CST
+END t0a_run2 exit=0 2026-11-14 05:24:49 CST
+VERIFY baseline PASS
+BEGIN t0a_run3 2026-11-14 05:24:49 CST
+END t0a_run3 exit=0 2026-11-14 05:25:39 CST
+VERIFY baseline PASS
+BEGIN t0a_failcheck 2026-11-14 05:25:39 CST
+END t0a_failcheck exit=1 2026-11-14 05:26:29 CST
+VERIFY breakcheck FAIL: ul51_rvv exit=255
+Traceback (most recent call last):
+  File "/opt/oai/k3_port/parse_meas.py", line 467, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/opt/oai/k3_port/parse_meas.py", line 459, in main
+    return repeat(args.repeat)
+  File "/opt/oai/k3_port/parse_meas.py", line 268, in repeat
+    "%s\t%s\t%s\t%s\t%s\t%s\t%s"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    % (
+    ^~~
+        name,
+        ~~~~~
+    ...<7 lines>...
+    )
+    ~
+TypeError: not all arguments converted during string formatting
+--- repeat ---

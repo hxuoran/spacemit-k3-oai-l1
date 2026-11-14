@@ -1,0 +1,14 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 05:23:08 CST cmd: verify.sh baseline --set-baseline
+name	cluster	kind	exit_code	round1_errors	round1_trials	total_phy_proc_rx_us	rx_pusch_us	ulsch_channel_estimation_us	rx_pusch_symbol_processing_us	ulsch_total_decoding_us	ulsch_segments_decoding_us	n_codeblocks	phy_proc_tx_us	dlsch_encoding_us	rx_dft_stats_us	compare_us
+ul51_rvv	x100	ul	0	0	100	1506.23	566.90	172.01	379.31	938.12	243.22	3				1506.23
+ul106_rvv	x100	ul	0	0	100	2997.49	1169.10	370.19	770.94	1827.18	280.08	5				2997.49
+ul273_rvv	x100	ul	0	0	100	7557.23	3011.46	936.86	1995.89	4541.81	283.81	12				7557.23
+ul51_rvv_c4	x100	ul	0	0	100	1084.98	417.64	184.42	208.86	664.45	342.10	3				1084.98
+ul106_rvv_c4	x100	ul	0	0	100	1955.59	797.47	396.99	359.42	1154.13	457.03	5				1955.59
+ul273_rvv_c4	x100	ul	0	0	100	3964.15	1882.21	940.63	863.79	2077.43	385.51	12				3964.15
+ul106_simde	x100	ul	0	0	100	6767.01	1169.04	368.96	772.14	5596.74	1034.43	5				6767.01
+dl106	x100	dl	0	0	100							5	571.80	370.83	205.49	571.80
+dl273	x100	dl	0	0	100							12	1318.12	823.78	463.38	1318.12
+ul51_rvv_a100	a100	ul	0	0	100	7987.06	5165.93	1235.93	3823.28	2816.22	294.75	3				7987.06
+ul106_rvv_a100	a100	ul	0	0	100	16317.08	10673.65	2683.81	7804.69	5638.50	309.71	5				16317.08
+ul273_rvv_a100	a100	ul	0	0	100	40897.09	26684.68	6430.32	19823.55	14206.56	301.62	12				40897.09

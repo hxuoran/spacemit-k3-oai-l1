@@ -1,0 +1,37 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:41:52 CST cmd: run_selftest.sh T4a
+# oai_head=6dd027f dirty_lines=0
+# cpu4_khz=2200000 cpu8_khz=1800000
+machine=k3 kernel=6.18.3-generic time=2026-11-14T09:41:52+0800 cmd=/opt/oai/k3_port/T4a/build_and_test.sh
+---- X100 exit=0 ----
+CONST crc24a pi=864cfb00 k64=d9fe8c00 k64_shift=d9fe8c00 mu0=f845fe24 qhi=1 agree=1 identity=1 oai_k64=1 oai_mu0=1
+CONST crc24b pi=80006300 k64=90042100 k64_shift=90042100 mu0=ffff83ff qhi=1 agree=1 identity=1 oai_k64=1 oai_mu0=1
+CONST crc24c pi=b2b11700 k64=74809300 k64_shift=74809300 mu0=c52cdcad qhi=1 agree=1 identity=1 oai=n/a
+CONST crc16 pi=10210000 k64=aa510000 k64_shift=aa510000 mu0=11303471 qhi=1 agree=1 identity=1 oai=n/a
+FALLBACK blocks=0
+TIME cpu=X100 crc24a bytes=1024 lut_ns=3306 clmul_ns=1471
+TIME cpu=X100 crc24a bytes=8192 lut_ns=26699 clmul_ns=11656
+TIME cpu=X100 crc24b bytes=1024 lut_ns=3306 clmul_ns=1471
+TIME cpu=X100 crc24b bytes=8192 lut_ns=26716 clmul_ns=11852
+TIME cpu=X100 crc24c bytes=1024 lut_ns=3306 clmul_ns=1471
+TIME cpu=X100 crc24c bytes=8192 lut_ns=26695 clmul_ns=12207
+TIME cpu=X100 crc16 bytes=1024 lut_ns=3742 clmul_ns=1624
+TIME cpu=X100 crc16 bytes=8192 lut_ns=29841 clmul_ns=12309
+SELFTEST T4a PASS
+---- A100 exit=0 ----
+CONST crc24a pi=864cfb00 k64=d9fe8c00 k64_shift=d9fe8c00 mu0=f845fe24 qhi=1 agree=1 identity=1 oai_k64=1 oai_mu0=1
+CONST crc24b pi=80006300 k64=90042100 k64_shift=90042100 mu0=ffff83ff qhi=1 agree=1 identity=1 oai_k64=1 oai_mu0=1
+CONST crc24c pi=b2b11700 k64=74809300 k64_shift=74809300 mu0=c52cdcad qhi=1 agree=1 identity=1 oai=n/a
+CONST crc16 pi=10210000 k64=aa510000 k64_shift=aa510000 mu0=11303471 qhi=1 agree=1 identity=1 oai=n/a
+FALLBACK blocks=0
+TIME cpu=A100 crc24a bytes=1024 lut_ns=4569 clmul_ns=3233
+TIME cpu=A100 crc24a bytes=8192 lut_ns=36502 clmul_ns=25706
+TIME cpu=A100 crc24b bytes=1024 lut_ns=4568 clmul_ns=3232
+TIME cpu=A100 crc24b bytes=8192 lut_ns=36503 clmul_ns=25697
+TIME cpu=A100 crc24c bytes=1024 lut_ns=4568 clmul_ns=3232
+TIME cpu=A100 crc24c bytes=8192 lut_ns=36511 clmul_ns=25633
+TIME cpu=A100 crc16 bytes=1024 lut_ns=5721 clmul_ns=3231
+TIME cpu=A100 crc16 bytes=8192 lut_ns=45621 clmul_ns=25704
+SELFTEST T4a PASS
+SELFTEST T4a PASS
+rc=0
+# end 2026-11-14 09:41:54 CST

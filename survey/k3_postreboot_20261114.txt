@@ -1,0 +1,115 @@
+
+######## now ########
+2026年 11月 14日 星期六 04:29:38 CST
+ 04:29:38 up 6 min,  2 users,  load average: 2.19, 1.54, 0.72
+ -4 32d43a7e23e04debbc7c8cc4dd355d37 Wed 2026-11-11 21:56:26 CST Wed 2026-11-11 21:56:46 CST
+ -3 1524415eba214261af11fb2c01ca7f8d Thu 2026-11-12 00:12:02 CST Thu 2026-11-12 08:35:00 CST
+ -2 483a18f9b3794e2e80112bd4a3f4530e Thu 2026-11-12 08:41:21 CST Thu 2026-11-12 17:07:18 CST
+ -1 bd903d33945845e09f09bd321824a702 Sat 2026-11-14 03:54:56 CST Sat 2026-11-14 04:23:12 CST
+  0 8b0e623cdf1e4a839673686eab66fe9f Sat 2026-11-14 04:23:39 CST Sat 2026-11-14 04:29:38 CST
+
+######## previous boot: last 40 kernel lines ########
+11月 14 03:59:18.124372 k3 kernel: kauditd_printk_skb: 22 callbacks suppressed
+11月 14 03:59:18.124461 k3 kernel: audit: type=1400 audit(1794599958.120:207): apparmor="DENIED" operation="open" class="file" profile="lsusb" name="/sys/devices/platform/soc/81a00000.usb3/xhci-hcd.3.auto/uevent" pid=4304 comm="l
+11月 14 03:59:18.124507 k3 kernel: audit: type=1400 audit(1794599958.120:208): apparmor="DENIED" operation="open" class="file" profile="lsusb" name="/sys/devices/platform/soc/81a00000.usb3/uevent" pid=4304 comm="lsusb" requested_
+11月 14 03:59:18.124539 k3 kernel: audit: type=1400 audit(1794599958.120:209): apparmor="DENIED" operation="open" class="file" profile="lsusb" name="/sys/devices/platform/soc/uevent" pid=4304 comm="lsusb" requested_mask="r" denie
+11月 14 03:59:18.124579 k3 kernel: audit: type=1400 audit(1794599958.120:210): apparmor="DENIED" operation="open" class="file" profile="lsusb" name="/sys/devices/platform/uevent" pid=4304 comm="lsusb" requested_mask="r" denied_ma
+11月 14 03:59:18.124619 k3 kernel: audit: type=1400 audit(1794599958.124:211): apparmor="DENIED" operation="open" class="file" profile="lsusb" name="/sys/devices/platform/soc/81700000.usb3/xhci-hcd.2.auto/uevent" pid=4304 comm="l
+11月 14 03:59:18.124653 k3 kernel: audit: type=1400 audit(1794599958.124:212): apparmor="DENIED" operation="open" class="file" profile="lsusb" name="/sys/devices/platform/soc/81700000.usb3/uevent" pid=4304 comm="lsusb" requested_
+11月 14 03:59:18.124691 k3 kernel: audit: type=1400 audit(1794599958.124:213): apparmor="DENIED" operation="open" class="file" profile="lsusb" name="/sys/devices/platform/soc/uevent" pid=4304 comm="lsusb" requested_mask="r" denie
+11月 14 03:59:18.124721 k3 kernel: audit: type=1400 audit(1794599958.124:214): apparmor="DENIED" operation="open" class="file" profile="lsusb" name="/sys/devices/platform/uevent" pid=4304 comm="lsusb" requested_mask="r" denied_ma
+11月 14 03:59:18.128190 k3 kernel: audit: type=1400 audit(1794599958.124:215): apparmor="DENIED" operation="open" class="file" profile="lsusb" name="/sys/devices/platform/soc/81400000.usb3/xhci-hcd.0.auto/uevent" pid=4304 comm="l
+11月 14 03:59:18.128226 k3 kernel: audit: type=1400 audit(1794599958.124:216): apparmor="DENIED" operation="open" class="file" profile="lsusb" name="/sys/devices/platform/soc/81400000.usb3/uevent" pid=4304 comm="lsusb" requested_
+11月 14 04:00:58.604176 k3 kernel: kauditd_printk_skb: 22 callbacks suppressed
+11月 14 04:00:58.604323 k3 kernel: audit: type=1400 audit(1794600058.600:239): apparmor="DENIED" operation="open" class="file" profile="/usr/sbin/cupsd" name="/etc/paperspecs" pid=5493 comm="cupsd" requested_mask="r" denied_mask=
+11月 14 04:00:58.608174 k3 kernel: audit: type=1400 audit(1794600058.604:240): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=5493 comm="cupsd" capability=12  capname="net_admin"
+11月 14 04:06:04.008194 k3 kernel: hmp_set_ai_thread: pid:8857(python3), vector has been enabled already!!!
+11月 14 04:06:07.168194 k3 kernel: hmp_set_ai_thread: pid:8898(python3), vector has been enabled already!!!
+11月 14 04:06:10.324210 k3 kernel: hmp_set_ai_thread: pid:8939(python3), vector has been enabled already!!!
+11月 14 04:06:13.484204 k3 kernel: hmp_set_ai_thread: pid:8982(python3), vector has been enabled already!!!
+11月 14 04:06:16.644195 k3 kernel: hmp_set_ai_thread: pid:9022(python3), vector has been enabled already!!!
+11月 14 04:06:19.800190 k3 kernel: hmp_set_ai_thread: pid:9066(python3), vector has been enabled already!!!
+11月 14 04:06:22.956207 k3 kernel: hmp_set_ai_thread: pid:9107(python3), vector has been enabled already!!!
+11月 14 04:06:26.116194 k3 kernel: hmp_set_ai_thread: pid:9147(python3), vector has been enabled already!!!
+11月 14 04:06:29.276194 k3 kernel: hmp_set_ai_thread: pid:9187(python3), vector has been enabled already!!!
+11月 14 04:06:32.436197 k3 kernel: hmp_set_ai_thread: pid:9227(python3), vector has been enabled already!!!
+11月 14 04:06:35.596206 k3 kernel: hmp_set_ai_thread: pid:9267(python3), vector has been enabled already!!!
+11月 14 04:06:38.756205 k3 kernel: hmp_set_ai_thread: pid:9308(python3), vector has been enabled already!!!
+11月 14 04:06:42.252190 k3 kernel: hmp_set_ai_thread: pid:9357(python3), vector has been enabled already!!!
+11月 14 04:06:56.836201 k3 kernel: hmp_set_ai_thread: pid:9515(python3), vector has been enabled already!!!
+11月 14 04:07:21.972198 k3 kernel: hmp_set_ai_thread: pid:9776(python3), vector has been enabled already!!!
+11月 14 04:07:55.624202 k3 kernel: hmp_set_ai_thread: pid:10202(python3), vector has been enabled already!!!
+11月 14 04:08:04.020193 k3 kernel: hmp_set_ai_thread: pid:10287(python3), vector has been enabled already!!!
+11月 14 04:10:21.438834 k3 kernel: fusb301 1-0025: fusb301_work_handler: int_sts[0x04]
+11月 14 04:10:21.439544 k3 kernel: fusb301 1-0025: fusb301_bclvl_changed: missed detach, recovering
+11月 14 04:10:21.440639 k3 kernel: fusb301 1-0025: fusb301 set mode: Drp_Acc
+11月 14 04:10:21.441176 k3 kernel: fusb301 1-0025: fusb301 set state: Error_Recovery
+11月 14 04:10:21.441638 k3 kernel: fusb301 1-0025: fusb301_detach: Error_Recovery
+11月 14 04:10:21.752277 k3 kernel: fusb301 1-0025: fusb301_work_handler: int_sts[0x05]
+11月 14 04:10:21.752931 k3 kernel: fusb301 1-0025: sts[0x1d], type[0x08]
+11月 14 04:10:21.753407 k3 kernel: fusb301 1-0025: get orientation: 1
+11月 14 04:10:21.753872 k3 kernel: fusb301 1-0025: fusb301_src_detected: Attached_Snk
+
+######## previous boot: kernel lines matching usb gadget / errors (04:05 onward) ########
+11月 14 04:10:21.438834 k3 kernel: fusb301 1-0025: fusb301_work_handler: int_sts[0x04]
+11月 14 04:10:21.439544 k3 kernel: fusb301 1-0025: fusb301_bclvl_changed: missed detach, recovering
+11月 14 04:10:21.440639 k3 kernel: fusb301 1-0025: fusb301 set mode: Drp_Acc
+11月 14 04:10:21.441176 k3 kernel: fusb301 1-0025: fusb301 set state: Error_Recovery
+11月 14 04:10:21.441638 k3 kernel: fusb301 1-0025: fusb301_detach: Error_Recovery
+11月 14 04:10:21.752277 k3 kernel: fusb301 1-0025: fusb301_work_handler: int_sts[0x05]
+11月 14 04:10:21.752931 k3 kernel: fusb301 1-0025: sts[0x1d], type[0x08]
+11月 14 04:10:21.753407 k3 kernel: fusb301 1-0025: get orientation: 1
+11月 14 04:10:21.753872 k3 kernel: fusb301 1-0025: fusb301_src_detected: Attached_Snk
+
+######## previous boot: count of hmp warnings, first/last timestamps of kernel log ########
+17
+11月 14 03:54:56.915658 k3 kernel: Booting Linux on hartid 
+11月 14 04:10:21.753872 k3 kernel: fusb301 1-0025: fusb301_
+
+######## previous boot: how it ended (systemd shutdown markers) ########
+11月 14 04:18:16.121239 k3 systemd[1]: Stopping user@0.service - User Manager for UID 0...
+11月 14 04:18:16.123599 k3 systemd[51519]: Stopping bianbu-update-backend.service - Bianbu OTA local gRPC backend daemon (user session)...
+11月 14 04:18:16.125279 k3 systemd[51519]: Stopping dbus.service - D-Bus User Message Bus...
+11月 14 04:18:16.135215 k3 systemd[51519]: Stopping gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+11月 14 04:18:16.135847 k3 systemd[51519]: Stopping gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+11月 14 04:18:16.189355 k3 systemd[51519]: Stopping ssh-agent.socket - OpenSSH Agent socket...
+11月 14 04:18:16.212051 k3 systemd[51519]: Reached target shutdown.target - Shutdown.
+11月 14 04:18:16.237755 k3 systemd[1]: Stopping user-runtime-dir@0.service - User Runtime Directory /run/user/0...
+
+######## current boot: usb gadget lines ########
+[  313.846903] fusb301 1-0025: sts[0x11], type[0x10]
+[  313.847078] fusb301 1-0025: get orientation: 1
+[  313.847302] fusb301 1-0025: fusb301 set pwr_mode: default
+[  313.847307] fusb301 1-0025: fusb301_snk_detected: Attached_Src
+[  313.850815] dwc3-generic-plat cad00000.usb3: request 00000000368bec4a was not queued to ep0out
+[  313.900094] fusb301 1-0025: fusb301_work_handler: int_sts[0x02]
+[  313.900324] fusb301 1-0025: fusb301 set pwr_mode: 1.5A
+[  313.900591] fusb301 1-0025: fusb301 set mode: Drp_Acc
+[  313.900818] fusb301 1-0025: fusb301 set state: Error_Recovery
+[  313.900822] fusb301 1-0025: fusb301_detach: Error_Recovery
+[  314.052967] fusb301 1-0025: fusb301_work_handler: int_sts[0x05]
+[  314.053235] fusb301 1-0025: sts[0x1d], type[0x08]
+[  314.053396] fusb301 1-0025: get orientation: 1
+[  314.053401] fusb301 1-0025: fusb301_src_detected: Attached_Snk
+[  314.064612] gadget (null): enable vbus monitoring
+
+######## filesystem / artifacts ########
+[    7.498443] EXT4-fs (sda3): orphan cleanup on readonly fs
+[    7.502022] EXT4-fs (sda3): mounted filesystem 03d4649e-5d64-4681-ad70-1c7e6d5872f4 ro with ordered data mode. Quota mode: none.
+[    7.593473] EXT4-fs (sda3): re-mounted 03d4649e-5d64-4681-ad70-1c7e6d5872f4 r/w.
+[    7.607693] EXT4-fs (sda3): re-mounted 03d4649e-5d64-4681-ad70-1c7e6d5872f4 ro.
+[    9.112704] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    9.124734] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    9.312526] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    9.378296] systemd-journald[465]: Collecting audit messages is disabled.
+-rwxr-xr-x 1 root root   811152 Nov 12 00:21 /opt/oai/openairinterface5g/cmake_targets/ran_build/build/ldpctest
+-rwxr-xr-x 1 root root  3812712 Nov 14 04:16 /opt/oai/openairinterface5g/cmake_targets/ran_build/build/libldpc.so
+-rwxr-xr-x 1 root root  3719144 Nov 12 09:19 /opt/oai/openairinterface5g/cmake_targets/ran_build/build/libldpc_spacemit.so
+-rwxr-xr-x 1 root root 94737288 Nov 14 04:16 /opt/oai/openairinterface5g/cmake_targets/ran_build/build/nr_dlsim
+-rwxr-xr-x 1 root root 94635544 Nov 14 04:17 /opt/oai/openairinterface5g/cmake_targets/ran_build/build/nr_ulsim
+[8796/8797] Linking CXX executable nr_dlsim
+[8797/8797] Linking CXX executable nr_ulsim
+crw-rw-rw- 1 root root 10, 260 Nov 14 04:23 /dev/tcm
+--w--w--w- 1 root root       0 Nov 14 04:29 /proc/set_ai_thread
+thermal_top=53000 thermal_vpu=51000 thermal_gpu=54000 thermal_cluster0=55000 thermal_cluster1=51000 thermal_cluster2=54000 thermal_cluster3=51000 
+POSTCHECK_DONE

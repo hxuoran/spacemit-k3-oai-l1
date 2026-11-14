@@ -1,0 +1,481 @@
+
+######## identity ########
+k3
+2026年 11月 14日 星期六 03:59:17 CST
+ 03:59:17 up 4 min,  2 users,  load average: 2.11, 1.29, 0.56
+PRETTY_NAME="Bianbu 4.0.4"
+NAME="Bianbu"
+VERSION_ID="4.0.4"
+VERSION="4.0.4 (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=bianbu
+Linux k3 6.18.3-generic #1.0.5.4 SMP PREEMPT_DYNAMIC Wed Jul 15 16:27:49 CST 2026 riscv64 GNU/Linux
+plymouth.prefer-fbcon plymouth.ignore-serial-consoles splash loglevel=8 mtdparts=d420c000.spi:128K@0(bootinfo),512K@128K(fsbl),64K@640K(env),1M@704K(esos),384K@1728K(opensbi),-@2112K(uboot) rootfstype=ext4 root=PARTUUID=9092ad87-8f85-4e8a-9052-560d961b8a26 bootfs=PARTUUID=cc3894bd-ca14-496b-9a73-ae7db83d68cb boot_mode=nor earlycon=sbi console=ttyS0,115200 random.trust_bootloader=1 unaligned_scalar_speed=fast unaligned_vector_speed=fast
+
+######## firmware / boot chain ########
+SpacemiT K3 Pico ITX
+spacemit,k3-pico-itx 
+devicetree
+fdt
+[    0.000000] Linux version 6.18.3-generic (root@bianbu-26.04-build-bsp-new-4d2wr-6g00b) (gcc (Bianbu 15.2.0-16ubuntu1bb5) 15.2.0, GNU ld (GNU Binutils for Bianbu) 2.46) #1.0.5.4 SMP PREEMPT_DYNAMIC Wed Jul 15 16:27:49 CST 2026
+[    0.000000] Machine model: SpacemiT K3 Pico ITX
+[    0.000000] SBI specification v2.0 detected
+[    0.000000] SBI implementation ID=0x1 Version=0x10006
+[    0.000000] efi: UEFI not found.
+[    0.000000] Kernel command line: plymouth.prefer-fbcon plymouth.ignore-serial-consoles splash loglevel=8 mtdparts=d420c000.spi:128K@0(bootinfo),512K@128K(fsbl),64K@640K(env),1M@704K(esos),384K@1728K(opensbi),-@2112K(uboot) rootfstype=ext4 root=PARTUUID=9092ad87-8f85-4e8a-9052-560d961b8a26 bootfs=PARTUUID=cc3894bd-ca14-496b-9a73-ae7db83d68cb boot_mode=nor earlycon=sbi console=ttyS0,115200 random.trust_bootloader=1 unaligned_scalar_speed=fast unaligned_vector_speed=fast
+[    0.097181] EFI services will not be available.
+[    2.425057] 0x0000001b0000-0x000000210000 : "opensbi"
+[    9.448083] systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore was skipped because of an unmet condition check (ConditionKernelModuleLoaded=!efi_pstore).
+[    9.508916] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info was skipped because of an unmet condition check (ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67).
+bianbu-esos 1.0.5
+fwupd 2.1.1-1ubuntu3
+k3x-vpu-firmware 0.0.2
+libfwupd3:riscv64 2.1.1-1ubuntu3
+linux-firmware-spacemit 0.0.9
+linux-image-6.18.3-generic 6.18.3-1.0.5.4
+linux-image-generic 6.18.3
+opensbi-spacemit 1.0.5
+spacemit-code-forge 0.0.6
+spacemit-ec-firmware 1:0.0.31
+spacemit-flash-dtbs 1.3.6
+u-boot-spacemit 1.0.5
+
+######## cpu topology / isa ########
+架构：                                   riscv64
+字节序：                                 Little Endian
+CPU:                                     16
+在线 CPU 列表：                          0-15
+厂商 ID：                                0x710
+型号名称：                               Spacemit(R) A100
+CPU 系列：                               0x8000000041000002
+型号：                                   0x10000000d5686200
+每个核的线程数：                         1
+每个座的核数：                           8
+座：                                     1
+Frequency boost:                         禁用
+CPU(s) scaling MHz:                      100%
+CPU 最大 MHz：                           1800.0000
+CPU 最小 MHz：                           614.4000
+型号名称：                               Spacemit(R) X100
+CPU 系列：                               0x8000000058000002
+型号：                                   0x33d8a600
+每个核的线程数：                         1
+每个座的核数：                           8
+座：                                     1
+CPU(s) scaling MHz:                      100%
+CPU 最大 MHz：                           2200.0000
+CPU 最小 MHz：                           614.4000
+L1d 缓存：                               768 KiB (16 instances)
+L1i 缓存：                               768 KiB (16 instances)
+L2 缓存：                                10 MiB (4 instances)
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+cpu0 isa:
+model name	: Spacemit(R) X100
+isa		: rv64imafdcvh_zicbom_zicbop_zicboz_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zaamo_zalrsc_zawrs_zfa_zfbfmin_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbc_zbs_zkt_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfbfmin_zvfbfwma_zvfh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smstateen_ssaia_sscofpmf_ssnpm_sstc_svade_svinval_svnapot_svpbmt_sdtrig
+mvendorid	: 0x710
+marchid		: 0x8000000058000002
+cpu8 isa:
+model name	: Spacemit(R) A100
+isa		: rv64imafdcvh_zicbom_zicbop_zicboz_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zaamo_zalrsc_zawrs_zfa_zfbfmin_zfh_zfhmin_zca_zcb_zcd_zcmop_zba_zbb_zbc_zbs_zkt_zvbb_zvbc_zve32f_zve32x_zve64d_zve64f_zve64x_zvfbfmin_zvfbfwma_zvfh_zvfhmin_zvkb_zvkg_zvkned_zvknha_zvknhb_zvksed_zvksh_zvkt_smaia_smstateen_ssaia_sscofpmf_ssnpm_sstc_svade_svinval_svnapot_svpbmt_sdtrig
+mvendorid	: 0x710
+marchid		: 0x8000000041000002
+cpu0: cur=2200000 gov=userspace avail=conservative ondemand userspace powersave performance 
+cpu4: cur=2200000 gov=userspace avail=conservative ondemand userspace powersave performance 
+cpu8: cur=1800000 gov=userspace avail=conservative ondemand userspace powersave performance 
+cpu12: cur=1800000 gov=userspace avail=conservative ondemand userspace powersave performance 
+
+(isolated above)
+0-15
+/proc/set_ai_thread
+
+######## caches ########
+cpu0 1 Instruction 64K shared=0
+cpu0 1 Data 64K shared=0
+cpu0 2 Unified 4096K shared=0-3
+cpu8 1 Instruction 32K shared=8
+cpu8 1 Data 32K shared=8
+cpu8 2 Unified 1024K shared=8-11
+
+######## kernel realtime config ########
+config source: /boot/config-6.18.3-generic
+CONFIG_ARCH_SPACEMIT=y
+CONFIG_CPU_ISOLATION=y
+CONFIG_HUGETLBFS=y
+CONFIG_HZ=250
+CONFIG_HZ_250=y
+CONFIG_IOMMU_SUPPORT=y
+CONFIG_KVM=m
+CONFIG_KVM_COMMON=y
+CONFIG_KVM_GENERIC_DIRTYLOG_READ_PROTECT=y
+CONFIG_KVM_GENERIC_HARDWARE_ENABLING=y
+CONFIG_KVM_GENERIC_MMU_NOTIFIER=y
+CONFIG_KVM_MMIO=y
+CONFIG_KVM_RISCV_VTVM=y
+CONFIG_NETWORK_PHY_TIMESTAMPING=y
+CONFIG_PREEMPT_BUILD=y
+CONFIG_PREEMPT_COUNT=y
+CONFIG_PREEMPT_DYNAMIC=y
+CONFIG_PREEMPTION=y
+CONFIG_PREEMPT_NOTIFIERS=y
+CONFIG_PREEMPT_RCU=y
+CONFIG_PREEMPT_VOLUNTARY=y
+CONFIG_PTP_1588_CLOCK=y
+CONFIG_PTP_1588_CLOCK_OPTIONAL=y
+CONFIG_RISCV_IOMMU=y
+CONFIG_RISCV_IOMMU_PCI=y
+CONFIG_RISCV_IOMMU_SPACEMIT_K3=y
+CONFIG_RISCV_ISA_V=y
+CONFIG_RISCV_ISA_V_DEFAULT_ENABLE=y
+CONFIG_RISCV_ISA_VENDOR_EXT=y
+CONFIG_RISCV_ISA_VENDOR_EXT_MIPS=y
+CONFIG_RISCV_ISA_VENDOR_EXT_SIFIVE=y
+CONFIG_RISCV_ISA_VENDOR_EXT_THEAD=y
+CONFIG_RISCV_ISA_V_PREEMPTIVE=y
+CONFIG_RISCV_ISA_V_UCOPY_THRESHOLD=768
+CONFIG_TRANSPARENT_HUGEPAGE=y
+CONFIG_TRANSPARENT_HUGEPAGE_MADVISE=y
+CONFIG_USB_GADGET=y
+CONFIG_USB_GADGET_STORAGE_NUM_BUFFERS=2
+CONFIG_USB_GADGET_VBUS_DRAW=2
+CONFIG_USB_XHCI_HCD=y
+CONFIG_VFIO=y
+CONFIG_VFIO_CONTAINER=y
+CONFIG_VFIO_GROUP=y
+CONFIG_VFIO_IOMMU_TYPE1=y
+CONFIG_VFIO_PCI=y
+CONFIG_VFIO_PCI_CORE=y
+CONFIG_VFIO_PCI_INTX=y
+CONFIG_VFIO_VIRQFD=y
+CONFIG_XDP_SOCKETS=y
+CONFIG_XDP_SOCKETS_DIAG=m
+MemTotal:       32828820 kB
+MemFree:        31761132 kB
+MemAvailable:   32228504 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+FileHugePages:         0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+always [madvise] never
+
+######## memory / numa ########
+               total        used        free      shared  buff/cache   available
+内存：            31           0          30           0           0          30
+交换：             0           0           0
+
+######## pci ########
+0000:00:00.0 PCI bridge [0604]: SpacemiT X100 PCIe Root Complex [201f:0002] (rev 01)
+0002:00:00.0 PCI bridge [0604]: SpacemiT X100 PCIe Root Complex [201f:0002] (rev 01)
+0002:01:00.0 Ethernet controller [0200]: Realtek Semiconductor Co., Ltd. RTL8127 10GbE Controller [10ec:8127] (rev 08)
+0004:00:00.0 PCI bridge [0604]: SpacemiT X100 PCIe Root Complex [201f:0002] (rev 01)
+0004:01:00.0 Network controller [0280]: Realtek Semiconductor Co., Ltd. RTL8852BE PCIe 802.11ax Wireless Network Controller [10ec:b852]
+0000:00:00.0
+0002:00:00.0
+0002:01:00.0
+0004:00:00.0
+0004:01:00.0
+
+######## usb ########
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 003 Device 002: ID 0bda:b85b Realtek Semiconductor Corp. Bluetooth Radio
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 005 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 006 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 007 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 007 Device 002: ID 1a40:0101 Terminus Technology Inc. Hub
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 5000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Wireless, Driver=btusb, 12M
+    |__ Port 001: Dev 002, If 1, Class=Wireless, Driver=btusb, 12M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 5000M
+/:  Bus 005.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+/:  Bus 006.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 5000M
+/:  Bus 007.Port 001: Dev 001, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+
+######## network ########
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+end0             DOWN           50:0a:52:0e:01:a9 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+enP2p1s0         DOWN           50:0a:52:0b:88:d4 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+wlP4p1s0         DOWN           c0:8b:27:5c:2d:e3 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+usb0             UP             02:00:77:00:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+end0             DOWN           
+enP2p1s0         DOWN           
+wlP4p1s0         DOWN           
+usb0             UP             192.168.77.1/24 fe80::77ff:fe00:1/64 
+--- enP2p1s0
+driver: r8127
+version: 11.015.00-NAPI-PTP-RSS
+firmware-version: 
+expansion-rom-version: 
+bus-info: 0002:01:00.0
+	Supported link modes:   1000baseT/Full
+	Speed: Unknown!
+	Link detected: no
+	hardware-transmit
+	hardware-receive
+	hardware-raw-clock
+--- end0
+driver: st_gmac
+version: 6.18.3-generic
+firmware-version: 
+expansion-rom-version: 
+bus-info: cac80000.ethernet
+	Supported link modes:   10baseT/Full
+	Speed: Unknown!
+	Link detected: no
+	hardware-transmit
+	hardware-receive
+	hardware-raw-clock
+--- usb0
+driver: g_ether
+version: 29-May-2008
+firmware-version: dwc3-gadget
+expansion-rom-version: 
+bus-info: gadget.0
+	Link detected: yes
+PTP Hardware Clock: none
+--- wlP4p1s0
+driver: rtw89_8852be
+version: 6.18.3-generic
+firmware-version: N/A
+expansion-rom-version: 
+bus-info: 0004:01:00.0
+	Link detected: no
+PTP Hardware Clock: none
+/dev/ptp0
+/dev/ptp1
+
+######## accelerators / AI ########
+dri
+input
+mem
+rpmsg_ctrl0
+tcm
+uinput
+video-dec0
+video0
+EtherCAT ai_dma aidma_list ata_device ata_link ata_port backlight bdi block bluetooth bsg chromeos devfreq devlink display dma dma_heap dma_msi drm dvb gpio graphics hidraw hwmon i2c-dev ieee80211 input iommu leds mdio_bus mem misc mmc_host mtd net nvme nvme-generic nvme-subsystem pci_bus pci_epc phy power_supply pps ptp pwm rc regulator remoteproc retimer rfkill rpmsg rtc scsi_device scsi_disk scsi_host sound spi_master spidev thermal tpm tpmrm tty typec typec_mux udc udma usb_power_delivery usb_role usbmisc vc vfio vfio-dev video4linux vtconsole wakeup watchdog 
+/sys/class/drm:
+card0
+card1
+card1-eDP-1
+card2
+card2-DP-1
+renderD128
+version
+
+/sys/class/remoteproc:
+remoteproc0
+
+/sys/class/rpmsg:
+rpmsg_ctrl0
+/sys/class/remoteproc/remoteproc0 name=rcpu_rproc1 state=attached fw=unknown
+Module rfcomm cmac algif_hash qrtr algif_skcipher af_alg rtw89_8852be rtw89_8852b rtw89_8852b_common rtw89_pci rtw89_core binfmt_misc btusb btintel btbcm mac80211 btmtk snd_soc_es8326 btrtl bluetooth sha256 fusb301 cfg80211 ecdh_generic ecc r8127 libarc4 sch_fq_codel nfnetlink autofs4 
+[    0.000000] SBI implementation ID=0x1 Version=0x10006
+[    0.000000] SBI TIME extension detected
+[    0.000000] OF: reserved mem: 0x0000000100200000..0x00000001003fffff (2048 KiB) nomap non-reusable rcpu0_pwr@100200000
+[    0.000000] OF: reserved mem: 0x0000000100400000..0x00000001005fffff (2048 KiB) nomap non-reusable rcpu0_heap@100400000
+[    0.000000] OF: reserved mem: 0x00000000c087c000..0x00000000c087ffff (16 KiB) nomap non-reusable rcpu0_misc-used@c087c000
+[    0.000000] OF: reserved mem: 0x00000001006fc000..0x00000001006fffff (16 KiB) nomap non-reusable rcpu0_rsc_table@1006fc000
+[    0.000000] OF: reserved mem: 0x0000000100800000..0x00000001009fffff (2048 KiB) nomap non-reusable rcpu1_runtime@100800000
+[    0.000000] OF: reserved mem: 0x0000000100a00000..0x0000000100bfffff (2048 KiB) nomap non-reusable rcpu1_heap@100a00000
+[    0.000000] OF: reserved mem: 0x00000000c0872000..0x00000000c0875fff (16 KiB) nomap non-reusable rcpu1_misc-used@c0872000
+[    0.000000] OF: reserved mem: 0x00000000c0868000..0x00000000c086bfff (16 KiB) nomap non-reusable sram_for_tcm@c0868000
+[    0.000000] OF: reserved mem: 0x0000000100cfc000..0x0000000100cfffff (16 KiB) nomap non-reusable rcpu1_rsc_table@100cfc000
+[    0.000000] OF: reserved mem: 0x0000000100d00000..0x0000000100dfffff (1024 KiB) nomap non-reusable rcpu_dtb_table@100d00000
+               rcpu1_runtime@100800000 (0x0000000100800000--0x0000000100a00000) overlaps with mmode_resv5@1,800000 (0x0000000100800000--0x0000000100c00000)
+               mmode_resv5@1,800000 (0x0000000100800000--0x0000000100c00000) overlaps with rcpu1_heap@100a00000 (0x0000000100a00000--0x0000000100c00000)
+[    0.000000] percpu: Embedded 52 pages/cpu s88600 r8192 d116200 u212992
+[    0.000000] Kernel command line: plymouth.prefer-fbcon plymouth.ignore-serial-consoles splash loglevel=8 mtdparts=d420c000.spi:128K@0(bootinfo),512K@128K(fsbl),64K@640K(env),1M@704K(esos),384K@1728K(opensbi),-@2112K(uboot) rootfstype=ext4 root=PARTUUID=9092ad87-8f85-4e8a-9052-560d961b8a26 bootfs=PARTUUID=cc3894bd-ca14-496b-9a73-ae7db83d68cb boot_mode=nor earlycon=sbi console=ttyS0,115200 random.trust_bootloader=1 unaligned_scalar_speed=fast unaligned_vector_speed=fast
+[    0.007987] riscv-timer: Timer interrupt in S-mode is available via sstc extension
+[    0.025202] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[    0.088911] Timer migration: 2 hierarchy levels; 8 children per group; 2 crossnode level
+[    0.159891] posixtimers hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.230003] vector unaligned access speed set to 'fast' (3) by command line
+[    0.620562] workingset: timestamp_bits=46 max_order=23 bucket_order=0
+[    0.775590] tcm 0.tcm: direct mmap phys 0x0 size 0x300000 block_size 0x60000 block_num 8 via /dev/tcm
+[    1.382331] Timer 0: loop_delay_fastclk is 26
+[    1.457344] remoteproc remoteproc0: rcpu_rproc1 is available
+[    1.469773] remoteproc remoteproc0: attaching to rcpu_rproc1
+[    1.513936] remoteproc remoteproc0: remote processor rcpu_rproc1 is now attached
+[    1.883788] pci_bus 0004:00: root bus resource [io  0x100000-0x1fffff] (bus address [0x0000-0xfffff])
+[    1.944820] pci 0004:00:00.0:   bridge window [io  0x100000-0x100fff]
+[    2.195982] pci 0004:01:00.0: BAR 0 [io  0x100000-0x1000ff]
+[    2.272899] pci_bus 0000:00: root bus resource [io  0x200000-0x2fffff] (bus address [0x10000-0x10ffff])
+[    2.283119] pci 0004:00:00.0: bridge window [io  0x100000-0x100fff]: assigned
+[    2.288807] pci 0002:00:00.0: bridge window [io  0x1000-0x1fff]: assigned
+[    2.288859] pci 0002:01:00.0: BAR 0 [io  0x1000-0x10ff]: assigned
+[    2.288872] pci 0002:00:00.0:   bridge window [io  0x1000-0x1fff]
+[    2.312671] pci 0004:01:00.0: BAR 0 [io  0x100000-0x1000ff]: assigned
+[    2.343971] pci 0004:00:00.0:   bridge window [io  0x100000-0x100fff]
+[    2.355087] pci_bus 0004:00: resource 4 [io  0x100000-0x1fffff]
+[    2.392582] pci_bus 0004:01: resource 0 [io  0x100000-0x100fff]
+[    2.412520] 0x0000000b0000-0x0000001b0000 : "esos"
+avahi-utils 0.8-18ubuntu1
+libblas-dev:riscv64 3.12.1-7ubuntu1
+libblas3:riscv64 3.12.1-7ubuntu1
+libfftw3-bin 3.3.10-2fakesync1build3
+libfftw3-dev:riscv64 3.3.10-2fakesync1build3
+libfftw3-double3:riscv64 3.3.10-2fakesync1build3
+libfftw3-long3:riscv64 3.3.10-2fakesync1build3
+libfftw3-single3:riscv64 3.3.10-2fakesync1build3
+liblastlog2-2:riscv64 2.41.3-3ubuntu2
+libonnx1t64:riscv64 1.20.0-1
+libonnxruntime-providers:riscv64 1.23.2+dfsg-6ubuntu1
+libonnxruntime1.23:riscv64 1.23.2+dfsg-6ubuntu1
+libopenblas-dev:riscv64 0.3.32+ds-5
+libopenblas-pthread-dev:riscv64 0.3.32+ds-5
+libopenblas0:riscv64 0.3.32+ds-5
+libopenblas0-pthread:riscv64 0.3.32+ds-5
+
+######## toolchain ########
+gcc (Bianbu 15.2.0-16ubuntu1bb5) 15.2.0
+  --print-supported-extensions 		-march=help
+  -march=                     		rv64imafdcv_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd_zve32f_zve32x_zve64d_zve64f_zve64x_zvl128b_zvl32b_zvl64b
+  -march=help                 		[disabled]
+  -mcpu=PROCESSOR             		
+  -mtune=PROCESSOR            		spacemit-x100
+    sifive-e20 sifive-e21 sifive-e24 sifive-e31 sifive-e34 sifive-e76 sifive-s21 sifive-s51 sifive-s54 sifive-s76 sifive-u54 sifive-u74 sifive-x280 sifive-p450 sifive-p670 spacemit-a100 spacemit-x60 spacemit-x100 thead-c906 tt-ascalon-d8 xiangshan-nanhu
+    rocket sifive-3-series sifive-5-series sifive-7-series sifive-p400-series sifive-p600-series tt-ascalon-d8 thead-c906 xiangshan-nanhu generic-ooo spacemit-a100 spacemit-x60 spacemit-x100 size sifive-e20 sifive-e21 sifive-e24 sifive-e31 sifive-e34 sifive-e76 sifive-s21 sifive-s51 sifive-s54 sifive-s76 sifive-u54 sifive-u74 sifive-x280 sifive-p450 sifive-p670
+Python 3.14.4
+cmake version 4.2.3
+1.13.2
+
+######## storage ########
+文件系统        容量  已用  可用 已用% 挂载点
+/dev/sda3       117G  7.2G  104G    7% /
+/dev/sda3       117G  7.2G  104G    7% /
+NAME        SIZE TYPE MOUNTPOINT MODEL
+sda       119.2G disk            YMUS8B5TH1A1C1
+├─sda1      256M part            
+├─sda2      256M part /boot      
+└─sda3    118.7G part /          
+mtdblock0     8M disk            
+mtdblock1   128K disk            
+mtdblock2   512K disk            
+mtdblock3    64K disk            
+mtdblock4     1M disk            
+mtdblock5   384K disk            
+mtdblock6   5.9M disk            
+
+######## thermal / power ########
+thermal_top 53000
+thermal_vpu 50000
+thermal_gpu 53000
+thermal_cluster0 54000
+thermal_cluster1 50000
+thermal_cluster2 53000
+thermal_cluster3 51000
+
+######## /opt/oai tree (recent) ########
+total 468
+drwxr-xr-x  4 root root   4096 Nov 12 01:51 .
+drwxr-xr-x  4 root root   4096 Nov 11 17:56 ..
+-rw-r--r--  1 root root    318 Nov 12 00:21 build_ldpc_only.log
+-rw-r--r--  1 root root  10325 Nov 11 18:02 build_nohup.out
+-rw-r--r--  1 root root  10175 Nov 11 18:02 build_phy_sim.log
+-rwxr-xr-x  1 root root    716 Nov 11 17:54 k3_install_asn1c.sh
+-rwxr-xr-x  1 root root    262 Nov 12 00:32 k3_ldpctest_a100.sh
+-rwxr-xr-x  1 root root   1297 Nov 11 17:57 k3_oai_patch_and_build.sh
+-rw-r--r--  1 root root    445 Nov 11 18:04 k3_patch_log_c.py
+-rw-r--r--  1 root root   2622 Nov 11 18:01 k3_patch_riscv64.py
+-rw-r--r--  1 root root   1498 Nov 11 18:18 k3_patch_sse_intrin.py
+-rw-r--r--  1 root root   3057 Nov 11 18:03 k3_patch_time_meas.py
+-rw-r--r--  1 root root  50749 Nov 12 00:25 ldpctest_baseline_k3.txt
+-rw-r--r--  1 root root  50801 Nov 12 00:33 ldpctest_baseline_k3_a100.txt
+drwxr-xr-x 22 root root   4096 Nov 11 17:52 openairinterface5g
+drwx------  7 root root   4096 Nov 12 01:50 spacemit-oai-patch
+-rw-r--r--  1 root root 156009 Nov 12 00:51 spacemit_ldpc_bench.log
+-rw-r--r--  1 root root  81418 Nov 12 01:31 spacemit_ldpc_bench_bn.log
+-rw-r--r--  1 root root  53338 Nov 12 01:51 spacemit_ldpc_bench_mpass.log
+/opt/oai/openairinterface5g/.git
+
+######## oai git state ########
+dfb296a Merge remote-tracking branch 'origin/integration_2026_w45' into develop
+ M CMakeLists.txt
+ M cmake_targets/tools/build_helper
+ M common/utils/LOG/log.c
+ M common/utils/threadPool/task_ans.h
+ M common/utils/time_meas.h
+ M openair1/PHY/CODING/CMakeLists.txt
+ M openair1/PHY/CODING/nrLDPC_coding/nrLDPC_coding_segment/nrLDPC_coding_segment_encoder.c
+ M openair1/PHY/CODING/nrLDPC_decoder/nrLDPC_bnProc.h
+ M openair1/PHY/CODING/nrLDPC_decoder/nrLDPC_cnProc.h
+ M openair1/PHY/CODING/nrLDPC_decoder/nrLDPC_decoder.c
+ M openair1/PHY/CODING/nrLDPC_decoder/nrLDPC_mPass.h
+ M openair1/PHY/sse_intrin.h
+?? common/utils/spacemit_hmp.c
+?? common/utils/spacemit_hmp.h
+?? openair1/PHY/CODING/nrLDPC_decoder/nrLDPC_bnProc_rvv.h
+?? openair1/PHY/CODING/nrLDPC_decoder/nrLDPC_cnProcPc_rvv.h
+?? openair1/PHY/CODING/nrLDPC_decoder/nrLDPC_cnProc_rvv.h
+?? openair1/PHY/CODING/nrLDPC_decoder/nrLDPC_llr2bit_rvv.h
+?? openair1/PHY/CODING/nrLDPC_decoder/nrLDPC_mPass_rvv.h
+* develop
+  remotes/origin/develop
+origin	https://gitlab.eurecom.fr/oai/openairinterface5g.git (fetch)
+origin	https://gitlab.eurecom.fr/oai/openairinterface5g.git (push)
+
+######## recent files anywhere relevant (since 11-12 11:00) ########
+/opt/oai/openairinterface5g/.git/index
+/home/initer/.local/state/wireplumber/stream-properties
+/home/initer/.local/share/sddm/wayland-session.log
+/tmp/k3_survey_20261114.txt
+/tmp/k3_survey.sh
+/tmp/.X0-lock
+/tmp/labwc-log
+
+######## build dir recent binaries ########
+total 76544
+-rw-r--r--  1 root root       92 Nov 12 10:10 ldpctestStats.m
+-rw-r--r--  1 root root      406 Nov 12 10:10 ldpctest_BG_0_Zc_0_rate_1-3_Kprime_8448_maxit_5.txt
+-rw-r--r--  1 root root  3951267 Nov 12 09:19 .ninja_log
+-rw-r--r--  1 root root  1901904 Nov 12 09:19 .ninja_deps
+-rwxr-xr-x  1 root root  3719144 Nov 12 09:19 libldpc_spacemit.so
+-rw-r--r--  1 root root 43315121 Nov 12 08:42 build.ninja
+-rw-r--r--  1 root root      464 Nov 12 08:42 CTestTestfile.cmake
+-rw-r--r--  1 root root     3899 Nov 12 08:42 cmake_install.cmake
+-rw-r--r--  1 root root       71 Nov 12 08:42 cpm-package-lock.cmake
+-rwxr-xr-x  1 root root  3820552 Nov 12 00:45 libldpc.so
+-rwxr-xr-x  1 root root  1158176 Nov 12 00:45 libldpc_orig.so
+-rwxr-xr-x  1 root root   811152 Nov 12 00:21 ldpctest
+-rw-r--r--  1 root root 11283458 Nov 12 00:16 libPHY_COMMON.a
+-rw-r--r--  1 root root  4037576 Nov 11 18:19 libSIMU.a
+-rw-r--r--  1 root root  1929116 Nov 11 18:19 libPHY_NR_COMMON.a
+-rw-r--r--  1 root root   848852 Nov 11 18:18 libUTIL.a
+-rwxr-xr-x  1 root root     9128 Nov 11 18:11 libdfts.so
+-rw-r--r--  1 root root  1465700 Nov 11 18:05 libCONFIG_LIB.a
+-rw-r--r--  1 root root     2487 Nov 11 18:02 genidsConfig.cmake
+-rw-r--r--  1 root root     2515 Nov 11 18:02 _check_vcdConfig.cmake
+-rw-r--r--  1 root root    28101 Nov 11 18:01 CMakeCache.txt
+
+######## shell history (work-related lines only, credential-looking lines dropped) ########
+
+######## running procs ########
+    PID     ELAPSED %CPU %MEM COMMAND
+   4186       00:01 44.2  0.1 python3
+   4158       00:01 29.4  0.0 systemd
+   4204       00:01  6.5  0.0 bash
+   4153       00:01  1.5  0.0 sshd-session
+      1       04:31  1.1  0.0 systemd
+   4187       00:01  0.8  0.0 dbus-daemon
+     95       04:31  0.8  0.0 kworker/u65:0-kvfree_rcu_reclaim
+   1172       04:18  0.3  0.0 start-bianbu-in
+    920       04:19  0.3  0.0 wpa_supplicant
+   1169       04:18  0.2  0.1 python3
+    492       04:21  0.2  0.0 systemd-udevd
+    230       04:29  0.2  0.0 kworker/u65:4-kvfree_rcu_reclaim
+   1244       04:18  0.2  0.2 labwc
+   1142       04:19  0.2  0.0 systemd
+SURVEY_DONE

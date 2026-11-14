@@ -1,0 +1,85 @@
+diff --git a/openair1/PHY/CODING/nrLDPC_coding/nrLDPC_coding_segment/nrLDPC_coding_segment_encoder.c b/openair1/PHY/CODING/nrLDPC_coding/nrLDPC_coding_segment/nrLDPC_coding_segment_encoder.c
+index d2e0047..7560aed 100644
+--- a/openair1/PHY/CODING/nrLDPC_coding/nrLDPC_coding_segment/nrLDPC_coding_segment_encoder.c
++++ b/openair1/PHY/CODING/nrLDPC_coding/nrLDPC_coding_segment/nrLDPC_coding_segment_encoder.c
+@@ -11,10 +11,23 @@
+ #include "PHY/CODING/coding_defs.h"
+ #include "PHY/CODING/nrLDPC_coding/nrLDPC_coding_interface.h"
+ #include "PHY/CODING/nrLDPC_extern.h"
++#include "PHY/sse_intrin.h"
+ #include "common/utils/LOG/log.h"
+ #include "common/utils/nr/nr_common.h"
+ #include <openair2/UTIL/OPT/opt.h>
+ 
++#if defined(__riscv)
++/* k3: OR the 32 bits of v into the little-endian bit stream at p, starting at bit offset
++ * bit (0..31). Replaces the MMX sequence below, whose SIMDe fallback does not return 0
++ * for a 32-bit lane shifted by 32. */
++static inline void k3_or_bits32(uint32_t *p, uint32_t v, uint32_t bit)
++{
++  uint64_t w = (uint64_t)v << bit;
++  p[0] |= (uint32_t)w;
++  p[1] |= (uint32_t)(w >> 32);
++}
++#endif
++
+ #include <syscall.h>
+ 
+ #define DEBUG_LDPC_ENCODING
+@@ -145,12 +158,16 @@ static void write_task_output(uint8_t *f,
+         uint32_t Eoffset2_byte = Eoffset2 >> 5;
+         uint32_t Eoffset2_bit = Eoffset2 & 31;
+         int tmp = _mm256_movemask_epi8(_mm256_slli_epi16(((__m256i *)f)[i >> 5], 7 - j));
++#if defined(__riscv) /* k3: see k3_or_bits32 */
++        k3_or_bits32(output_p + Eoffset2_byte, (uint32_t)tmp, Eoffset2_bit);
++#else
+         __m64 tmp64 = _mm_set1_pi32(tmp);
+         __m64 out64 = _mm_set_pi32(*(output_p + Eoffset2_byte + 1), *(output_p + Eoffset2_byte));
+         __m64 tmp64b = _mm_or_si64(out64, _mm_slli_pi32(tmp64, Eoffset2_bit));
+         __m64 tmp64c = _mm_or_si64(out64, _mm_srli_pi32(tmp64, (32 - Eoffset2_bit)));
+         *(output_p + Eoffset2_byte) = _m_to_int(tmp64b);
+         *(output_p + Eoffset2_byte + 1) = _m_to_int(_mm_srli_si64(tmp64c, 32));
++#endif
+         Eoffset2 += E;
+       }
+     } else {
+@@ -162,12 +179,16 @@ static void write_task_output(uint8_t *f,
+       uint32_t Eoffset2_byte = Eoffset2 >> 5;
+       uint32_t Eoffset2_bit = Eoffset2 & 31;
+       int tmp = _mm256_movemask_epi8(_mm256_slli_epi16(((__m256i *)f2)[i >> 5], 7 - j));
++#if defined(__riscv) /* k3: see k3_or_bits32 */
++      k3_or_bits32(output_p + Eoffset2_byte, (uint32_t)tmp, Eoffset2_bit);
++#else
+       __m64 tmp64 = _mm_set1_pi32(tmp);
+       __m64 out64 = _mm_set_pi32(*(output_p + Eoffset2_byte + 1), *(output_p + Eoffset2_byte));
+       __m64 tmp64b = _mm_or_si64(out64, _mm_slli_pi32(tmp64, Eoffset2_bit));
+       __m64 tmp64c = _mm_or_si64(out64, _mm_srli_pi32(tmp64, (32 - Eoffset2_bit)));
+       *(output_p + Eoffset2_byte)  = _m_to_int(tmp64b);
+       *(output_p + Eoffset2_byte + 1) = _m_to_int(_mm_srli_si64(tmp64c, 32));
++#endif
+       Eoffset2 += E2;
+     }
+     output_p++;
+diff --git a/openair1/PHY/TOOLS/oai_dfts.c b/openair1/PHY/TOOLS/oai_dfts.c
+index cbcde85..2d562df 100644
+--- a/openair1/PHY/TOOLS/oai_dfts.c
++++ b/openair1/PHY/TOOLS/oai_dfts.c
+@@ -2,7 +2,7 @@
+  * SPDX-License-Identifier: LicenseRef-CSSL-1.0
+  */
+ 
+-#if defined(__x86_64__) || defined(__i386__)
++#if defined(__x86_64__) || defined(__i386__) || defined(__riscv) /* k3: riscv64 via SIMDe */
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -10,7 +10,9 @@
+ #include <math.h>
+ #include <stddef.h>
+ #include <complex.h>
++#if !defined(__riscv)
+ #include <immintrin.h>
++#endif
+ #include "../sse_intrin.h"
+ #include "assertions.h"
+ #define OAIDFTS_MAIN

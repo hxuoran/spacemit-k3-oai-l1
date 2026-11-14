@@ -1,0 +1,14 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 05:25:39 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 51 -r 51 -W 1 -y 1 -z 1 -P --loader.ldpc.shlibversion _nosuchlib
+CMDLINE: "./nr_ulsim" "-n" "100" "-s" "25" "-S" "25.2" "-m" "16" "-R" "51" "-r" "51" "-W" "1" "-y" "1" "-z" "1" "-P" "--loader.ldpc.shlibversion" "_nosuchlib" 
+[LOADER] library libldpc_nosuchlib.so is not loaded: libldpc_nosuchlib.so: cannot open shared object file: No such file or directory
+
+Assertion (ret_loader == 0) failed!
+In phy_init_nr_gNB() /opt/oai/openairinterface5g/openair1/PHY/INIT/nr_init.c:147
+error loading LDPC library
+
+Exiting execution
+Initializing random number generator, seed 9452853785415019727
+Setting SNR0 to 25.000000
+Setting SNR1 to 25.200000
+Exiting at: /opt/oai/openairinterface5g/openair1/PHY/INIT/nr_init.c:147 phy_init_nr_gNB(), _Assert_Exit_
+exit=255

@@ -1,0 +1,45 @@
+Initializing random number generator, seed 2340328372002484968
+CMDLINE: "./ldpctest" "-n" "20" "-s" "3.0" "-S" "1" "-t" "0.2" "-l" "8448" "-r" "1" "-d" "3" "-i" "5" 
+[NR_PHY] loading LDPC version 
+[0m[NR_PHY] loading LDPC version _orig
+[0m             ldpc_encoder:        16168.558 us;       19100.833 us;        2136.414 us;              20;
+       ldpc_encoder_optim:          240.499 us;         221.625 us;          84.813 us;              20;
+ldpc_encoder_optim(input):           12.495 us;          12.500 us;           0.137 us;              20;
+ldpc_encoder_optim(parity):          223.799 us;         205.708 us;          81.350 us;              20;
+ldpc_encoder_optim(output):            1.637 us;           1.584 us;           0.371 us;              20;
+             ldpc_decoder:         2159.347 us;        2175.417 us;          33.692 us;              20;
+handling optarg n
+handling optarg s
+handling optarg S
+handling optarg t
+handling optarg l
+handling optarg r
+handling optarg d
+handling optarg i
+block length 8448: 
+n_trials 20: 
+SNR0 3.000000: 
+loading 
+Linear SNR: 5 0.665087, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 3.000000, BLER 0.000000 (0/20)
+SNR 3.000000, BER 0.000000 (0/20)
+SNR 3.000000, Uncoded BER 0.124586 (0/20)
+SNR 3.000000, Mean iterations: 4.000000
+SNR 3.000000, Std iterations: 0.000000
+SNR 3.000000, Max iterations: 4
+
+Encoding time mean:         240.500 us
+Encoding time std:          84.813 us
+Encoding time max:         221.625 us
+
+Decoding time mean:        2159.348 us
+Decoding time std:          33.692 us
+Decoding time max:        2175.417 us

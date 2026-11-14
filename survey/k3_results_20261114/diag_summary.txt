@@ -1,0 +1,29 @@
+## A. TB size sweep, default libldpc (SIMDe)
+m0_r5                  n_errors (20/20,20/20,20/20,20/20) (negative CRC), false_positive 0/20, errors_scrambling (0/27600,0/27600,0/2
+TBS 160 bits/slot
+    |__ ULSCH segments decoding time       236.15 us ( 80 trials)		(18892.12 tot
+m9_r25                 n_errors (20/20,20/20,20/20,20/20) (negative CRC), false_positive 0/20, errors_scrambling (0/138000,0/138000,0
+TBS 4608 bits/slot
+    |__ ULSCH segments decoding time       1246.48 us ( 80 trials)		(99718.21 to
+m9_r50                 n_errors (20/20,20/20,20/20,20/20) (negative CRC), false_positive 0/20, errors_scrambling (0/276000,0/276000,0
+TBS 9224 bits/slot
+    |__ ULSCH segments decoding time       725.74 us (160 trials)		(116117.63 to
+m16_r20                n_errors (20/20,20/20,20/20,20/20) (negative CRC), false_positive 0/20, errors_scrambling (0/220800,0/220800,0
+TBS 7040 bits/slot
+    |__ ULSCH segments decoding time       2140.34 us ( 80 trials)		(171227.67 t
+m16_r51                n_errors (20/20,20/20,20/20,20/20) (negative CRC), false_positive 0/20, errors_scrambling (0/563040,0/563040,0
+TBS 17928 bits/slot
+    |__ ULSCH segments decoding time       793.96 us (240 trials)		(190550.17 to
+## B. library variants at a failing point (m16 r51)
+libldpc.so libldpc_orig.so libldpc_spacemit.so 
+m16_r51_orig           n_errors (20/20,20/20,20/20,20/20) (negative CRC), false_positive 0/20, errors_scrambling (0/563040,0/563040,0
+TBS 17928 bits/slot
+    |__ ULSCH segments decoding time       794.72 us (240 trials)		(190733.75 to
+m16_r51_spacemit       n_errors (20/20,20/20,20/20,20/20) (negative CRC), false_positive 0/20, errors_scrambling (0/563040,0/563040,0
+TBS 17928 bits/slot
+    |__ ULSCH segments decoding time       224.20 us (240 trials)		(53808.29 tot
+## C. decoder-only sanity with today's rebuilt libldpc.so (ldpctest, BG1 K'=8448 R1/3, 3.0-3.2 dB)
+SNR 3.000000, BLER 0.000000 (0/20)
+SNR BLER BER UNCODED_BER ENCODER_MEAN ENCODER_STD ENCODER_MAX DECODER_TIME_MEAN DECODER_TIME_STD DECODER_TIME_MAX DECODER_ITER_MEAN DECODER_ITER_STD DECODER_ITER_MAX
+3.000000 0.000000 0.000000 0.124586 240.499950 84.812580 221.625000 2159.347850 33.691827 2175.417000 4.000000 0.000000 4 
+BLER_DIAG_DONE

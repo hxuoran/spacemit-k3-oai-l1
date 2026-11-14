@@ -1,0 +1,66 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:28:35 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 51 -r 51 -W 1 -y 1 -z 1 -P --loader.ldpc.shlibversion _spacemit
+CMDLINE: "./nr_ulsim" "-n" "100" "-s" "25" "-S" "25.2" "-m" "16" "-R" "51" "-r" "51" "-W" "1" "-y" "1" "-z" "1" "-P" "--loader.ldpc.shlibversion" "_spacemit" 
+Initializing random number generator, seed 3442494732516462802
+Setting SNR0 to 25.000000
+Setting SNR1 to 25.200000
+AWGN: ricean_factor 0.000000
+Pre-allocating padded host memory for the CPU channel pipeline...
+[ULSIM]: length_dmrs: 1, l_prime_mask: 1	number_dmrs_symbols: 1, mapping_type: 1 add_pos: 0 
+[ULSIM]: CDM groups: 1, dmrs_config_type: 0, num_rbs: 51, nb_symb_sch: 12, start_symbol 0
+[ULSIM]: MCS: 16, mod order: 4, code_rate: 6580
+[ULSIM]: VALUE OF G: 28152, TBS: 17928
+*****************************************
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/2815200,0/0,0/0,0/0)
+
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 17928.0000 bits/slot, Eff Throughput 100.00, TBS 17928 bits/slot
+DMRS-PUSCH delay estimation: min 0, max 0, average 0.0
+*****************************************
+
+UE TX
+|__ PHY_PROC_TX                            1404.47 us (100 trials)		(140447.00 total [ms])
+|__ PUSCH_PROC_STATS                       268.03 us (100 trials)		(26803.04 total [ms])
+|__ UCI_ON_PUSCH_MAPPING                     0.00 us (  0 trials)		(  0.00 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              168.05 us (100 trials)		(16804.75 total [ms])
+|__ ULSCH_ENCODING_STATS                   204.44 us (100 trials)		(20443.83 total [ms])
+|__ OFDM_MOD_STATS                         1135.71 us (100 trials)		(113570.62 total [ms])
+
+gNB RX
+Total PHY proc rx                           1501.37 us (100 trials)
+ Statistics std=27.14, min=1490.62, q1=1492.92, median=1494.67, q3=1502.12, max=1536.88 µs (on 100 trials)
+|__ gNB OFDM demod + RX rotation           1452.35 us (100 trials)		(145235.17 total [ms])
+|__ RX PUSCH time                          565.78 us (100 trials)		(56578.25 total [ms])
+    |__ ULSCH channel estimation time      170.86 us (100 trials)		(17085.75 total [ms])
+        |__ Antenna Processing time        145.83 us (100 trials)
+    |__ RX PUSCH Initialization time        13.86 us (100 trials)		(1386.12 total [ms])
+    |__ RX PUSCH Symbol Processing time    379.86 us (100 trials)		(37986.45 total [ms])
+        |__ RX PUSCH extraction              0.67 us (100 trials)
+        |__ RX PUSCH channel compensation    0.00 us (100 trials)
+        |__ RX PUSCH LLR                     0.00 us (100 trials)
+        |__ RX PUSCH layer demapping         0.00 us (100 trials)
+        |__ RX PUSCH unscrambling            0.00 us (100 trials)
+|__ ULSCH total decoding time              934.47 us (100 trials)		(93446.62 total [ms])
+    |__ ULSCH segments decoding time       242.23 us (300 trials)		(72668.79 total [ms])
+|__ RX SRS time                              0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ Generate SRS sequence time           0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ Get SRS signal time                  0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS channel estimation time          0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS timing advance estimation time   0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS report TLV build time            0.00 us (  0 trials)		(  0.00 total [ms])
+        |__ SRS beam report build time       0.00 us (  0 trials)
+        |__ SRS IQ matrix build time         0.00 us (  0 trials)
+|__ Multipath Channel (CPU)                 99.92 us (100 trials)		(9991.63 total [ms])
+|__ Add Noise (CPU)                        339.14 us (100 trials)		(33914.25 total [ms])
+
+*************
+PUSCH test OK
+*************
+
+Num RB:	51
+Num symbols:	12
+MCS:	16
+DMRS config type:	0
+DMRS add pos:	0
+PUSCH mapping type:	1
+DMRS length:	1
+DMRS CDM gr w/o data:	1
+exit=0

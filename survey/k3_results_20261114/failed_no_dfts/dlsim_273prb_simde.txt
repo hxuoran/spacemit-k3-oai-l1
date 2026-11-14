@@ -1,0 +1,14 @@
+# machine=k3 6.18.3-generic date=2026-11-14 04:30:11 CST cores=4-7 cmd: ./nr_dlsim -n 30 -s 25 -S 25.2 -e 16 -R 273 -b 273 -x 1 -y 1 -z 1 -P
+CMDLINE: "./nr_dlsim" "-n" "30" "-s" "25" "-S" "25.2" "-e" "16" "-R" "273" "-b" "273" "-x" "1" "-y" "1" "-z" "1" "-P" 
+Initializing random number generator, seed 13745042964063313740
+Setting SNR0 to 25.000000
+Setting SNR1 to 25.200000
+Pre-allocating padded host memory for the CPU channel pipeline...
+[LOADER] load_module_shlib(): function dft_implementation not found: /opt/oai/openairinterface5g/cmake_targets/ran_build/build/libdfts.so: undefined symbol: dft_implementation
+
+Assertion ((ret >= 0)) failed!
+In load_dftslib() /opt/oai/openairinterface5g/openair1/PHY/TOOLS/dfts_load.c:34
+Error loading dftsc decoder
+Exiting execution
+Exiting at: /opt/oai/openairinterface5g/openair1/PHY/TOOLS/dfts_load.c:34 load_dftslib(), _Assert_Exit_
+exit=255

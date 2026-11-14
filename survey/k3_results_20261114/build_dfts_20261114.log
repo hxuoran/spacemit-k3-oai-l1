@@ -1,0 +1,3 @@
+[1/3] Checking validity of VCD files
+[2/3] Building C object CMakeFiles/dfts.dir/openair1/PHY/TOOLS/oai_dfts.c.o
+[3/3] Linking C shared module libdfts.so

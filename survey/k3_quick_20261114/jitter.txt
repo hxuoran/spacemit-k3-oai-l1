@@ -1,0 +1,10 @@
+# machine=k3 6.18.3-generic date=2026-11-14 04:06:44 CST stage=jitter
+# kernel preempt model: none (voluntary) full lazy   realtime=n/a  isolated=''
+## idle, X100 cpu5, 500us period, 12s
+cpu=5 fifo=1 period_us=500 samples=24000  min=2.9 avg=4.0 p50=4.0 p99=10.0 p99.9=19.3 p99.99=164.3 max=202.7 us  >50us=8 >100us=4 >250us=0
+## idle, A100 cpu13, 500us period, 12s
+cpu=13 fifo=1 period_us=500 samples=24000  min=5.5 avg=7.3 p50=7.4 p99=10.2 p99.9=10.5 p99.99=11.4 max=12.0 us  >50us=0 >100us=0 >250us=0
+## loaded (4 busy X100 cores + 1.5 GB file write), X100 cpu5, 500us, 12s
+cpu=5 fifo=1 period_us=500 samples=24000  min=2.9 avg=4.2 p50=3.8 p99=11.5 p99.9=90.9 p99.99=221.4 max=228.8 us  >50us=46 >100us=23 >250us=0
+## loaded, A100 cpu13, 500us, 12s
+cpu=13 fifo=1 period_us=500 samples=24000  min=5.7 avg=7.4 p50=7.3 p99=8.8 p99.9=9.2 p99.99=9.5 max=13.7 us  >50us=0 >100us=0 >250us=0

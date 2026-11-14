@@ -1,0 +1,3 @@
+[  314.053401] fusb301 1-0025: fusb301_src_detected: Attached_Snk
+[  314.064612] gadget (null): enable vbus monitoring
+[  553.843209] FAT-fs (sda1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.

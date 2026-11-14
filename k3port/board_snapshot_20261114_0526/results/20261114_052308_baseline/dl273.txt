@@ -1,0 +1,54 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 05:23:24 CST cores=4-7 cmd: ./nr_dlsim -n 100 -s 25 -S 25.2 -e 16 -R 273 -b 273 -x 1 -y 1 -z 1 -P
+CMDLINE: "./nr_dlsim" "-n" "100" "-s" "25" "-S" "25.2" "-e" "16" "-R" "273" "-b" "273" "-x" "1" "-y" "1" "-z" "1" "-P" 
+Initializing random number generator, seed 6582225905893929336
+Setting SNR0 to 25.000000
+Setting SNR1 to 25.200000
+Pre-allocating padded host memory for the CPU channel pipeline...
+AWGN: ricean_factor 0.000000
+Allocating 1228800 samples for txdata
+*****************************************
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/15724800,0/0,0/0,0/0)
+
+DLSCH RNTI 1234: current_Qm 4, current_RI 1, total_bytes TX 1254900
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan), Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 100392.0000 bits/slot, Eff Throughput 100.00, TBS 100392 bits/slot
+*****************************************
+
+
+gNB TX function statistics (per 500 us slot, NPRB 273, mcs 16, C 12, block 100392)
+PHY proc tx                                 1318.12 us (100 trials)
+ Statistics std=85.72, min=1298.25, q1=1302.29, median=1304.96, q3=1312.42, max=1413.92 µs (on 100 trials)
+    |__ DCI encoding time                    0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ DLSCH encoding time                823.78 us (100 trials)		(82378.33 total [ms])
+        |__ LDPC encoding time             298.63 us (200 trials)
+    |__ DLSCH modulation time               16.90 us (100 trials)		(1690.16 total [ms])
+    |__ DLSCH scrambling time                7.24 us (100 trials)		(723.79 total [ms])
+        |__ DLSCH Outer CRC time            43.51 us (100 trials)
+    |__ DLSCH PDSCH Generation time        441.75 us (100 trials)		(44175.00 total [ms])
+        |__ DLSCH scrambling time            7.24 us (100 trials)
+        |__ DLSCH mod/lm time               16.90 us (100 trials)
+        |__ DLSCH Resource Mapping time     62.10 us (100 trials)
+        |__ DLSCH Precoding time           339.47 us (100 trials)
+|__ Multipath Channel (CPU)                367.33 us (100 trials)		(36732.96 total [ms])
+|__ Add Noise (CPU)                        1432.28 us (100 trials)		(143228.38 total [ms])
+
+UE function statistics (per 500 us slot)
+|__ RX_PDSCH_STATS                         2331.27 us (100 trials)		(233127.50 total [ms])
+|__ DLSCH_RX_PDCCH_STATS                   860.73 us (100 trials)		(86073.04 total [ms])
+|__ RX_FO_COMPENSATION_STATS                 0.00 us (  0 trials)		(  0.00 total [ms])
+|__ RX_DFT_STATS                           463.38 us (1400 trials)		(648732.78 total [ms])
+|__ DLSCH_CHANNEL_ESTIMATION_STATS         1593.85 us (100 trials)		(159384.79 total [ms])
+|__ DLSCH_DECODING_STATS                   14542.34 us (100 trials)		(1454234.01 total [ms])
+|__ DLSCH_LDPC_DECODING_STATS              1113.93 us (1200 trials)		(1336723.06 total [ms])
+|__ DLSCH_EXTRACT_RBS_STATS                  3.34 us (1300 trials)		(4341.13 total [ms])
+|__ DLSCH_CHANNEL_SCALE_STATS                0.00 us (  0 trials)		(  0.00 total [ms])
+|__ DLSCH_CHANNEL_LEVEL_STATS                0.75 us (1300 trials)		(974.91 total [ms])
+|__ DLSCH_MRC_MMSE_STATS                     0.10 us (1300 trials)		(132.66 total [ms])
+|__ DLSCH_UNSCRAMBLING_STATS               723.72 us (100 trials)		(72372.00 total [ms])
+|__ DLSCH_CHANNEL_COMPENSATION_STATS       130.76 us (1300 trials)		(169985.99 total [ms])
+|__ DLSCH_LLR_STATS                         23.90 us (1300 trials)		(31070.76 total [ms])
+|__ DLSCH_LAYER_DEMAPPING                    0.00 us (  0 trials)		(  0.00 total [ms])
+|__ DLSCH_LLR_LAYER_DEMAP_STATS             24.11 us (1300 trials)		(31345.06 total [ms])
+|__ PHY_RX_PDCCH_STATS                       0.00 us (  0 trials)		(  0.00 total [ms])
+|__ DLSCH_PROCEDURES_STATS                 15278.03 us (100 trials)		(1527803.00 total [ms])
+PDSCH test OK
+exit=0

@@ -1,0 +1,102 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 08:47:17 CST cmd: t0a_ofdm_probe4.sh
+# file=/opt/oai/openairinterface5g/openair1/PHY/MODULATION/slot_fep_nr.c
+216 /opt/oai/openairinterface5g/openair1/PHY/MODULATION/slot_fep_nr.c
+===== meas/dft/ofdm lines =====
+20:                   time_stats_t* dft_stats)
+27:  dft_size_idx_t dftsize = get_dft(frame_parms->ofdm_symbol_size);
+31:    // OFDM Demod
+32:    if (dft_stats) start_meas(dft_stats);
+33:    dft(dftsize, (int16_t *)rxdata[aa], (int16_t *)rxdataF[aa], 1);
+34:    if (dft_stats) stop_meas(dft_stats);
+36:    // FFT-shift
+37:    fftshift_inplace(rxdataF[aa], nb_rb * NR_NB_SC_PER_RB, frame_parms->ofdm_symbol_size);
+40:    apply_nr_rotation_symbol_fftshifted_RX(frame_parms->symbols_per_slot,
+77:  rx_offset += frame_parms->ofdm_symbol_size * symbol;
+81:  // use OFDM symbol from within 1/8th of the CP to avoid ISI
+82:  rx_offset -= (nb_prefix_samples / frame_parms->ofdm_offset_divisor);
+91:        dB_fixed(signal_energy((int32_t *)&rxdata[0][rx_offset], frame_parms->ofdm_symbol_size)));
+93:  c16_t tmp_dft_in[frame_parms->nb_antennas_rx][frame_parms->ofdm_symbol_size] __attribute__((aligned(32)));
+97:    rxdataF_symb_ptr[aa] = &rxdataF[aa][frame_parms->ofdm_symbol_size * symbol];
+99:    if (rx_offset + frame_parms->ofdm_symbol_size > total_samples) {
+101:      memcpy(&tmp_dft_in[aa][0], &rxdata[aa][rx_offset], (total_samples - rx_offset) * sizeof(int32_t));
+102:      memcpy(&tmp_dft_in[aa][total_samples - rx_offset],
+104:             (frame_parms->ofdm_symbol_size - (total_samples - rx_offset)) * sizeof(int32_t));
+105:      rxdata_symb_ptr[aa] = tmp_dft_in[aa];
+111:      start_meas_nr_ue_phy(ue, RX_FO_COMPENSATION_STATS);
+116:                         tmp_dft_in[aa],
+117:                         frame_parms->ofdm_symbol_size);
+118:      stop_meas_nr_ue_phy(ue, RX_FO_COMPENSATION_STATS);
+119:      rxdata_symb_ptr[aa] = tmp_dft_in[aa];
+122:  time_stats_t* dft_stats = NULL;
+123:  if (ue) dft_stats = &ue->phy_cpu_stats.cpu_time_stats[RX_DFT_STATS];
+124:  nr_symbol_fep(frame_parms, slot, symbol, linktype, rxdata_symb_ptr, rxdataF_symb_ptr, dft_stats);
+135:  dft_size_idx_t dftsize = get_dft(fp->ofdm_symbol_size);
+137:  int32_t tmp_dft_in[fp->ofdm_symbol_size] __attribute__((aligned(32)));
+139:  // offset of first OFDM symbol
+140:  uint32_t prefix_length = get_samples_symbol_duration(fp, slot, symbol, 1) - fp->ofdm_symbol_size;
+143:  // use OFDM symbol from within 1/8th of the CP to avoid ISI
+144:  rxdata_offset -= (fp->nb_prefix_samples / fp->ofdm_offset_divisor);
+152:  if (rxdata_offset + fp->ofdm_symbol_size > fp->samples_per_frame) {
+153:    memcpy(&tmp_dft_in[0],
+156:    memcpy(&tmp_dft_in[fp->samples_per_frame - rxdata_offset],
+158:           (fp->ofdm_symbol_size - fp->samples_per_frame + rxdata_offset) * sizeof(int32_t));
+159:    rxdata_ptr = (int16_t *)tmp_dft_in;
+161:    // use dft input from RX buffer directly
+165:  dft(dftsize, rxdata_ptr, (int16_t *)rxdataF, 1);
+170:void apply_nr_rotation_symbol_fftshifted_RX(const int symbols_per_slot,
+186:void nr_ofdm_demod_and_rx_rotation(c16_t **rxdata,
+198:        // OFDM Demod
+199:        nr_symbol_fep_ul(fp, &rxdata[aa][0], &rxdataF[aa][slot_offsetF + symbol * fp->ofdm_symbol_size], symbol, slot, 0);
+200:        // FFT-shift
+201:        fftshift_inplace(&rxdataF[aa][slot_offsetF + symbol * fp->ofdm_symbol_size],
+203:                         fp->ofdm_symbol_size);
+205:        apply_nr_rotation_symbol_fftshifted_RX(fp->symbols_per_slot,
+208:                                               &rxdataF[aa][slot_offsetF + symbol * fp->ofdm_symbol_size],
+===== function body 170-360 =====
+170:void apply_nr_rotation_symbol_fftshifted_RX(const int symbols_per_slot,
+171:                                            const int slots_per_subframe,
+172:                                            const c16_t *shift_rot,
+173:                                            c16_t *rxdataF,
+174:                                            const c16_t *rot,
+175:                                            const int nb_rb,
+176:                                            const int slot,
+177:                                            const int symbol)
+178:{
+179:  const int symb_offset = (slot % slots_per_subframe) * symbols_per_slot;
+180:  c16_t rot2 = rot[symbol + symb_offset];
+181:  rot2.i = -rot2.i;
+182:  rotate_cpx_vector(rxdataF, rot2, rxdataF, nb_rb * NR_NB_SC_PER_RB, 15);
+183:  mult_cpx_vector(rxdataF, shift_rot, rxdataF, nb_rb * NR_NB_SC_PER_RB, 15);
+184:}
+185:
+186:void nr_ofdm_demod_and_rx_rotation(c16_t **rxdata,
+187:                                   c16_t **rxdataF,
+188:                                   const NR_DL_FRAME_PARMS *fp,
+189:                                   int nb_antennas,
+190:                                   int slot,
+191:                                   int slot_offsetF,
+192:                                   enum nr_Link linktype,
+193:                                   bool was_symbol_used[NR_SYMBOLS_PER_SLOT])
+194:{
+195:  for (int aa = 0; aa < nb_antennas; aa++) {
+196:    for (uint8_t symbol = 0; symbol < fp->symbols_per_slot; symbol++) {
+197:      if (was_symbol_used[symbol] == true) {
+198:        // OFDM Demod
+199:        nr_symbol_fep_ul(fp, &rxdata[aa][0], &rxdataF[aa][slot_offsetF + symbol * fp->ofdm_symbol_size], symbol, slot, 0);
+200:        // FFT-shift
+201:        fftshift_inplace(&rxdataF[aa][slot_offsetF + symbol * fp->ofdm_symbol_size],
+202:                         fp->N_RB_UL * NR_NB_SC_PER_RB,
+203:                         fp->ofdm_symbol_size);
+204:        // Phase compensation
+205:        apply_nr_rotation_symbol_fftshifted_RX(fp->symbols_per_slot,
+206:                                               fp->slots_per_subframe,
+207:                                               fp->timeshift_symbol_rotation,
+208:                                               &rxdataF[aa][slot_offsetF + symbol * fp->ofdm_symbol_size],
+209:                                               fp->symbol_rotation[linktype],
+210:                                               fp->N_RB_UL,
+211:                                               slot,
+212:                                               symbol);
+213:      }
+214:    }
+215:  }
+216:}

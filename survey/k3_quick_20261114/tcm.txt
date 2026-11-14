@@ -1,0 +1,61 @@
+# machine=k3 6.18.3-generic date=2026-11-14 04:07:54 CST stage=tcm
+## A100 cpu8
+cpu=8 vlenb=128 e8m4_vlmax=512
+[heap] n= 16384  copy heap->heap 27.64 GB/s   read 37.36 GB/s
+[heap] n=121344  copy heap->heap 27.73 GB/s   read 42.30 GB/s
+[tcm blk0] n= 16384  heap->tcm 30.14  tcm->tcm 42.57  tcm->heap 34.24  read 47.17 GB/s  data_ok=1
+[tcm blk0] n=121344  heap->tcm 29.99  tcm->tcm 41.91  tcm->heap 34.05  read 53.72 GB/s  data_ok=1
+[tcm blk1] n= 16384  heap->tcm 30.19  tcm->tcm 42.53  tcm->heap 42.58  read 47.18 GB/s  data_ok=1
+[tcm blk1] n=121344  heap->tcm 30.18  tcm->tcm 41.92  tcm->heap 41.78  read 53.70 GB/s  data_ok=1
+[tcm blk2] n= 16384  heap->tcm 3.67  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk2] n=121344  heap->tcm 3.68  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk3] n= 16384  heap->tcm 3.68  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk3] n=121344  heap->tcm 3.68  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk4] n= 16384  heap->tcm 3.66  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk4] n=121344  heap->tcm 3.66  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk5] n= 16384  heap->tcm 3.66  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk5] n=121344  heap->tcm 3.66  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk6] n= 16384  heap->tcm 3.66  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk6] n=121344  heap->tcm 3.66  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk7] n= 16384  heap->tcm 3.66  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk7] n=121344  heap->tcm 3.66  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+## A100 cpu12
+cpu=12 vlenb=128 e8m4_vlmax=512
+[heap] n= 16384  copy heap->heap 27.38 GB/s   read 37.39 GB/s
+[heap] n=121344  copy heap->heap 27.48 GB/s   read 42.24 GB/s
+[tcm blk0] n= 16384  heap->tcm 3.69  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk0] n=121344  heap->tcm 3.69  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk1] n= 16384  heap->tcm 3.68  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk1] n=121344  heap->tcm 3.68  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk2] n= 16384  heap->tcm 3.68  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk2] n=121344  heap->tcm 3.69  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk3] n= 16384  heap->tcm 3.69  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk3] n=121344  heap->tcm 3.69  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk4] n= 16384  heap->tcm 30.19  tcm->tcm 42.58  tcm->heap 42.62  read 47.07 GB/s  data_ok=1
+[tcm blk4] n=121344  heap->tcm 30.16  tcm->tcm 41.89  tcm->heap 41.94  read 53.72 GB/s  data_ok=1
+[tcm blk5] n= 16384  heap->tcm 30.18  tcm->tcm 42.54  tcm->heap 42.53  read 47.07 GB/s  data_ok=1
+[tcm blk5] n=121344  heap->tcm 30.08  tcm->tcm 41.89  tcm->heap 41.90  read 53.73 GB/s  data_ok=1
+[tcm blk6] n= 16384  heap->tcm 3.68  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk6] n=121344  heap->tcm 3.68  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk7] n= 16384  heap->tcm 3.68  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+[tcm blk7] n=121344  heap->tcm 3.68  tcm->tcm 0.31  tcm->heap 0.31  read 0.31 GB/s  data_ok=1
+## X100 cpu4
+cpu=4 vlenb=32 e8m4_vlmax=128
+[heap] n= 16384  copy heap->heap 18.96 GB/s   read 39.84 GB/s
+[heap] n=121344  copy heap->heap 17.95 GB/s   read 19.77 GB/s
+[tcm blk0] n= 16384  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk0] n=121344  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk1] n= 16384  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk1] n=121344  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk2] n= 16384  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk2] n=121344  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk3] n= 16384  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk3] n=121344  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk4] n= 16384  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk4] n=121344  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk5] n= 16384  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk5] n=121344  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk6] n= 16384  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk6] n=121344  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk7] n= 16384  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0
+[tcm blk7] n=121344  heap->tcm 0.01  tcm->tcm 0.00  tcm->heap 0.01  read 0.01 GB/s  data_ok=0

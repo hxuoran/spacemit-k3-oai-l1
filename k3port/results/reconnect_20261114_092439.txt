@@ -1,0 +1,23 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:24:39 CST cmd: reconnect_step1.sh
+ 09:24:39 up 1 min,  2 users,  load average: 1.75, 0.65, 0.24
+branch=k3-port head=26c65fc dirty_lines=0
+governor_cpu4=userspace
+governor_cpu8=userspace
+set_ai_thread=/proc/set_ai_thread
+ 09:25:10 up 2 min,  3 users,  load average: 1.85, 0.78, 0.30
+名称	基线	本次	比值
+ul51_rvv	1506.23	1502.87	0.997769
+ul106_rvv	2997.49	2995.02	0.999176
+ul273_rvv	7557.23	7532.18	0.996685
+ul51_rvv_c4	1084.98	1069.92	0.986120
+ul106_rvv_c4	1955.59	1934.02	0.988970
+ul273_rvv_c4	3964.15	3980.70	1.004175
+ul106_simde	6767.01	6771.77	1.000703
+dl106	571.80	574.63	1.004949
+dl273	1318.12	1322.30	1.003171
+ul51_rvv_a100	7987.06	7560.34	0.946574
+ul106_rvv_a100	16317.08	16379.67	1.003836
+ul273_rvv_a100	40897.09	38363.44	0.938048
+VERIFY baseline PASS
+verify_rc=0
+rundir=/opt/oai/k3_port/results/20261114_092510_baseline

@@ -1,0 +1,195 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 08:46:49 CST cmd: t0a_ofdm_probe3.sh
+===== header declaration =====
+90:                       int symbol,
+91:                       int aa,
+92:                       int nb_antenna_ports,
+93:                       int offset);
+94:
+95:void apply_nr_rotation_TX(const NR_DL_FRAME_PARMS *fp,
+96:                          c16_t *txdataF,
+97:                          const c16_t *symbol_rotation,
+98:                          int slot,
+99:                          int nb_rb,
+100:                          int first_symbol,
+101:                          int nsymb);
+102:
+103:void nr_ofdm_demod_and_rx_rotation(c16_t **rxdata,
+104:                                   c16_t **rxdataF,
+105:                                   const NR_DL_FRAME_PARMS *fp,
+106:                                   int nb_antennas,
+107:                                   int slot,
+108:                                   int slot_offsetF,
+109:                                   enum nr_Link linktype,
+110:                                   bool was_symbol_used[NR_SYMBOLS_PER_SLOT]);
+111:void perform_symbol_rotation(const int nsymb, const int numerology_index, double f0, c16_t *symbol_rotation);
+112:
+113:void init_symbol_rotation(NR_DL_FRAME_PARMS *fp);
+114:
+115:void init_timeshift_rotation(const int ofdm_symbol_size,
+116:                             const int nbins,
+117:                             const int nb_prefix_samples,
+118:                             const uint ofdm_offset_divisor,
+119:                             c16_t *timeshift_symbol_rotation);
+120:
+121:void apply_nr_rotation_symbol_fftshifted_RX(const int symbols_per_slot,
+122:                                            const int slots_per_subframe,
+123:                                            const c16_t *shift_rot,
+124:                                            c16_t *rxdataF,
+125:                                            const c16_t *rot,
+126:                                            const int nb_rb,
+127:                                            const int slot,
+128:                                            const int symbol);
+129:
+130:/*! \brief Perform NR precoding. TS 38.211 V15.4.0 subclause 6.3.1.5
+131:  @param[in] datatx_F_precoding, Pointer to n_layers*re data array
+132:  @param[in] prec_matrix, Pointer to precoding matrix
+133:  @param[in] n_layers, number of DLSCH layers
+134:*/
+135:c16_t nr_layer_precoder(int sz, c16_t datatx_F_precoding[][sz], const char *prec_matrix, uint8_t n_layers, int32_t re_offset);
+136:
+137:c16_t nr_layer_precoder_cm(int n_layers,
+138:                           int symSz,
+139:                           c16_t datatx_F_precoding[n_layers][symSz],
+140:                           int ap,
+141:                           c16_t weights[NR_MAX_NB_LAYERS][NR_MAX_CSI_PORTS],
+142:                           int offset);
+143:
+144:/*! \brief Precoding with SIMDe, txdataF_precoded[] = prec_matrix[] * txdataF_res_mapped[]
+145:  @param[in]  txdataF_res_mapped Tx data after resource mapping, before precoding.
+146:  @param[in]  prec_matrix        Weights of precoding matrix.
+147:  @param[in]  re_cnt             Number of RE (sub carrier) to write to txdataF_precoded, should be multiple of 4.
+148:  @param[out] txdataF_precoded   Precoded antenna data
+149:*/
+150:void nr_layer_precoder_simd(const int n_layers,
+151:                            const int symSz,
+152:                            const c16_t txdataF_res_mapped[n_layers][symSz],
+153:                            const int ant,
+154:                            c16_t weights[NR_MAX_NB_LAYERS][NR_MAX_CSI_PORTS],
+155:                            const int sc_offset,
+156:                            const int re_cnt,
+157:                            c16_t *txdataF_precoded);
+158:
+159:void nr_normal_prefix_mod(c16_t *txdataF,
+160:                          c16_t *txdata,
+161:                          uint8_t nsymb,
+162:                          const NR_DL_FRAME_PARMS *frame_parms,
+163:                          uint32_t slot,
+164:                          bool was_symbol_used[NR_SYMBOLS_PER_SLOT]);
+165:
+166:// FFT shift routines
+167:void fftshift(const c16_t *in, c16_t *out, int nbins, int fft_size);
+168:void fftshift_inplace(c16_t *in, int nbins, int fft_size);
+169:void fftshift_inverse(const c16_t *in, c16_t *out, int nbins, int fft_size);
+170:void fftshift_inverse_inplace(c16_t *in, int nbins, int fft_size);
+===== phy_proc_rx brackets =====
+1334:int phy_procedures_gNB_uespec_RX(PHY_VARS_gNB *gNB, int frame_rx, int slot_rx, NR_UL_IND_t *UL_INFO)
+1335:{
+1336:  /* those variables to log T_GNB_PHY_PUCCH_PUSCH_IQ only when we try to decode */
+1337:  int pusch_DTX = 0;
+1338:
+1339:  const NR_DL_FRAME_PARMS *frame_parms = &gNB->frame_parms;
+1340:  const uint16_t ofdm_symbol_size = frame_parms->ofdm_symbol_size;
+1341:
+1342:  fsn_t now = {frame_rx, slot_rx, frame_parms->numerology_index};
+1343:
+1344:  spsc_q_drop_while(&gNB->pucch_queue, drop_old_pucch, &now);
+1345:  NR_gNB_PUCCH_job_t pucch[MAX_NUM_NR_UCI_PDUS];
+1346:  int n_pucch = spsc_q_get_while(&gNB->pucch_queue, get_current_pucch, &now, pucch, sizeof(*pucch), MAX_NUM_NR_UCI_PDUS);
+1347:
+1348:  spsc_q_drop_while(&gNB->pusch_queue, drop_old_pusch, &now);
+1349:  NR_gNB_PUSCH_job_t pusch[MAX_UL_PDUS_PER_SLOT];
+1350:  int n_pusch_jobs = spsc_q_get_while(&gNB->pusch_queue, get_current_pusch, &now, pusch, sizeof(*pusch), MAX_UL_PDUS_PER_SLOT);
+1351:
+1352:  spsc_q_drop_while(&gNB->srs_queue, drop_old_srs, &now);
+1353:  NR_gNB_SRS_job_t srs[MAX_NUM_NR_SRS_PDUS];
+1354:  int n_srs = spsc_q_get_while(&gNB->srs_queue, get_current_srs, &now, srs, sizeof(*srs), MAX_NUM_NR_SRS_PDUS);
+1355:
+1356:  LOG_D(PHY,"phy_procedures_gNB_uespec_RX frame %d, slot %d\n",frame_rx,slot_rx);
+1357:  {
+1358:    // Mask of occupied RBs, per symbol and PRB
+1359:    uint32_t rb_mask_ul[14][MAX_BWP_SIZE] = {0};
+1360:    fill_ul_rb_mask(gNB, frame_rx, slot_rx, rb_mask_ul, pucch, n_pucch, pusch, n_pusch_jobs, srs, n_srs);
+1361:
+1362:    int first_symb = 0, num_symb = 0;
+1363:    if (frame_parms->frame_type == TDD) {
+1364:      const nfapi_nr_max_num_of_symbol_per_slot_t *slot_conf = gNB->gNB_config.tdd_table.max_tdd_periodicity_list[slot_rx].max_num_of_symbol_per_slot_list;
+1365:      for (int symbol_count = 0; symbol_count < frame_parms->symbols_per_slot; symbol_count++) {
+1366:        if (slot_conf[symbol_count].slot_config.value == 1) {
+1367:          if (num_symb == 0)
+1368:            first_symb = symbol_count;
+1369:          num_symb++;
+1370:        }
+1371:      }
+1372:    } else {
+1373:      num_symb = frame_parms->symbols_per_slot;
+1374:    }
+1375:    gNB_I0_measurements(gNB, slot_rx, first_symb, num_symb, rb_mask_ul);
+1376:  }
+1377:
+1378:  int slot_type = nr_slot_select(&gNB->gNB_config, frame_rx, slot_rx);
+1379:  START_MEAS_FULL_SLOT(&gNB->phy_proc_rx, slot_type, NR_UPLINK_SLOT);
+1380:  UL_INFO->uci_ind.header.transmit_timestamp = 0;
+1381:  UL_INFO->uci_ind.uci_list = UL_INFO->uci_pdu_list;
+1382:  UL_INFO->uci_ind.sfn = frame_rx;
+1383:  UL_INFO->uci_ind.slot = slot_rx;
+1384:  UL_INFO->uci_ind.num_ucis = n_pucch;
+1385:  nfapi_nr_uci_t *uci = UL_INFO->uci_ind.uci_list;
+1386:  for (int i = 0; i < n_pucch; ++i) {
+1387:    const nfapi_nr_spatial_stream_index_t *p = &pucch[i].pucch_pdu.param_v4;
+1388:    const uint16_t ant_port = get_first_ant_idx(gNB->enable_analog_das,
+1389:                                                frame_parms->nb_antennas_tx / gNB->common_vars.num_beams_period,
+1390:                                                pucch[i].pucch_pdu.beamforming.prgs_list[0].dig_bf_interface_list[0].beam_idx,
+----- stop -----
+1468:  srs_toa_v_ext->sfn = frame_rx;
+1469:  srs_toa_v_ext->slot = slot_rx;
+1470:  srs_toa_v_ext->number_of_pdus = 0;
+1471:  for (int i = 0; i < n_srs; ++i) {
+1472:    start_meas(&gNB->rx_srs_stats);
+1473:    nfapi_nr_srs_toa_vendor_ext_pdu_t *ta_pdu = &srs_toa_v_ext->pdu_list[srs_toa_v_ext->number_of_pdus];
+1474:    ta_pdu->num_ta = 0;
+1475:    handle_srs(now, gNB, &srs[i], &UL_INFO->srs_ind.pdu_list[i], ta_pdu);
+1476:    if (ta_pdu->num_ta)
+1477:      srs_toa_v_ext->number_of_pdus++;
+1478:    stop_meas(&gNB->rx_srs_stats);
+1479:  }
+1480:
+1481:  STOP_MEAS_FULL_SLOT(&gNB->phy_proc_rx, slot_type, NR_UPLINK_SLOT);
+1482:
+1483:  if (n_pucch > 0 || num_pusch > 0) {
+1484:    UNUSED(ofdm_symbol_size); // only used if T activated
+1485:    T(T_GNB_PHY_PUCCH_PUSCH_IQ,
+1486:      T_INT(frame_rx),
+===== defs_gNB ofdm/dft/phy_proc_rx =====
+218:  /// - second index: [0..4*ofdm_symbol_size*symbols_per_slot)
+223:  /// - second index: sample [0..ofdm_symbol_size*symbols_per_frame)
+406:  uint32_t ofdm_offset_divisor;
+436:  time_stats_t phy_proc_rx;
+===== MODULATION directory =====
+CMakeLists.txt
+PHY_ofdm_mod.c
+beamforming.c
+compute_bf_weights.c
+gen_75KHz.cpp
+modulation_UE.h
+modulation_common.h
+modulation_eNB.h
+modulation_extern.h
+nr_beamforming.c
+nr_modulation.c
+nr_modulation.h
+ofdm_mod.c
+ofdm_mod_nr.c
+phy_ofdm_mod.h
+slot_fep.c
+slot_fep_mbsfn.c
+slot_fep_nr.c
+slot_fep_ul.c
+tests
+ul_7_5_kHz.c
+ul_7_5_kHz_ue.c
+===== symbol in MODULATION, nr_phy_common, SCHED_NR =====
+DIR /opt/oai/openairinterface5g/openair1/PHY/MODULATION
+/opt/oai/openairinterface5g/openair1/PHY/MODULATION/nr_modulation.h:103:void nr_ofdm_demod_and_rx_rotation(c16_t **rxdata,
+/opt/oai/openairinterface5g/openair1/PHY/MODULATION/slot_fep_nr.c:186:void nr_ofdm_demod_and_rx_rotation(c16_t **rxdata,
+DIR /opt/oai/openairinterface5g/openair1/PHY/nr_phy_common
+DIR /opt/oai/openairinterface5g/openair1/SCHED_NR

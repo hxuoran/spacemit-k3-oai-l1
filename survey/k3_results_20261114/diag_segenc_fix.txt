@@ -1,0 +1,27 @@
+# machine=k3 date=2026-11-14 04:39:10
+patched: /opt/oai/openairinterface5g/openair1/PHY/CODING/nrLDPC_coding/nrLDPC_coding_segment/nrLDPC_coding_segment_encoder.c (backup .orig_k3)
+ .../nrLDPC_coding_segment_encoder.c                 | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+[1/5] Checking validity of VCD files
+[2/5] Building C object openair1/PHY/CODING/nrLDPC_coding/nrLDPC_coding_segment/CMakeFiles/ldpc_segment.dir/nrLDPC_coding_segment_encoder.c.o
+[3/5] Linking C shared module libldpc_orig.so
+[4/5] Linking C shared module libldpc.so
+[5/5] Linking C shared module libldpc_spacemit.so
+ninja_exit=0
+-rwxr-xr-x 1 root root  3808336 04:39:14 libldpc.so
+-rwxr-xr-x 1 root root  1150016 04:39:14 libldpc_orig.so
+-rwxr-xr-x 1 root root  3714768 04:39:14 libldpc_spacemit.so
+-rwxr-xr-x 1 root root 94737288 04:16:59 nr_dlsim
+-rwxr-xr-x 1 root root 94635544 04:17:00 nr_ulsim
+## nr_ulsim -n 20 -s 25 -S 25.2 -m 0 -R 106 -r 5 -P
+n_errors (0/20,0/0,0/0,0/0) (negative CRC), false_positive 0/20, errors_scrambling (0/27600,0/0,0/0,0/0)
+Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 160.0000 bits/slot, Eff Throughput 100.00, TBS 
+## nr_ulsim -n 20 -s 25 -S 25.2 -m 16 -R 106 -r 51 -P
+n_errors (0/20,0/0,0/0,0/0) (negative CRC), false_positive 0/20, errors_scrambling (0/563040,0/0,0/0,0/0)
+Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 17928.0000 bits/slot, Eff Throughput 100.00, TB
+## nr_ulsim -n 20 -s 25 -S 25.2 -m 16 -R 106 -r 106 -P
+n_errors (0/20,0/0,0/0,0/0) (negative CRC), false_positive 0/20, errors_scrambling (0/1170240,0/0,0/0,0/0)
+Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 37896.0000 bits/slot, Eff Throughput 100.00, TB
+## nr_dlsim -n 20 -s 25 -S 25.2 -e 16 -R 106 -b 106 -P
+n_errors (0/20,0/0,0/0,0/0) (negative CRC), false_positive 0/20, errors_scrambling (0/1221120,0/0,0/0,0/0)
+Channel BLER (0.000000e+00,nan,nan,nan), Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 38936.0000 bits/slot, Eff Throughput 100.00, 

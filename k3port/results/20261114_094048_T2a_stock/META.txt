@@ -1,0 +1,4 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:40:48 CST cmd: verify.sh T2a_stock --no-build
+# build=/opt/oai/openairinterface5g/cmake_targets/ran_build/build
+# K3_DFTS_SUFFIX=<stock libdfts.so>
+# K3_SKIP_A100=<unset>

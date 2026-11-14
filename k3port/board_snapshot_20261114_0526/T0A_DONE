@@ -1,0 +1,5 @@
+T0A_DONE 2026-11-14 05:26:30 CST
+t0a_run1 VERIFY baseline PASS
+t0a_run2 VERIFY baseline PASS
+t0a_run3 VERIFY baseline PASS
+t0a_failcheck VERIFY breakcheck FAIL: ul51_rvv exit=255

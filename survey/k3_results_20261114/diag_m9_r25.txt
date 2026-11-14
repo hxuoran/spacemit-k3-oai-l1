@@ -1,0 +1,103 @@
+# machine=k3 date=2026-11-14 04:34:11 cmd: ./nr_ulsim -n 20 -s 25 -S 25.2 -m 9 -R 106 -r 25 -P
+CMDLINE: "./nr_ulsim" "-n" "20" "-s" "25" "-S" "25.2" "-m" "9" "-R" "106" "-r" "25" "-P" 
+Initializing random number generator, seed 4160997648873349546
+Setting SNR0 to 25.000000
+Setting SNR1 to 25.200000
+AWGN: ricean_factor 0.000000
+Pre-allocating padded host memory for the CPU channel pipeline...
+[ULSIM]: length_dmrs: 1, l_prime_mask: 1	number_dmrs_symbols: 1, mapping_type: 1 add_pos: 0 
+[ULSIM]: CDM groups: 1, dmrs_config_type: 0, num_rbs: 25, nb_symb_sch: 12, start_symbol 0
+[ULSIM]: MCS: 9, mod order: 2, code_rate: 6790
+[ULSIM]: VALUE OF G: 6900, TBS: 4608
+*****************************************
+SNR 25.000000: n_errors (20/20,20/20,20/20,20/20) (negative CRC), false_positive 0/20, errors_scrambling (0/138000,0/138000,0/138000,0/138000)
+
+SNR 25.000000: Channel BLER (1.000000e+00,1.000000e+00,1.000000e+00,1.000000e+00 Channel BER (0.000000e+00,0.000000e+00,0.000000e+00,0.000000e+00) Avg round 4.00, Eff Rate 0.0000 bits/slot, Eff Throughput 0.00, TBS 4608 bits/slot
+DMRS-PUSCH delay estimation: min 0, max 0, average 0.0
+*****************************************
+
+UE TX
+|__ PHY_PROC_TX                            2755.09 us ( 80 trials)		(220407.54 total [ms])
+|__ PUSCH_PROC_STATS                       163.21 us ( 80 trials)		(13056.66 total [ms])
+|__ UCI_ON_PUSCH_MAPPING                     0.00 us (  0 trials)		(  0.00 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              111.50 us ( 80 trials)		(8920.00 total [ms])
+|__ ULSCH_ENCODING_STATS                   129.52 us ( 80 trials)		(10361.42 total [ms])
+|__ OFDM_MOD_STATS                         2591.06 us ( 80 trials)		(207284.87 total [ms])
+
+gNB RX
+Total PHY proc rx                           1695.97 us (80 trials)
+ Statistics std=320.29, min=1127.33, q1=1868.71, median=1873.50, q3=1880.62, max=1907.42 µs (on 80 trials)
+|__ RX PUSCH time                          395.74 us ( 80 trials)		(31659.25 total [ms])
+    |__ ULSCH channel estimation time      250.82 us ( 80 trials)		(20065.37 total [ms])
+        |__ Antenna Processing time        236.91 us ( 80 trials)
+    |__ RX PUSCH Initialization time         6.39 us ( 80 trials)		(511.09 total [ms])
+    |__ RX PUSCH Symbol Processing time    137.34 us ( 80 trials)		(10987.13 total [ms])
+        |__ RX PUSCH extraction              0.52 us ( 80 trials)
+        |__ RX PUSCH channel compensation    0.00 us ( 80 trials)
+        |__ RX PUSCH LLR                     0.00 us ( 80 trials)
+        |__ RX PUSCH layer demapping         0.00 us ( 80 trials)
+        |__ RX PUSCH unscrambling            0.00 us ( 80 trials)
+|__ ULSCH total decoding time              1298.99 us ( 80 trials)		(103919.21 total [ms])
+    |__ ULSCH segments decoding time       1247.70 us ( 80 trials)		(99815.80 total [ms])
+|__ RX SRS time                              0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ Generate SRS sequence time           0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ Get SRS signal time                  0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS channel estimation time          0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS timing advance estimation time   0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS report TLV build time            0.00 us (  0 trials)		(  0.00 total [ms])
+        |__ SRS beam report build time       0.00 us (  0 trials)
+        |__ SRS IQ matrix build time         0.00 us (  0 trials)
+|__ Multipath Channel (CPU)                198.60 us ( 80 trials)		(15888.46 total [ms])
+|__ Add Noise (CPU)                        677.43 us ( 80 trials)		(54194.08 total [ms])
+
+*****************************************
+SNR 25.200000: n_errors (20/20,20/20,20/20,20/20) (negative CRC), false_positive 0/20, errors_scrambling (0/138000,0/138000,0/138000,0/138000)
+
+SNR 25.200000: Channel BLER (1.000000e+00,1.000000e+00,1.000000e+00,1.000000e+00 Channel BER (0.000000e+00,0.000000e+00,0.000000e+00,0.000000e+00) Avg round 4.00, Eff Rate 0.0000 bits/slot, Eff Throughput 0.00, TBS 4608 bits/slot
+DMRS-PUSCH delay estimation: min 0, max 0, average 0.0
+*****************************************
+
+UE TX
+|__ PHY_PROC_TX                            2747.71 us ( 80 trials)		(219817.08 total [ms])
+|__ PUSCH_PROC_STATS                       157.40 us ( 80 trials)		(12591.62 total [ms])
+|__ UCI_ON_PUSCH_MAPPING                     0.00 us (  0 trials)		(  0.00 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              107.95 us ( 80 trials)		(8636.45 total [ms])
+|__ ULSCH_ENCODING_STATS                   124.27 us ( 80 trials)		(9941.96 total [ms])
+|__ OFDM_MOD_STATS                         2589.67 us ( 80 trials)		(207173.41 total [ms])
+
+gNB RX
+Total PHY proc rx                           1693.42 us (80 trials)
+ Statistics std=323.03, min=1127.29, q1=1869.17, median=1872.71, q3=1880.50, max=1930.00 µs (on 80 trials)
+|__ RX PUSCH time                          395.07 us ( 80 trials)		(31606.04 total [ms])
+    |__ ULSCH channel estimation time      250.56 us ( 80 trials)		(20044.67 total [ms])
+        |__ Antenna Processing time        236.83 us ( 80 trials)
+    |__ RX PUSCH Initialization time         6.24 us ( 80 trials)		(498.84 total [ms])
+    |__ RX PUSCH Symbol Processing time    137.05 us ( 80 trials)		(10964.13 total [ms])
+        |__ RX PUSCH extraction              0.50 us ( 80 trials)
+        |__ RX PUSCH channel compensation    0.00 us ( 80 trials)
+        |__ RX PUSCH LLR                     0.00 us ( 80 trials)
+        |__ RX PUSCH layer demapping         0.00 us ( 80 trials)
+        |__ RX PUSCH unscrambling            0.00 us ( 80 trials)
+|__ ULSCH total decoding time              1297.18 us ( 80 trials)		(103774.62 total [ms])
+    |__ ULSCH segments decoding time       1246.48 us ( 80 trials)		(99718.21 total [ms])
+|__ RX SRS time                              0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ Generate SRS sequence time           0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ Get SRS signal time                  0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS channel estimation time          0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS timing advance estimation time   0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS report TLV build time            0.00 us (  0 trials)		(  0.00 total [ms])
+        |__ SRS beam report build time       0.00 us (  0 trials)
+        |__ SRS IQ matrix build time         0.00 us (  0 trials)
+|__ Multipath Channel (CPU)                198.33 us (160 trials)		(31733.33 total [ms])
+|__ Add Noise (CPU)                        676.43 us (160 trials)		(108228.71 total [ms])
+
+
+Num RB:	25
+Num symbols:	12
+MCS:	9
+DMRS config type:	0
+DMRS add pos:	0
+PUSCH mapping type:	1
+DMRS length:	1
+DMRS CDM gr w/o data:	1
+exit=1

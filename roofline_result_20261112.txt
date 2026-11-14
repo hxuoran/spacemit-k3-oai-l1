@@ -1,0 +1,21 @@
+# K3 RVV roofline microbench (HXTJThinkPad → WiFi 10.238.205.222)
+# 2026-11-12  machine=k3  binary=/tmp/roofline_rvv_bench
+# source=012-oran/_shared/spacemit-k3-oai-l1/roofline_rvv_bench.c
+# build: gcc -O3 -march=rv64gcv_zvl256b
+
+## X100 (cpu0, VLEN=256, freq_guess 2.2 GHz)
+reg_fma_fp32_m1:     8.27 GFLOP/s
+axpy_stream_fp32:    1.43 GFLOP/s , 8.61 GB/s  (AI=0.167)
+memcpy_rvv R+W:     11.73 GB/s
+l1_axpy_x8fma:      24.66 GFLOP/s
+
+## A100 (cpu8-15 HMP, VLEN=1024, freq_guess 1.8 GHz)
+reg_fma_fp32_m1:    22.80 GFLOP/s
+axpy_stream_fp32:    4.29 GFLOP/s , 25.75 GB/s  (AI=0.167)
+memcpy_rvv R+W:     22.38 GB/s
+l1_axpy_x8fma:      31.80 GFLOP/s
+
+## Notes
+- DRAM paper peak 51 GB/s; single-core stream ~23-26 GB/s on A100.
+- AXPY DRAM roofline cap at 51 GB/s: 51*(2/12)=8.5 GFLOP/s; measured 4.29 < 8.5 and << reg 22.8 → bandwidth wall.
+- 8 A100 cores streaming would contend harder on the same 51 GB/s.

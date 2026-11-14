@@ -1,0 +1,159 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 08:48:50 CST cmd: t0a_ofdm_probe5.sh
+===== nr_symbol_fep_ul =====
+120:    }
+121:  }
+122:  time_stats_t* dft_stats = NULL;
+123:  if (ue) dft_stats = &ue->phy_cpu_stats.cpu_time_stats[RX_DFT_STATS];
+124:  nr_symbol_fep(frame_parms, slot, symbol, linktype, rxdata_symb_ptr, rxdataF_symb_ptr, dft_stats);
+125:  return 0;
+126:}
+127:
+128:int nr_symbol_fep_ul(const NR_DL_FRAME_PARMS *fp,
+129:                     const c16_t *rxdata,
+130:                     c16_t *rxdataF,
+131:                     unsigned char symbol,
+132:                     unsigned char slot,
+133:                     int sample_offset)
+134:{
+135:  dft_size_idx_t dftsize = get_dft(fp->ofdm_symbol_size);
+136:  // This is for misalignment issues
+137:  int32_t tmp_dft_in[fp->ofdm_symbol_size] __attribute__((aligned(32)));
+138:
+139:  // offset of first OFDM symbol
+140:  uint32_t prefix_length = get_samples_symbol_duration(fp, slot, symbol, 1) - fp->ofdm_symbol_size;
+141:  unsigned int rxdata_offset =
+142:      get_samples_slot_timestamp(fp, slot) + get_samples_symbol_timestamp(fp, slot, symbol) + prefix_length;
+143:  // use OFDM symbol from within 1/8th of the CP to avoid ISI
+144:  rxdata_offset -= (fp->nb_prefix_samples / fp->ofdm_offset_divisor);
+145:
+146:  int16_t *rxdata_ptr;
+147:  if (rxdata_offset >= sample_offset)
+148:    rxdata_offset -= sample_offset;
+149:  else
+150:    rxdata_offset += fp->samples_per_frame - sample_offset;
+151:
+152:  if (rxdata_offset + fp->ofdm_symbol_size > fp->samples_per_frame) {
+153:    memcpy(&tmp_dft_in[0],
+154:           &rxdata[rxdata_offset],
+155:           (fp->samples_per_frame - rxdata_offset) * sizeof(int32_t));
+156:    memcpy(&tmp_dft_in[fp->samples_per_frame - rxdata_offset],
+157:           &rxdata[0],
+158:           (fp->ofdm_symbol_size - fp->samples_per_frame + rxdata_offset) * sizeof(int32_t));
+159:    rxdata_ptr = (int16_t *)tmp_dft_in;
+160:  } else {
+161:    // use dft input from RX buffer directly
+162:    rxdata_ptr = (int16_t *)&rxdata[rxdata_offset];
+163:  }
+164:
+165:  dft(dftsize, rxdata_ptr, (int16_t *)rxdataF, 1);
+166:
+167:  return 0;
+168:}
+169:
+===== oai git =====
+HEAD 26c65fce6dd458b3abe5835629281be782e15ea8
+BRANCH k3-port
+STATUS
+===== k3_port files (backup pruned) =====
+/opt/oai/k3_port/LAST_RUNDIR
+/opt/oai/k3_port/T0A_DONE
+/opt/oai/k3_port/VERIFY_DONE
+/opt/oai/k3_port/baseline.tsv
+/opt/oai/k3_port/parse_meas.py
+/opt/oai/k3_port/progress.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/DONE
+/opt/oai/k3_port/results/20261114_052308_baseline/META.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/dl106.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/dl273.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/judge.out
+/opt/oai/k3_port/results/20261114_052308_baseline/table.tsv
+/opt/oai/k3_port/results/20261114_052308_baseline/ul106_rvv.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/ul106_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/ul106_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/ul106_simde.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/ul273_rvv.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/ul273_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/ul273_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/ul51_rvv.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/ul51_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/ul51_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052308_baseline/verify.err
+/opt/oai/k3_port/results/20261114_052358_baseline/DONE
+/opt/oai/k3_port/results/20261114_052358_baseline/META.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/dl106.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/dl273.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/judge.out
+/opt/oai/k3_port/results/20261114_052358_baseline/table.tsv
+/opt/oai/k3_port/results/20261114_052358_baseline/ul106_rvv.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/ul106_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/ul106_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/ul106_simde.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/ul273_rvv.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/ul273_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/ul273_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/ul51_rvv.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/ul51_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/ul51_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052358_baseline/verify.err
+/opt/oai/k3_port/results/20261114_052449_baseline/DONE
+/opt/oai/k3_port/results/20261114_052449_baseline/META.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/dl106.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/dl273.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/judge.out
+/opt/oai/k3_port/results/20261114_052449_baseline/table.tsv
+/opt/oai/k3_port/results/20261114_052449_baseline/ul106_rvv.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/ul106_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/ul106_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/ul106_simde.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/ul273_rvv.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/ul273_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/ul273_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/ul51_rvv.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/ul51_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/ul51_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052449_baseline/verify.err
+/opt/oai/k3_port/results/20261114_052539_breakcheck/DONE
+/opt/oai/k3_port/results/20261114_052539_breakcheck/META.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/dl106.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/dl273.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/judge.out
+/opt/oai/k3_port/results/20261114_052539_breakcheck/table.tsv
+/opt/oai/k3_port/results/20261114_052539_breakcheck/ul106_rvv.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/ul106_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/ul106_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/ul106_simde.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/ul273_rvv.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/ul273_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/ul273_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/ul51_rvv.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/ul51_rvv_a100.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/ul51_rvv_c4.txt
+/opt/oai/k3_port/results/20261114_052539_breakcheck/verify.err
+/opt/oai/k3_port/results/git_head.txt
+/opt/oai/k3_port/results/git_status_after.txt
+/opt/oai/k3_port/results/git_status_before.txt
+/opt/oai/k3_port/results/t0a_driver.log
+/opt/oai/k3_port/results/t0a_failcheck.exit
+/opt/oai/k3_port/results/t0a_failcheck.stdout
+/opt/oai/k3_port/results/t0a_finish_status.txt
+/opt/oai/k3_port/results/t0a_ofdm_probe.txt
+/opt/oai/k3_port/results/t0a_ofdm_probe2.txt
+/opt/oai/k3_port/results/t0a_ofdm_probe3.txt
+/opt/oai/k3_port/results/t0a_ofdm_probe4.txt
+/opt/oai/k3_port/results/t0a_ofdm_probe5.txt
+/opt/oai/k3_port/results/t0a_repeat.tsv
+/opt/oai/k3_port/results/t0a_run1.exit
+/opt/oai/k3_port/results/t0a_run1.stdout
+/opt/oai/k3_port/results/t0a_run2.exit
+/opt/oai/k3_port/results/t0a_run2.stdout
+/opt/oai/k3_port/results/t0a_run3.exit
+/opt/oai/k3_port/results/t0a_run3.stdout
+/opt/oai/k3_port/results/t0a_rundirs.txt
+/opt/oai/k3_port/run_t0a.sh
+/opt/oai/k3_port/t0a_finish.sh
+/opt/oai/k3_port/t0a_ofdm_probe2.sh
+/opt/oai/k3_port/t0a_ofdm_probe3.sh
+/opt/oai/k3_port/t0a_ofdm_probe4.sh
+/opt/oai/k3_port/t0a_ofdm_probe5.sh
+/opt/oai/k3_port/verify.lock
+/opt/oai/k3_port/verify.sh

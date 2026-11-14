@@ -1,0 +1,60 @@
+### profilers
+perf: /usr/bin/perf
+gprof: /usr/bin/gprof
+valgrind: none
+bpftrace: /usr/bin/bpftrace
+/usr/bin/perf
+linux-perf:
+linux-tools-common:
+linux-tools-generic:
+2
+### OAI tree git state
+develop
+22
+0
+### compile flags of one PHY object
+  DEFINES = -DCMAKE_BUILD_TYPE=\"RelWithDebInfo\" -DMAX_NUM_CCs=1 -DNAS_BUILT_IN_UE -DRRC_DEFAULT_RAB_IS_AM -DT_TRACER
+  FLAGS = -lgcc -lrt -pipe -fPIC -Wall -fno-strict-aliasing -rdynamic -Wno-packed-bitfield-compat -std=gnu11 -funroll-loops  -ggdb2 -DMALLOC_CHECK_=3 -fno-delete-null-pointer-checks -O2   -DASN_DISABLE_OER_SUPPORT -DHAVE_CONFIG_H -DHAVE_CONFIG_H_
+CMAKE_BUILD_TYPE:STRING=
+CMAKE_C_COMPILER:FILEPATH=/usr/bin/cc
+CMAKE_C_FLAGS:STRING=
+//STRINGS property for variable: CMAKE_BUILD_TYPE
+CMAKE_BUILD_TYPE-STRINGS:INTERNAL=Debug;Release;RelWithDebInfo;MinSizeRel
+### DFT interface and loader
+/opt/oai/openairinterface5g/openair1/PHY/TOOLS/tools_defs.h:745:typedef  void(*dftfunc_t)(uint8_t sizeidx,int16_t *sigF,int16_t *sig,unsigned char scale_flag);
+/opt/oai/openairinterface5g/openair1/PHY/TOOLS/tools_defs.h:746:typedef void (*idftfunc_t)(uint8_t sizeidx, int16_t *sigF, int16_t *sig, unsigned char scale_flag);
+/opt/oai/openairinterface5g/openair1/PHY/TOOLS/tools_defs.h:749:int load_dftslib(void);
+/opt/oai/openairinterface5g/openair1/PHY/TOOLS/tools_defs.h:752:typedef enum dft_size_idx {
+/opt/oai/openairinterface5g/openair1/PHY/TOOLS/tools_defs.h:784:typedef enum idft_size_idx {
+/opt/oai/openairinterface5g/openair1/PHY/TOOLS/tools_defs.h:790:typedef void (*adftfunc_t)(int16_t *sigF, int16_t *sig, unsigned char scale_flag);
+/opt/oai/openairinterface5g/openair1/PHY/TOOLS/tools_defs.h:791:typedef void (*aidftfunc_t)(int16_t *sigF, int16_t *sig, unsigned char scale_flag);
+/opt/oai/openairinterface5g/openair1/PHY/TOOLS/dfts_load.c:24:int load_dftslib(void)
+/opt/oai/openairinterface5g/openair1/PHY/TOOLS/dfts_load.c:31:  shlib_fdesc[0].fname = "dft_implementation";
+/opt/oai/openairinterface5g/openair1/PHY/TOOLS/dfts_load.c:32:  shlib_fdesc[1].fname = "idft_implementation";
+### fftw dev
+/usr/include/fftw3.h
+/usr/lib/riscv64-linux-gnu/libfftw3f.so
+/usr/lib/riscv64-linux-gnu/libfftw3f.so.3
+/usr/lib/riscv64-linux-gnu/libfftw3f.so.3.6.10
+### size of the arch-specific surface: files using x86 intrinsics under openair1/PHY (count per dir)
+     60 CODING/nrLDPC_encoder
+     10 CODING
+      6 LTE_UE_TRANSPORT
+      5 TOOLS
+      5 LTE_ESTIMATION
+      4 NR_UE_TRANSPORT
+      4 NR_TRANSPORT
+      3 nr_phy_common/src
+      3 CODING/nrLDPC_decoder
+      3 CODING/nrLDPC_coding/nrLDPC_coding_segment
+      2 MODULATION
+      2 LTE_TRANSPORT
+      2 CODING/nrPolar_tools
+      2 CODING/nrLDPC_coding/nrLDPC_coding_cuda
+      1 sse_intrin.h
+      1 NR_REFSIG
+      1 NR_ESTIMATION
+      1 CODING/nrSmallBlock
+      1 CODING/nrLDPC_coding/nrLDPC_coding_ors
+      1 CODING/nrLDPC_coding/nrLDPC_coding_aal
+PLAN_PROBE_DONE

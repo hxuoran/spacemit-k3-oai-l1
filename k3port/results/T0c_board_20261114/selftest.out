@@ -1,0 +1,7 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:27:53 CST cmd: run_selftest.sh T0c
+# oai_head=26c65fc dirty_lines=1
+# cpu4_khz=2200000 cpu8_khz=1800000
+already patched: /opt/oai/openairinterface5g/openair1/SIMULATION/NR_PHY/ulsim.c
+SELFTEST T0c PASS
+rc=0
+# end 2026-11-14 09:27:57 CST

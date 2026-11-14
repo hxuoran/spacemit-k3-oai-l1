@@ -1,0 +1,14 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 05:25:39 CST cmd: verify.sh breakcheck --no-build --break-point ul51_rvv --break-suffix _nosuchlib
+name	cluster	kind	exit_code	round1_errors	round1_trials	total_phy_proc_rx_us	rx_pusch_us	ulsch_channel_estimation_us	rx_pusch_symbol_processing_us	ulsch_total_decoding_us	ulsch_segments_decoding_us	n_codeblocks	phy_proc_tx_us	dlsch_encoding_us	rx_dft_stats_us	compare_us
+ul51_rvv	x100	ul	255													
+ul106_rvv	x100	ul	0	0	100	3014.32	1173.23	371.15	772.92	1839.00	282.58	5				3014.32
+ul273_rvv	x100	ul	0	0	100	7557.46	3016.45	932.89	2002.63	4537.00	283.31	12				7557.46
+ul51_rvv_c4	x100	ul	0	0	100	1063.35	415.86	183.06	208.31	644.64	333.09	3				1063.35
+ul106_rvv_c4	x100	ul	0	0	100	1945.70	798.96	395.79	361.45	1142.68	451.51	5				1945.70
+ul273_rvv_c4	x100	ul	0	0	100	3908.70	1851.90	932.34	840.27	2052.51	397.98	12				3908.70
+ul106_simde	x100	ul	0	0	100	6763.31	1169.82	369.54	771.77	5592.23	1033.43	5				6763.31
+dl106	x100	dl	0	0	100							5	579.26	370.97	206.18	579.26
+dl273	x100	dl	0	0	100							12	1324.47	828.10	462.31	1324.47
+ul51_rvv_a100	a100	ul	0	0	100	7538.55	4615.78	1298.57	3211.26	2917.92	302.44	3				7538.55
+ul106_rvv_a100	a100	ul	0	0	100	15249.95	9677.40	2828.31	6660.86	5567.58	310.66	5				15249.95
+ul273_rvv_a100	a100	ul	0	0	100	38375.03	24360.39	6780.11	17141.48	14008.61	303.23	12				38375.03

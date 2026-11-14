@@ -1,0 +1,9 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:36:35 CST cmd: run_selftest.sh T2a
+# oai_head=aa374dc dirty_lines=0
+# cpu4_khz=2200000 cpu8_khz=1800000
+# compile machine=k3 kernel=6.18.3-generic date=2026-11-14 09:36:35 CST cflags=-O2 -march=rv64gcv_zba_zbb_zbc_zbs_zvbb_zvbc -std=gnu11 -ffp-contract=off
+# x100 log=/opt/oai/k3_port/T2a/x100_compare.txt exit=0
+# a100 log=/opt/oai/k3_port/T2a/a100_compare.txt exit=0
+SELFTEST T2a PASS
+rc=0
+# end 2026-11-14 09:37:04 CST

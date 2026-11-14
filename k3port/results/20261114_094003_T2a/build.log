@@ -1,0 +1,10 @@
+ninja: Entering directory `/opt/oai/openairinterface5g/cmake_targets/ran_build/build'
+[1/9] Checking validity of VCD files
+[2/9] Building C object CMakeFiles/shlib_loader.dir/common/utils/load_module_shlib.c.o
+[3/9] Linking C static library executables/libsoftmodem_common.a
+[4/9] Linking C static library openair1/PHY/TOOLS/libPHY_TOOLS.a
+[5/9] Building C object CMakeFiles/PHY_COMMON.dir/openair1/PHY/CODING/3gpplte_sse.c.o
+[6/9] Linking C static library libPHY_COMMON.a
+[7/9] Linking C executable ldpctest
+[8/9] Linking CXX executable nr_ulsim
+[9/9] Linking CXX executable nr_dlsim

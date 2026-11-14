@@ -1,0 +1,257 @@
+=== ulsim_106prb_rvv_a100.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:48:07 CST cores=8-11 (A100, via a100_exec.py) cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 106 -r 106 -W 1 -y 1 -z 1 -P --loader.ldpc.shlibversion _spac
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/5851200,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 37896.0000 bits/slot, Eff Throughput 100.00, TBS 37896 bits/slot
+Total PHY proc rx                           15269.81 us (100 trials)
+|__ RX PUSCH time                          9681.15 us (100 trials)		(968114.87 total [ms])
+    |__ ULSCH channel estimation time      2852.74 us (100 trials)		(285273.74 total [ms])
+    |__ RX PUSCH Symbol Processing time    6641.59 us (100 trials)		(664158.71 total [ms])
+|__ ULSCH total decoding time              5583.88 us (100 trials)		(558387.92 total [ms])
+    |__ ULSCH segments decoding time       309.13 us (500 trials)		(154566.21 total [ms])
+|__ PHY_PROC_TX                            20995.20 us (100 trials)		(2099520.25 total [ms])
+|__ OFDM_MOD_STATS                         18861.94 us (100 trials)		(1886193.67 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              1305.67 us (100 trials)		(130567.33 total [ms])
+ Statistics std=127.34, min=15113.75, q1=15168.04, median=15232.33, q3=15361.67, max=15584.96 µs (on 100 trials)
+exit=0
+=== ulsim_106prb_rvv_C4.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:41:24 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 106 -r 106 -W 1 -y 1 -z 1 -C 4 -P --loader.ldpc.shlibversion _spacemit
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/5851200,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 37896.0000 bits/slot, Eff Throughput 100.00, TBS 37896 bits/slot
+Total PHY proc rx                           1933.42 us (100 trials)
+|__ RX PUSCH time                          794.57 us (100 trials)		(79456.87 total [ms])
+    |__ ULSCH channel estimation time      395.30 us (100 trials)		(39530.21 total [ms])
+    |__ RX PUSCH Symbol Processing time    358.01 us (100 trials)		(35801.25 total [ms])
+|__ ULSCH total decoding time              1135.28 us (100 trials)		(113527.71 total [ms])
+    |__ ULSCH segments decoding time       443.73 us (500 trials)		(221866.81 total [ms])
+|__ PHY_PROC_TX                            3280.83 us (100 trials)		(328083.38 total [ms])
+|__ OFDM_MOD_STATS                         2633.32 us (100 trials)		(263331.76 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              367.24 us (100 trials)		(36724.29 total [ms])
+ Statistics std=103.06, min=1822.96, q1=1898.96, median=1940.42, q3=1957.71, max=2278.83 µs (on 100 trials)
+exit=0
+=== ulsim_106prb_rvv.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:39:50 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 106 -r 106 -W 1 -y 1 -z 1 -P --loader.ldpc.shlibversion _spacemit
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/5851200,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 37896.0000 bits/slot, Eff Throughput 100.00, TBS 37896 bits/slot
+Total PHY proc rx                           3009.60 us (100 trials)
+|__ RX PUSCH time                          1171.46 us (100 trials)		(117146.58 total [ms])
+    |__ ULSCH channel estimation time      368.62 us (100 trials)		(36861.83 total [ms])
+    |__ RX PUSCH Symbol Processing time    774.55 us (100 trials)		(77455.46 total [ms])
+|__ ULSCH total decoding time              1837.03 us (100 trials)		(183702.51 total [ms])
+    |__ ULSCH segments decoding time       281.60 us (500 trials)		(140798.92 total [ms])
+|__ PHY_PROC_TX                            3057.42 us (100 trials)		(305742.12 total [ms])
+|__ OFDM_MOD_STATS                         2589.84 us (100 trials)		(258983.95 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              267.67 us (100 trials)		(26767.13 total [ms])
+ Statistics std=27.82, min=2988.00, q1=2999.04, median=3003.88, q3=3010.50, max=3088.83 µs (on 100 trials)
+exit=0
+=== ulsim_106prb_simde_a100.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:47:58 CST cores=8-11 (A100, via a100_exec.py) cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 106 -r 106 -W 1 -y 1 -z 1 -P
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/5851200,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 37896.0000 bits/slot, Eff Throughput 100.00, TBS 37896 bits/slot
+Total PHY proc rx                           32414.38 us (100 trials)
+|__ RX PUSCH time                          9670.84 us (100 trials)		(967084.21 total [ms])
+    |__ ULSCH channel estimation time      2813.95 us (100 trials)		(281394.54 total [ms])
+    |__ RX PUSCH Symbol Processing time    6672.30 us (100 trials)		(667229.92 total [ms])
+|__ ULSCH total decoding time              22738.44 us (100 trials)		(2273844.38 total [ms])
+    |__ ULSCH segments decoding time       3745.30 us (500 trials)		(1872648.54 total [ms])
+|__ PHY_PROC_TX                            22816.43 us (100 trials)		(2281643.04 total [ms])
+|__ OFDM_MOD_STATS                         20691.40 us (100 trials)		(2069140.13 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              1295.72 us (100 trials)		(129572.42 total [ms])
+ Statistics std=124.11, min=32318.71, q1=32355.50, median=32400.50, q3=32434.33, max=33490.50 µs (on 100 trials)
+exit=0
+=== ulsim_106prb_simde.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:39:48 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 106 -r 106 -W 1 -y 1 -z 1 -P
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/5851200,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 37896.0000 bits/slot, Eff Throughput 100.00, TBS 37896 bits/slot
+Total PHY proc rx                           6781.22 us (100 trials)
+|__ RX PUSCH time                          1175.28 us (100 trials)		(117528.04 total [ms])
+    |__ ULSCH channel estimation time      372.11 us (100 trials)		(37211.09 total [ms])
+    |__ RX PUSCH Symbol Processing time    773.03 us (100 trials)		(77303.42 total [ms])
+|__ ULSCH total decoding time              5604.33 us (100 trials)		(560433.25 total [ms])
+    |__ ULSCH segments decoding time       1035.26 us (500 trials)		(517628.49 total [ms])
+|__ PHY_PROC_TX                            3042.24 us (100 trials)		(304224.50 total [ms])
+|__ OFDM_MOD_STATS                         2578.09 us (100 trials)		(257808.79 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              261.57 us (100 trials)		(26157.59 total [ms])
+ Statistics std=32.02, min=6749.42, q1=6766.75, median=6775.25, q3=6786.29, max=6950.71 µs (on 100 trials)
+exit=0
+=== ulsim_273prb_rvv_a100.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:48:36 CST cores=8-11 (A100, via a100_exec.py) cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 273 -r 273 -W 1 -y 1 -z 1 -P --loader.ldpc.shlibversion _spac
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/15069600,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 96264.0000 bits/slot, Eff Throughput 100.00, TBS 96264 bits/slot
+Total PHY proc rx                           41171.89 us (100 trials)
+|__ RX PUSCH time                          26956.96 us (100 trials)		(2695695.84 total [ms])
+    |__ ULSCH channel estimation time      6554.71 us (100 trials)		(655471.00 total [ms])
+    |__ RX PUSCH Symbol Processing time    19975.73 us (100 trials)		(1997572.75 total [ms])
+|__ ULSCH total decoding time              14209.34 us (100 trials)		(1420933.79 total [ms])
+    |__ ULSCH segments decoding time       302.56 us (1200 trials)		(363075.90 total [ms])
+|__ PHY_PROC_TX                            47607.64 us (100 trials)		(4760764.13 total [ms])
+|__ OFDM_MOD_STATS                         42590.61 us (100 trials)		(4259061.42 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              1575.99 us (200 trials)		(315198.16 total [ms])
+ Statistics std=109.12, min=40933.88, q1=41105.25, median=41144.33, q3=41221.75, max=41559.67 µs (on 100 trials)
+exit=0
+=== ulsim_273prb_rvv_C4.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:41:26 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 273 -r 273 -W 1 -y 1 -z 1 -C 4 -P --loader.ldpc.shlibversion _spacemit
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/15069600,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 96264.0000 bits/slot, Eff Throughput 100.00, TBS 96264 bits/slot
+Total PHY proc rx                           3984.73 us (100 trials)
+|__ RX PUSCH time                          1900.34 us (100 trials)		(190034.13 total [ms])
+    |__ ULSCH channel estimation time      927.68 us (100 trials)		(92768.54 total [ms])
+    |__ RX PUSCH Symbol Processing time    893.11 us (100 trials)		(89310.92 total [ms])
+|__ ULSCH total decoding time              2080.02 us (100 trials)		(208002.17 total [ms])
+    |__ ULSCH segments decoding time       386.43 us (1200 trials)		(463714.96 total [ms])
+|__ PHY_PROC_TX                            7038.88 us (100 trials)		(703887.80 total [ms])
+|__ OFDM_MOD_STATS                         5955.93 us (100 trials)		(595592.79 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              457.96 us (200 trials)		(91591.37 total [ms])
+ Statistics std=121.18, min=3889.04, q1=3923.21, median=3943.54, q3=4065.46, max=4118.71 µs (on 100 trials)
+exit=0
+=== ulsim_273prb_rvv.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:39:56 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 273 -r 273 -W 1 -y 1 -z 1 -P --loader.ldpc.shlibversion _spacemit
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/15069600,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 96264.0000 bits/slot, Eff Throughput 100.00, TBS 96264 bits/slot
+Total PHY proc rx                           7563.05 us (100 trials)
+|__ RX PUSCH time                          3014.19 us (100 trials)		(301419.38 total [ms])
+    |__ ULSCH channel estimation time      934.50 us (100 trials)		(93450.12 total [ms])
+    |__ RX PUSCH Symbol Processing time    2000.34 us (100 trials)		(200034.29 total [ms])
+|__ ULSCH total decoding time              4545.06 us (100 trials)		(454506.46 total [ms])
+    |__ ULSCH segments decoding time       284.26 us (1200 trials)		(341109.90 total [ms])
+|__ PHY_PROC_TX                            7080.53 us (100 trials)		(708053.09 total [ms])
+|__ OFDM_MOD_STATS                         5892.88 us (100 trials)		(589287.75 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              326.52 us (200 trials)		(65303.29 total [ms])
+ Statistics std=49.14, min=7495.08, q1=7545.42, median=7558.50, q3=7577.96, max=7625.25 µs (on 100 trials)
+exit=0
+=== ulsim_273prb_simde_a100.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:48:15 CST cores=8-11 (A100, via a100_exec.py) cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 273 -r 273 -W 1 -y 1 -z 1 -P
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/15069600,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 96264.0000 bits/slot, Eff Throughput 100.00, TBS 96264 bits/slot
+Total PHY proc rx                           85890.66 us (100 trials)
+|__ RX PUSCH time                          26973.48 us (100 trials)		(2697348.42 total [ms])
+    |__ ULSCH channel estimation time      6552.78 us (100 trials)		(655278.04 total [ms])
+    |__ RX PUSCH Symbol Processing time    19984.11 us (100 trials)		(1998411.34 total [ms])
+|__ ULSCH total decoding time              58911.35 us (100 trials)		(5891135.01 total [ms])
+    |__ ULSCH segments decoding time       4027.04 us (1200 trials)		(4832453.87 total [ms])
+|__ PHY_PROC_TX                            47497.00 us (100 trials)		(4749699.83 total [ms])
+|__ OFDM_MOD_STATS                         42552.56 us (100 trials)		(4255256.37 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              1528.94 us (200 trials)		(305787.21 total [ms])
+ Statistics std=115.56, min=85701.29, q1=85808.79, median=85865.75, q3=85954.46, max=86209.71 µs (on 100 trials)
+exit=0
+=== ulsim_273prb_simde.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:39:52 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 273 -r 273 -W 1 -y 1 -z 1 -P
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/15069600,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 96264.0000 bits/slot, Eff Throughput 100.00, TBS 96264 bits/slot
+Total PHY proc rx                           17542.61 us (100 trials)
+|__ RX PUSCH time                          3018.05 us (100 trials)		(301805.13 total [ms])
+    |__ ULSCH channel estimation time      940.50 us (100 trials)		(94050.59 total [ms])
+    |__ RX PUSCH Symbol Processing time    1998.29 us (100 trials)		(199828.54 total [ms])
+|__ ULSCH total decoding time              14520.71 us (100 trials)		(1452070.79 total [ms])
+    |__ ULSCH segments decoding time       1115.32 us (1200 trials)		(1338383.13 total [ms])
+|__ PHY_PROC_TX                            7087.08 us (100 trials)		(708708.12 total [ms])
+|__ OFDM_MOD_STATS                         5901.58 us (100 trials)		(590158.20 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              327.76 us (200 trials)		(65552.59 total [ms])
+ Statistics std=62.13, min=17477.12, q1=17504.04, median=17527.46, q3=17558.21, max=17781.88 µs (on 100 trials)
+exit=0
+=== ulsim_51prb_rvv_a100.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:47:54 CST cores=8-11 (A100, via a100_exec.py) cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 51 -r 51 -W 1 -y 1 -z 1 -P --loader.ldpc.shlibversion _spacem
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/2815200,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 17928.0000 bits/slot, Eff Throughput 100.00, TBS 17928 bits/slot
+Total PHY proc rx                           8001.07 us (100 trials)
+|__ RX PUSCH time                          5172.73 us (100 trials)		(517272.83 total [ms])
+    |__ ULSCH channel estimation time      1235.15 us (100 trials)		(123515.58 total [ms])
+    |__ RX PUSCH Symbol Processing time    3832.96 us (100 trials)		(383296.42 total [ms])
+|__ ULSCH total decoding time              2823.49 us (100 trials)		(282348.80 total [ms])
+    |__ ULSCH segments decoding time       296.82 us (300 trials)		(89046.20 total [ms])
+|__ PHY_PROC_TX                            9442.34 us (100 trials)		(944234.05 total [ms])
+|__ OFDM_MOD_STATS                         8192.79 us (100 trials)		(819279.12 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              787.51 us (100 trials)		(78751.17 total [ms])
+ Statistics std=38.18, min=7968.25, q1=7983.83, median=7991.54, q3=8010.29, max=8070.58 µs (on 100 trials)
+exit=0
+=== ulsim_51prb_rvv_C4.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:41:23 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 51 -r 51 -W 1 -y 1 -z 1 -C 4 -P --loader.ldpc.shlibversion _spacemit
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/2815200,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 17928.0000 bits/slot, Eff Throughput 100.00, TBS 17928 bits/slot
+Total PHY proc rx                           1071.19 us (100 trials)
+|__ RX PUSCH time                          418.13 us (100 trials)		(41813.00 total [ms])
+    |__ ULSCH channel estimation time      186.46 us (100 trials)		(18646.04 total [ms])
+    |__ RX PUSCH Symbol Processing time    207.98 us (100 trials)		(20798.46 total [ms])
+|__ ULSCH total decoding time              650.79 us (100 trials)		(65078.92 total [ms])
+    |__ ULSCH segments decoding time       337.31 us (300 trials)		(101193.08 total [ms])
+|__ PHY_PROC_TX                            1562.26 us (100 trials)		(156225.87 total [ms])
+|__ OFDM_MOD_STATS                         1151.01 us (100 trials)		(115101.29 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              269.19 us (100 trials)		(26918.67 total [ms])
+ Statistics std=209.81, min=851.04, q1=874.29, median=1177.04, q3=1250.71, max=1287.46 µs (on 100 trials)
+exit=0
+=== ulsim_51prb_rvv.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:39:47 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 51 -r 51 -W 1 -y 1 -z 1 -P --loader.ldpc.shlibversion _spacemit
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/2815200,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 17928.0000 bits/slot, Eff Throughput 100.00, TBS 17928 bits/slot
+Total PHY proc rx                           1507.46 us (100 trials)
+|__ RX PUSCH time                          568.05 us (100 trials)		(56805.34 total [ms])
+    |__ ULSCH channel estimation time      172.03 us (100 trials)		(17203.00 total [ms])
+    |__ RX PUSCH Symbol Processing time    379.37 us (100 trials)		(37937.16 total [ms])
+|__ ULSCH total decoding time              938.32 us (100 trials)		(93832.00 total [ms])
+    |__ ULSCH segments decoding time       243.25 us (300 trials)		(72974.00 total [ms])
+|__ PHY_PROC_TX                            1413.11 us (100 trials)		(141310.67 total [ms])
+|__ OFDM_MOD_STATS                         1141.68 us (100 trials)		(114168.43 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              170.52 us (100 trials)		(17051.92 total [ms])
+ Statistics std=26.90, min=1495.54, q1=1499.25, median=1501.96, q3=1508.54, max=1543.46 µs (on 100 trials)
+exit=0
+=== ulsim_51prb_simde_a100.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:47:49 CST cores=8-11 (A100, via a100_exec.py) cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 51 -r 51 -W 1 -y 1 -z 1 -P
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/2815200,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 17928.0000 bits/slot, Eff Throughput 100.00, TBS 17928 bits/slot
+Total PHY proc rx                           15987.56 us (100 trials)
+|__ RX PUSCH time                          4618.12 us (100 trials)		(461811.75 total [ms])
+    |__ ULSCH channel estimation time      1307.82 us (100 trials)		(130781.92 total [ms])
+    |__ RX PUSCH Symbol Processing time    3204.56 us (100 trials)		(320456.08 total [ms])
+|__ ULSCH total decoding time              11364.51 us (100 trials)		(1136451.13 total [ms])
+    |__ ULSCH segments decoding time       3126.72 us (300 trials)		(938015.87 total [ms])
+|__ PHY_PROC_TX                            9480.19 us (100 trials)		(948018.88 total [ms])
+|__ OFDM_MOD_STATS                         8225.19 us (100 trials)		(822518.79 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              791.27 us (100 trials)		(79126.79 total [ms])
+ Statistics std=63.46, min=15920.25, q1=15954.92, median=15969.50, q3=16002.04, max=16249.12 µs (on 100 trials)
+exit=0
+=== ulsim_51prb_simde.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:39:46 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 51 -r 51 -W 1 -y 1 -z 1 -P
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/2815200,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 17928.0000 bits/slot, Eff Throughput 100.00, TBS 17928 bits/slot
+Total PHY proc rx                           3383.93 us (100 trials)
+|__ RX PUSCH time                          565.16 us (100 trials)		(56515.87 total [ms])
+    |__ ULSCH channel estimation time      171.16 us (100 trials)		(17115.88 total [ms])
+    |__ RX PUSCH Symbol Processing time    378.62 us (100 trials)		(37861.96 total [ms])
+|__ ULSCH total decoding time              2817.67 us (100 trials)		(281767.16 total [ms])
+    |__ ULSCH segments decoding time       869.93 us (300 trials)		(260978.25 total [ms])
+|__ PHY_PROC_TX                            1405.73 us (100 trials)		(140573.38 total [ms])
+|__ OFDM_MOD_STATS                         1138.62 us (100 trials)		(113862.50 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              167.34 us (100 trials)		(16733.83 total [ms])
+ Statistics std=26.49, min=3366.00, q1=3376.12, median=3378.71, q3=3383.79, max=3459.17 µs (on 100 trials)
+exit=0
+=== dlsim_106prb_simde_a100.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:48:53 CST cores=8-11 (A100, via a100_exec.py) cmd: ./nr_dlsim -n 100 -s 25 -S 25.2 -e 16 -R 106 -b 106 -x 1 -y 1 -z 1 -P
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/6105600,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan), Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 38936.0000 bits/slot, Eff Throughput 100.00, TBS 38936 bits/slot
+    |__ DLSCH encoding time                1783.78 us (100 trials)		(178377.79 total [ms])
+    |__ DLSCH modulation time               28.22 us (100 trials)		(2822.38 total [ms])
+ Statistics std=125.32, min=3153.58, q1=3178.21, median=3185.62, q3=3196.33, max=3285.92 µs (on 100 trials)
+exit=0
+=== dlsim_106prb_simde.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:39:59 CST cores=4-7 cmd: ./nr_dlsim -n 100 -s 25 -S 25.2 -e 16 -R 106 -b 106 -x 1 -y 1 -z 1 -P
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/6105600,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan), Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 38936.0000 bits/slot, Eff Throughput 100.00, TBS 38936 bits/slot
+    |__ DLSCH encoding time                369.80 us (100 trials)		(36979.83 total [ms])
+    |__ DLSCH modulation time                7.09 us (100 trials)		(709.16 total [ms])
+ Statistics std=84.79, min=555.33, q1=559.25, median=560.96, q3=564.92, max=657.58 µs (on 100 trials)
+exit=0
+=== dlsim_273prb_simde_a100.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:49:03 CST cores=8-11 (A100, via a100_exec.py) cmd: ./nr_dlsim -n 100 -s 25 -S 25.2 -e 16 -R 273 -b 273 -x 1 -y 1 -z 1 -P
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/15724800,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan), Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 100392.0000 bits/slot, Eff Throughput 100.00, TBS 100392 bits/slot
+    |__ DLSCH encoding time                3891.72 us (100 trials)		(389172.25 total [ms])
+    |__ DLSCH modulation time               64.04 us (100 trials)		(6404.08 total [ms])
+ Statistics std=133.62, min=7293.46, q1=7352.92, median=7380.50, q3=7406.62, max=7657.83 µs (on 100 trials)
+exit=0
+=== dlsim_273prb_simde.txt
+# machine=k3 6.18.3-generic date=2026-11-14 04:40:01 CST cores=4-7 cmd: ./nr_dlsim -n 100 -s 25 -S 25.2 -e 16 -R 273 -b 273 -x 1 -y 1 -z 1 -P
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/15724800,0/0,0/0,0/0)
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan), Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 100392.0000 bits/slot, Eff Throughput 100.00, TBS 100392 bits/slot
+    |__ DLSCH encoding time                826.23 us (100 trials)		(82623.09 total [ms])
+    |__ DLSCH modulation time               16.65 us (100 trials)		(1664.83 total [ms])
+ Statistics std=84.18, min=1299.04, q1=1305.75, median=1309.38, q3=1319.54, max=1355.17 µs (on 100 trials)
+exit=0

@@ -1,0 +1,35 @@
+# machine=k3 6.18.3-generic date=2026-11-14 04:54:32 CST cores=4-7 perf cpu-clock 1999 Hz cmd: ./nr_ulsim -n 300 -s 25 -S 25.2 -m 16 -R 106 -r 106 -W 1 -y 1 -z 1 -P --loader.ldpc.shlibversion _spacemit
+    14.86%  libdfts.so                   [.] c16_mul_q15_simd256                     -      -            
+    12.36%  libdfts.so                   [.] swap_complex_pairs_i16_256              -      -            
+     7.92%  libm.so.6                    [.] sincosf32x                              -      -            
+     5.20%  libdfts.so                   [.] dft_split_radix_pure_simd_core.part.0   -      -            
+     5.05%  nr_ulsim                     [.] nr_channel_compensation                 -      -            
+     4.58%  libdfts.so                   [.] dft8x8_q15_256_dir                      -      -            
+     4.38%  nr_ulsim                     [.] main                                    -      -            
+     4.28%  libdfts.so                   [.] sr_combine_simd                         -      -            
+     3.48%  libldpc_spacemit.so          [.] nrLDPC_cnProc_group_2pass_rvv           -      -            
+     3.06%  nr_ulsim                     [.] apply_nr_rotation_symbol_fftshifted_RX  -      -            
+     2.98%  libldpc_spacemit.so          [.] nrLDPC_bnProcPc_rvv                     -      -            
+     2.93%  libdfts.so                   [.] dft64_avx                               -      -            
+     2.46%  nr_ulsim                     [.] gaussZiggurat                           -      -            
+     2.31%  nr_ulsim                     [.] add_noise_float                         -      -            
+     1.94%  libldpc_spacemit.so          [.] nrLDPC_cn2bnProcBuf_BG1                 -      -            
+     1.73%  libldpc_spacemit.so          [.] nr_deinterleaving_ldpc                  -      -            
+     1.68%  libldpc_spacemit.so          [.] nrLDPC_bn2cnProcBuf_BG1                 -      -            
+     1.68%  nr_ulsim                     [.] multipath_channel_float                 -      -            
+     1.40%  libldpc_spacemit.so          [.] ldpc352_byte                            -      -            
+     1.02%  nr_ulsim                     [.] base_sequence_36_or_larger              -      -            
+     0.99%  nr_ulsim                     [.] apply_nr_rotation_TX                    -      -            
+     0.94%  libdfts.so                   [.] dft128_stage0_blk_q15_256_dir.isra.0    -      -            
+     0.94%  nr_ulsim                     [.] nr_pusch_antenna_processing             -      -            
+     0.88%  libldpc_spacemit.so          [.] nr_process_decode_segment               -      -            
+     0.87%  nr_ulsim                     [.] nr_16qam_llr                            -      -            
+     0.86%  libldpc_spacemit.so          [.] nrLDPC_decoder_core                     -      -            
+     0.80%  libc.so.6                    [.] memset                                  -      -            
+## by dso
+    45.30%  libdfts.so                 
+    26.05%  nr_ulsim                   
+    16.30%  libldpc_spacemit.so        
+     8.32%  libm.so.6                  
+     2.35%  libc.so.6                  
+     1.52%  [kernel.kallsyms]          

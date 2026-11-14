@@ -1,0 +1,683 @@
+Initializing random number generator, seed 6856092189006076544
+CMDLINE: "./ldpctest" "-v" "_spacemit" "-n" "20" "-s" "0" "-S" "1" "-t" "0.2" "-l" "8448" "-r" "1" "-d" "3" "-i" "5" 
+[NR_PHY] loading LDPC version _spacemit
+[0m[PHY]    SpacemiT HMP bound to A100 cluster, VLEN=1024 bits
+[0m[PHY]    SpacemiT HMP bound to A100 cluster, VLEN=1024 bits
+[0m[NR_PHY] loading LDPC version _orig
+[0m             ldpc_encoder:        59372.193 us;       59411.250 us;          45.908 us;              20;
+       ldpc_encoder_optim:          675.785 us;         664.042 us;         114.255 us;              20;
+ldpc_encoder_optim(input):          167.631 us;         167.708 us;           1.746 us;              20;
+ldpc_encoder_optim(parity):          502.999 us;         491.417 us;         111.502 us;              20;
+ldpc_encoder_optim(output):            1.837 us;           1.958 us;           0.899 us;              20;
+             ldpc_decoder:         1433.666 us;        1449.708 us;          26.027 us;              20;
+           llr2llrProcBuf:            3.387 us;           3.666 us;           1.010 us;              20;
+            llr2CnProcBuf:           42.226 us;          43.500 us;           5.502 us;              20;
+   cnProc (per iteration):           45.885 us;          58.000 us;           4.629 us;             120;
+ cnProcPc (per iteration):            0.317 us;           1.000 us;           0.248 us;             100;
+   bnProc (per iteration):           21.032 us;          36.209 us;           2.414 us;             120;
+  bnProcPc(per iteration):           15.053 us;          19.542 us;           1.700 us;             120;
+cn2bnProcBuf (per iteration):           33.539 us;          53.834 us;           2.702 us;             120;
+bn2cnProcBuf (per iteration):           33.731 us;          56.208 us;           4.383 us;             120;
+            llrRes2llrOut:            2.058 us;           2.292 us;           0.111 us;              20;
+                  llr2bit:          476.083 us;         493.208 us;           7.299 us;              20;
+             ldpc_encoder:        59354.864 us;       59411.083 us;          40.338 us;              20;
+       ldpc_encoder_optim:          649.883 us;         671.209 us;           7.489 us;              20;
+ldpc_encoder_optim(input):          167.793 us;         177.417 us;           2.210 us;              20;
+ldpc_encoder_optim(parity):          477.579 us;         489.250 us;           6.174 us;              20;
+ldpc_encoder_optim(output):            1.602 us;           1.750 us;           0.125 us;              20;
+             ldpc_decoder:         1430.649 us;        1443.083 us;          17.512 us;              20;
+           llr2llrProcBuf:            3.081 us;           3.417 us;           0.164 us;              20;
+            llr2CnProcBuf:           40.993 us;          42.459 us;           0.886 us;              20;
+   cnProc (per iteration):           46.127 us;          62.333 us;           5.053 us;             120;
+ cnProcPc (per iteration):            0.320 us;           1.000 us;           0.250 us;             100;
+   bnProc (per iteration):           20.752 us;          22.500 us;           0.600 us;             120;
+  bnProcPc(per iteration):           15.156 us;          29.792 us;           2.109 us;             120;
+cn2bnProcBuf (per iteration):           33.253 us;          37.833 us;           1.282 us;             120;
+bn2cnProcBuf (per iteration):           34.118 us;         106.042 us;           7.570 us;             120;
+            llrRes2llrOut:            2.100 us;           2.208 us;           0.142 us;              20;
+                  llr2bit:          473.935 us;         490.750 us;           5.436 us;              20;
+             ldpc_encoder:        59360.541 us;       59492.709 us;          47.290 us;              20;
+       ldpc_encoder_optim:          651.045 us;         665.125 us;           9.318 us;              20;
+ldpc_encoder_optim(input):          168.377 us;         175.417 us;           2.261 us;              20;
+ldpc_encoder_optim(parity):          478.047 us;         492.125 us;           8.645 us;              20;
+ldpc_encoder_optim(output):            1.648 us;           2.167 us;           0.162 us;              20;
+             ldpc_decoder:         1430.285 us;        1452.709 us;          15.100 us;              20;
+           llr2llrProcBuf:            3.052 us;           3.416 us;           0.243 us;              20;
+            llr2CnProcBuf:           41.677 us;          54.334 us;           3.076 us;              20;
+   cnProc (per iteration):           46.259 us;          78.708 us;           5.680 us;             120;
+ cnProcPc (per iteration):            0.332 us;           1.250 us;           0.273 us;             100;
+   bnProc (per iteration):           20.776 us;          23.084 us;           0.658 us;             120;
+  bnProcPc(per iteration):           15.273 us;          32.084 us;           2.655 us;             120;
+cn2bnProcBuf (per iteration):           33.245 us;          36.625 us;           1.276 us;             120;
+bn2cnProcBuf (per iteration):           33.928 us;          51.292 us;           4.594 us;             120;
+            llrRes2llrOut:            2.075 us;           2.208 us;           0.136 us;              20;
+                  llr2bit:          473.129 us;         473.666 us;           3.303 us;              20;
+             ldpc_encoder:        59360.329 us;       59422.417 us;          34.478 us;              20;
+       ldpc_encoder_optim:          652.118 us;         668.375 us;          11.987 us;              20;
+ldpc_encoder_optim(input):          167.639 us;         171.375 us;           0.901 us;              20;
+ldpc_encoder_optim(parity):          479.904 us;         494.584 us;          11.917 us;              20;
+ldpc_encoder_optim(output):            1.639 us;           1.834 us;           0.136 us;              20;
+             ldpc_decoder:         1429.068 us;        1457.791 us;          13.908 us;              20;
+           llr2llrProcBuf:            3.126 us;           3.458 us;           0.145 us;              20;
+            llr2CnProcBuf:           41.283 us;          42.666 us;           0.927 us;              20;
+   cnProc (per iteration):           46.211 us;          69.458 us;           5.486 us;             120;
+ cnProcPc (per iteration):            0.315 us;           0.917 us;           0.245 us;             100;
+   bnProc (per iteration):           20.755 us;          22.458 us;           0.616 us;             120;
+  bnProcPc(per iteration):           15.138 us;          30.750 us;           2.146 us;             120;
+cn2bnProcBuf (per iteration):           33.362 us;          49.209 us;           1.909 us;             120;
+bn2cnProcBuf (per iteration):           33.524 us;          45.208 us;           3.769 us;             120;
+            llrRes2llrOut:            2.143 us;           2.458 us;           0.137 us;              20;
+                  llr2bit:          475.204 us;         506.250 us;           8.556 us;              20;
+             ldpc_encoder:        59355.760 us;       59429.291 us;          47.283 us;              20;
+       ldpc_encoder_optim:          649.877 us;         668.625 us;           6.952 us;              20;
+ldpc_encoder_optim(input):          168.514 us;         183.875 us;           4.040 us;              20;
+ldpc_encoder_optim(parity):          476.783 us;         496.333 us;           6.454 us;              20;
+ldpc_encoder_optim(output):            1.608 us;           1.709 us;           0.139 us;              20;
+             ldpc_decoder:         1427.512 us;        1458.333 us;          12.713 us;              20;
+           llr2llrProcBuf:            3.100 us;           3.625 us;           0.187 us;              20;
+            llr2CnProcBuf:           41.693 us;          55.666 us;           3.365 us;              20;
+   cnProc (per iteration):           46.024 us;          63.458 us;           4.857 us;             120;
+ cnProcPc (per iteration):            0.318 us;           1.000 us;           0.253 us;             100;
+   bnProc (per iteration):           20.863 us;          36.792 us;           1.569 us;             120;
+  bnProcPc(per iteration):           14.931 us;          19.833 us;           1.408 us;             120;
+cn2bnProcBuf (per iteration):           33.353 us;          49.750 us;           1.922 us;             120;
+bn2cnProcBuf (per iteration):           33.694 us;          55.875 us;           4.292 us;             120;
+            llrRes2llrOut:            2.085 us;           2.209 us;           0.153 us;              20;
+                  llr2bit:          474.133 us;         487.334 us;           5.233 us;              20;
+             ldpc_encoder:        59354.777 us;       59410.834 us;          50.065 us;              20;
+       ldpc_encoder_optim:          649.262 us;         657.000 us;           5.789 us;              20;
+ldpc_encoder_optim(input):          167.456 us;         167.791 us;           0.166 us;              20;
+ldpc_encoder_optim(parity):          477.243 us;         485.042 us;           5.678 us;              20;
+ldpc_encoder_optim(output):            1.564 us;           1.625 us;           0.104 us;              20;
+             ldpc_decoder:         1427.027 us;        1442.541 us;          11.524 us;              20;
+           llr2llrProcBuf:            3.106 us;           3.542 us;           0.194 us;              20;
+            llr2CnProcBuf:           41.068 us;          41.917 us;           0.964 us;              20;
+   cnProc (per iteration):           46.132 us;          60.834 us;           4.973 us;             120;
+ cnProcPc (per iteration):            0.324 us;           0.958 us;           0.242 us;             100;
+   bnProc (per iteration):           20.749 us;          22.292 us;           0.567 us;             120;
+  bnProcPc(per iteration):           14.971 us;          20.125 us;           1.525 us;             120;
+cn2bnProcBuf (per iteration):           33.250 us;          37.000 us;           1.217 us;             120;
+bn2cnProcBuf (per iteration):           33.610 us;          54.000 us;           4.108 us;             120;
+            llrRes2llrOut:            2.035 us;           2.333 us;           0.150 us;              20;
+                  llr2bit:          474.331 us;         488.000 us;           5.561 us;              20;
+handling optarg v
+handling optarg n
+handling optarg s
+handling optarg S
+handling optarg t
+handling optarg l
+handling optarg r
+handling optarg d
+handling optarg i
+block length 8448: 
+n_trials 20: 
+SNR0 0.000000: 
+loading _spacemit
+Linear SNR: 5 0.333333, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 0.000000, BLER 1.000000 (20/20)
+SNR 0.000000, BER 0.302438 (20/20)
+SNR 0.000000, Uncoded BER 0.207751 (20/20)
+SNR 0.000000, Mean iterations: 4.000000
+SNR 0.000000, Std iterations: 0.000000
+SNR 0.000000, Max iterations: 4
+
+Encoding time mean:         675.785 us
+Encoding time std:         114.255 us
+Encoding time max:         664.042 us
+
+Decoding time mean:        1433.667 us
+Decoding time std:          26.027 us
+Decoding time max:        1449.708 us
+Linear SNR: 5 0.349043, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 0.200000, BLER 1.000000 (20/20)
+SNR 0.200000, BER 0.296520 (20/20)
+SNR 0.200000, Uncoded BER 0.202561 (20/20)
+SNR 0.200000, Mean iterations: 4.000000
+SNR 0.200000, Std iterations: 0.000000
+SNR 0.200000, Max iterations: 4
+
+Encoding time mean:         649.883 us
+Encoding time std:           7.489 us
+Encoding time max:         671.209 us
+
+Decoding time mean:        1430.650 us
+Decoding time std:          17.512 us
+Decoding time max:        1443.083 us
+Linear SNR: 5 0.365493, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 0.400000, BLER 1.000000 (20/20)
+SNR 0.400000, BER 0.280392 (20/20)
+SNR 0.400000, Uncoded BER 0.195962 (20/20)
+SNR 0.400000, Mean iterations: 4.000000
+SNR 0.400000, Std iterations: 0.000000
+SNR 0.400000, Max iterations: 4
+
+Encoding time mean:         651.046 us
+Encoding time std:           9.318 us
+Encoding time max:         665.125 us
+
+Decoding time mean:        1430.285 us
+Decoding time std:          15.100 us
+Decoding time max:        1452.709 us
+Linear SNR: 5 0.382718, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 0.600000, BLER 1.000000 (20/20)
+SNR 0.600000, BER 0.274165 (20/20)
+SNR 0.600000, Uncoded BER 0.191022 (20/20)
+SNR 0.600000, Mean iterations: 4.000000
+SNR 0.600000, Std iterations: 0.000000
+SNR 0.600000, Max iterations: 4
+
+Encoding time mean:         652.119 us
+Encoding time std:          11.987 us
+Encoding time max:         668.375 us
+
+Decoding time mean:        1429.069 us
+Decoding time std:          13.908 us
+Decoding time max:        1457.791 us
+Linear SNR: 5 0.400755, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 0.800000, BLER 1.000000 (20/20)
+SNR 0.800000, BER 0.248751 (20/20)
+SNR 0.800000, Uncoded BER 0.185715 (20/20)
+SNR 0.800000, Mean iterations: 4.000000
+SNR 0.800000, Std iterations: 0.000000
+SNR 0.800000, Max iterations: 4
+
+Encoding time mean:         649.877 us
+Encoding time std:           6.952 us
+Encoding time max:         668.625 us
+
+Decoding time mean:        1427.513 us
+Decoding time std:          12.713 us
+Decoding time max:        1458.333 us
+Linear SNR: 5 0.419642, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 1.000000, BLER 1.000000 (20/20)
+SNR 1.000000, BER 0.226787 (20/20)
+SNR 1.000000, Uncoded BER 0.180485 (20/20)
+SNR 1.000000, Mean iterations: 4.000000
+SNR 1.000000, Std iterations: 0.000000
+SNR 1.000000, Max iterations: 4
+
+Encoding time mean:         649.262 us
+Encoding time std:           5.7             ldpc_encoder:        59349.062 us;       59422.125 us;          37.870 us;              20;
+       ldpc_encoder_optim:          650.829 us;         660.958 us;           9.475 us;              20;
+ldpc_encoder_optim(input):          167.816 us;         178.000 us;           2.338 us;              20;
+ldpc_encoder_optim(parity):          478.485 us;         486.750 us;           9.041 us;              20;
+ldpc_encoder_optim(output):            1.668 us;           1.833 us;           0.144 us;              20;
+             ldpc_decoder:         1429.077 us;        1450.583 us;          13.569 us;              20;
+           llr2llrProcBuf:            3.206 us;           4.167 us;           0.382 us;              20;
+            llr2CnProcBuf:           41.783 us;          53.000 us;           2.843 us;              20;
+   cnProc (per iteration):           45.942 us;          61.541 us;           4.784 us;             120;
+ cnProcPc (per iteration):            0.325 us;           1.083 us;           0.264 us;             100;
+   bnProc (per iteration):           21.055 us;          39.666 us;           2.432 us;             120;
+  bnProcPc(per iteration):           14.940 us;          19.042 us;           1.474 us;             120;
+cn2bnProcBuf (per iteration):           33.358 us;          50.584 us;           2.002 us;             120;
+bn2cnProcBuf (per iteration):           33.645 us;          50.208 us;           4.148 us;             120;
+            llrRes2llrOut:            2.093 us;           2.667 us;           0.175 us;              20;
+                  llr2bit:          474.806 us;         500.333 us;           6.846 us;              20;
+             ldpc_encoder:        59364.110 us;       59404.625 us;          37.446 us;              20;
+       ldpc_encoder_optim:          647.747 us;         666.750 us;           5.968 us;              20;
+ldpc_encoder_optim(input):          167.458 us;         168.708 us;           0.323 us;              20;
+ldpc_encoder_optim(parity):          475.904 us;         494.875 us;           5.818 us;              20;
+ldpc_encoder_optim(output):            1.585 us;           1.708 us;           0.109 us;              20;
+             ldpc_decoder:         1426.710 us;        1454.084 us;          10.518 us;              20;
+           llr2llrProcBuf:            3.127 us;           3.583 us;           0.212 us;              20;
+            llr2CnProcBuf:           40.962 us;          42.750 us;           0.879 us;              20;
+   cnProc (per iteration):           46.172 us;          63.792 us;           5.102 us;             120;
+ cnProcPc (per iteration):            0.313 us;           1.083 us;           0.239 us;             100;
+   bnProc (per iteration):           20.760 us;          22.333 us;           0.596 us;             120;
+  bnProcPc(per iteration):           15.014 us;          19.834 us;           1.553 us;             120;
+cn2bnProcBuf (per iteration):           33.337 us;          48.583 us;           1.869 us;             120;
+bn2cnProcBuf (per iteration):           33.602 us;          50.458 us;           3.932 us;             120;
+            llrRes2llrOut:            2.043 us;           2.250 us;           0.102 us;              20;
+                  llr2bit:          474.006 us;         493.375 us;           5.678 us;              20;
+             ldpc_encoder:        59377.814 us;       59410.875 us;          34.723 us;              20;
+       ldpc_encoder_optim:          649.322 us;         666.250 us;           7.531 us;              20;
+ldpc_encoder_optim(input):          167.258 us;         167.958 us;           0.206 us;              20;
+ldpc_encoder_optim(parity):          477.491 us;         494.292 us;           7.361 us;              20;
+ldpc_encoder_optim(output):            1.643 us;           1.875 us;           0.120 us;              20;
+             ldpc_decoder:         1431.250 us;        1470.583 us;          15.718 us;              20;
+           llr2llrProcBuf:            3.154 us;           3.375 us;           0.184 us;              20;
+            llr2CnProcBuf:           41.037 us;          41.958 us;           1.135 us;              20;
+   cnProc (per iteration):           46.167 us;          61.375 us;           5.105 us;             120;
+ cnProcPc (per iteration):            0.316 us;           0.959 us;           0.231 us;             100;
+   bnProc (per iteration):           20.901 us;          37.625 us;           1.656 us;             120;
+  bnProcPc(per iteration):           15.221 us;          32.958 us;           2.369 us;             120;
+cn2bnProcBuf (per iteration):           33.222 us;          37.417 us;           1.280 us;             120;
+bn2cnProcBuf (per iteration):           34.093 us;          71.958 us;           5.726 us;             120;
+            llrRes2llrOut:            2.048 us;           2.208 us;           0.106 us;              20;
+                  llr2bit:          473.956 us;         489.417 us;           5.038 us;              20;
+             ldpc_encoder:        59379.033 us;       59420.250 us;          30.942 us;              20;
+       ldpc_encoder_optim:          648.541 us;         657.625 us;           5.003 us;              20;
+ldpc_encoder_optim(input):          167.352 us;         167.625 us;           0.121 us;              20;
+ldpc_encoder_optim(parity):          476.489 us;         485.459 us;           4.857 us;              20;
+ldpc_encoder_optim(output):            1.612 us;           1.958 us;           0.151 us;              20;
+             ldpc_decoder:         1428.550 us;        1443.750 us;          12.243 us;              20;
+           llr2llrProcBuf:            3.787 us;           3.500 us;           2.837 us;              20;
+            llr2CnProcBuf:           40.768 us;          42.583 us;           0.854 us;              20;
+   cnProc (per iteration):           45.869 us;          60.834 us;           4.709 us;             120;
+ cnProcPc (per iteration):            0.330 us;           1.041 us;           0.265 us;             100;
+   bnProc (per iteration):           20.920 us;          37.875 us;           1.657 us;             120;
+  bnProcPc(per iteration):           15.312 us;          40.500 us;           3.127 us;             120;
+cn2bnProcBuf (per iteration):           33.189 us;          36.833 us;           1.164 us;             120;
+bn2cnProcBuf (per iteration):           33.652 us;          47.708 us;           3.904 us;             120;
+            llrRes2llrOut:            2.070 us;           2.167 us;           0.137 us;              20;
+                  llr2bit:          474.975 us;         495.084 us;           6.824 us;              20;
+             ldpc_encoder:        59381.762 us;       59404.834 us;          20.827 us;              20;
+       ldpc_encoder_optim:          650.510 us;         662.750 us;           7.067 us;              20;
+ldpc_encoder_optim(input):          167.479 us;         168.667 us;           0.300 us;              20;
+ldpc_encoder_optim(parity):          478.437 us;         489.958 us;           6.870 us;              20;
+ldpc_encoder_optim(output):            1.604 us;           1.791 us;           0.143 us;              20;
+             ldpc_decoder:         1427.897 us;        1446.417 us;           9.419 us;              20;
+           llr2llrProcBuf:            3.079 us;           3.375 us;           0.181 us;              20;
+            llr2CnProcBuf:           41.856 us;          54.667 us;           3.189 us;              20;
+   cnProc (per iteration):           46.151 us;          63.833 us;           5.114 us;             120;
+ cnProcPc (per iteration):            0.356 us;           1.084 us;           0.263 us;             100;
+   bnProc (per iteration):           20.775 us;          22.833 us;           0.627 us;             120;
+  bnProcPc(per iteration):           15.171 us;          32.208 us;           2.263 us;             120;
+cn2bnProcBuf (per iteration):           33.380 us;          47.250 us;           1.843 us;             120;
+bn2cnProcBuf (per iteration):           33.410 us;          45.500 us;           3.491 us;             120;
+            llrRes2llrOut:            2.045 us;           2.292 us;           0.145 us;              20;
+                  llr2bit:          474.235 us;         493.292 us;           5.945 us;              20;
+             ldpc_encoder:        59389.987 us;       59511.833 us;          32.964 us;              20;
+       ldpc_encoder_optim:          648.504 us;         658.875 us;           6.539 us;              20;
+ldpc_encoder_optim(input):          167.381 us;         167.584 us;           0.157 us;              20;
+ldpc_encoder_optim(parity):          476.650 us;         487.542 us;           6.468 us;              20;
+ldpc_encoder_optim(output):            1.562 us;           1.875 us;           0.109 us;              20;
+             ldpc_decoder:         1429.262 us;        1448.667 us;          12.734 us;              20;
+           llr2llrProcBuf:            3.064 us;           3.459 us;           0.172 us;              20;
+            llr2CnProcBuf:           41.931 us;          54.708 us;           3.076 us;              20;
+   cnProc (per iteration):           45.973 us;          62.625 us;           4.731 us;             120;
+ cnProcPc (per iteration):            0.418 us;           1.083 us;           0.268 us;             100;
+   bnProc (per iteration):           20.740 us;          22.958 us;           0.604 us;             120;
+  bnProcPc(per iteration):           14.997 us;          19.334 us;           1.502 us;             120;
+cn2bnProcBuf (per iteration):           33.747 us;          48.750 us;           3.506 us;             120;
+bn2cnProcBuf (per iteration):           33.571 us;          62.750 us;           4.393 us;             120;
+            llrRes2llrOut:            2.037 us;           2.166 us;           0.095 us;              20;
+                  llr2bit:          473.995 us;         487.166 us;           4.809 us;              20;
+89 us
+Encoding time max:         657.000 us
+
+Decoding time mean:        1427.027 us
+Decoding time std:          11.524 us
+Decoding time max:        1442.541 us
+Linear SNR: 5 0.439419, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 1.200000, BLER 1.000000 (20/20)
+SNR 1.200000, BER 0.183594 (20/20)
+SNR 1.200000, Uncoded BER 0.174534 (20/20)
+SNR 1.200000, Mean iterations: 4.000000
+SNR 1.200000, Std iterations: 0.000000
+SNR 1.200000, Max iterations: 4
+
+Encoding time mean:         650.829 us
+Encoding time std:           9.475 us
+Encoding time max:         660.958 us
+
+Decoding time mean:        1429.077 us
+Decoding time std:          13.569 us
+Decoding time max:        1450.583 us
+Linear SNR: 5 0.460128, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 1.400000, BLER 1.000000 (20/20)
+SNR 1.400000, BER 0.125331 (20/20)
+SNR 1.400000, Uncoded BER 0.168628 (20/20)
+SNR 1.400000, Mean iterations: 4.000000
+SNR 1.400000, Std iterations: 0.000000
+SNR 1.400000, Max iterations: 4
+
+Encoding time mean:         647.748 us
+Encoding time std:           5.968 us
+Encoding time max:         666.750 us
+
+Decoding time mean:        1426.710 us
+Decoding time std:          10.518 us
+Decoding time max:        1454.084 us
+Linear SNR: 5 0.481813, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 1.600000, BLER 1.000000 (20/20)
+SNR 1.600000, BER 0.092643 (20/20)
+SNR 1.600000, Uncoded BER 0.163557 (20/20)
+SNR 1.600000, Mean iterations: 4.000000
+SNR 1.600000, Std iterations: 0.000000
+SNR 1.600000, Max iterations: 4
+
+Encoding time mean:         649.323 us
+Encoding time std:           7.531 us
+Encoding time max:         666.250 us
+
+Decoding time mean:        1431.250 us
+Decoding time std:          15.718 us
+Decoding time max:        1470.583 us
+Linear SNR: 5 0.504520, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 1.800000, BLER 1.000000 (20/20)
+SNR 1.800000, BER 0.049769 (20/20)
+SNR 1.800000, Uncoded BER 0.157461 (20/20)
+SNR 1.800000, Mean iterations: 4.000000
+SNR 1.800000, Std iterations: 0.000000
+SNR 1.800000, Max iterations: 4
+
+Encoding time mean:         648.542 us
+Encoding time std:           5.003 us
+Encoding time max:         657.625 us
+
+Decoding time mean:        1428.550 us
+Decoding time std:          12.243 us
+Decoding time max:        1443.750 us
+Linear SNR: 5 0.528298, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 2.000000, BLER 1.000000 (20/20)
+SNR 2.000000, BER 0.026486 (20/20)
+SNR 2.000000, Uncoded BER 0.152054 (20/20)
+SNR 2.000000, Mean iterations: 4.000000
+SNR 2.000000, Std iterations: 0.000000
+SNR 2.000000, Max iterations: 4
+
+Encoding time mean:         650.510 us
+Encoding time std:           7.067 us
+Encoding time max:         662.750 us
+
+Decoding time mean:        1427.898 us
+Decoding time std:           9.419 us
+Decoding time max:        1446.417 us
+Linear SNR: 5 0.553196, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 2.200000, BLER 1.000000 (20/20)
+SNR 2.200000, BER 0.008517 (20/20)
+SNR 2.200000, Uncoded BER 0.146431 (20/20)
+SNR 2.200000, Mean iterations: 4.000000
+SNR 2.200000, Std iterations: 0.000000
+SNR 2.200000, Max iterations: 4
+
+Encoding time mean:         648.504 us
+Encoding time std:           6.539 us
+Encoding time max:         658.875 us
+
+Decoding time mean:                   ldpc_encoder:        59392.019 us;       59536.250 us;          40.471 us;              20;
+       ldpc_encoder_optim:          650.066 us;         666.625 us;           7.338 us;              20;
+ldpc_encoder_optim(input):          167.918 us;         169.000 us;           1.776 us;              20;
+ldpc_encoder_optim(parity):          477.662 us;         492.834 us;           6.826 us;              20;
+ldpc_encoder_optim(output):            1.625 us;           1.875 us;           0.166 us;              20;
+             ldpc_decoder:         1429.987 us;        1451.208 us;          13.817 us;              20;
+           llr2llrProcBuf:            3.143 us;           3.459 us;           0.263 us;              20;
+            llr2CnProcBuf:           41.022 us;          41.708 us;           1.110 us;              20;
+   cnProc (per iteration):           46.007 us;          66.667 us;           4.904 us;             120;
+ cnProcPc (per iteration):            0.440 us;           1.083 us;           0.257 us;             100;
+   bnProc (per iteration):           20.968 us;          47.625 us;           2.521 us;             120;
+  bnProcPc(per iteration):           15.154 us;          35.667 us;           2.421 us;             120;
+cn2bnProcBuf (per iteration):           33.202 us;          36.667 us;           1.186 us;             120;
+bn2cnProcBuf (per iteration):           33.727 us;          50.625 us;           4.352 us;             120;
+            llrRes2llrOut:            2.054 us;           2.250 us;           0.100 us;              20;
+                  llr2bit:          475.470 us;         488.292 us;           7.230 us;              20;
+             ldpc_encoder:        59392.887 us;       59468.917 us;          21.901 us;              20;
+       ldpc_encoder_optim:          649.777 us;         663.000 us;           7.179 us;              20;
+ldpc_encoder_optim(input):          167.875 us;         167.500 us;           2.689 us;              20;
+ldpc_encoder_optim(parity):          477.385 us;         490.667 us;           6.502 us;              20;
+ldpc_encoder_optim(output):            1.618 us;           1.750 us;           0.152 us;              20;
+             ldpc_decoder:         1427.801 us;        1455.000 us;          12.960 us;              20;
+           llr2llrProcBuf:            3.162 us;           3.375 us;           0.182 us;              20;
+            llr2CnProcBuf:           40.795 us;          42.000 us;           0.856 us;              20;
+   cnProc (per iteration):           45.934 us;          71.208 us;           5.005 us;             120;
+ cnProcPc (per iteration):            0.479 us;           1.042 us;           0.240 us;             100;
+   bnProc (per iteration):           20.736 us;          23.209 us;           0.589 us;             120;
+  bnProcPc(per iteration):           14.993 us;          20.708 us;           1.590 us;             120;
+cn2bnProcBuf (per iteration):           33.344 us;          50.417 us;           2.003 us;             120;
+bn2cnProcBuf (per iteration):           34.009 us;          60.667 us;           5.178 us;             120;
+            llrRes2llrOut:            2.031 us;           2.333 us;           0.122 us;              20;
+                  llr2bit:          473.479 us;         488.791 us;           4.788 us;              20;
+             ldpc_encoder:        59391.443 us;       59421.791 us;          21.225 us;              20;
+       ldpc_encoder_optim:          648.210 us;         662.917 us;           5.979 us;              20;
+ldpc_encoder_optim(input):          167.416 us;         168.708 us;           0.333 us;              20;
+ldpc_encoder_optim(parity):          476.302 us;         490.875 us;           5.811 us;              20;
+ldpc_encoder_optim(output):            1.614 us;           1.792 us;           0.106 us;              20;
+             ldpc_decoder:         1429.347 us;        1451.208 us;          12.139 us;              20;
+           llr2llrProcBuf:            3.124 us;           3.500 us;           0.153 us;              20;
+            llr2CnProcBuf:           40.875 us;          41.958 us;           0.635 us;              20;
+   cnProc (per iteration):           46.266 us;          61.417 us;           5.243 us;             120;
+ cnProcPc (per iteration):            0.557 us;           2.584 us;           0.320 us;             100;
+   bnProc (per iteration):           20.742 us;          22.167 us;           0.571 us;             120;
+  bnProcPc(per iteration):           15.030 us;          19.541 us;           1.636 us;             120;
+cn2bnProcBuf (per iteration):           33.396 us;          50.458 us;           1.977 us;             120;
+bn2cnProcBuf (per iteration):           33.412 us;          44.250 us;           3.521 us;             120;
+            llrRes2llrOut:            2.022 us;           2.208 us;           0.127 us;              20;
+                  llr2bit:          475.043 us;         496.000 us;           7.358 us;              20;
+             ldpc_encoder:        59383.089 us;       59408.083 us;          23.466 us;              20;
+       ldpc_encoder_optim:          649.697 us;         661.416 us;           6.250 us;              20;
+ldpc_encoder_optim(input):          167.222 us;         167.375 us;           0.104 us;              20;
+ldpc_encoder_optim(parity):          477.879 us;         489.625 us;           6.198 us;              20;
+ldpc_encoder_optim(output):            1.595 us;           1.792 us;           0.077 us;              20;
+             ldpc_decoder:         1429.898 us;        1451.167 us;          12.799 us;              20;
+           llr2llrProcBuf:            3.072 us;           3.375 us;           0.154 us;              20;
+            llr2CnProcBuf:           41.254 us;          42.625 us;           0.983 us;              20;
+   cnProc (per iteration):           46.059 us;          66.208 us;           5.012 us;             120;
+ cnProcPc (per iteration):            0.646 us;           4.375 us;           0.539 us;             100;
+   bnProc (per iteration):           20.763 us;          22.833 us;           0.628 us;             120;
+  bnProcPc(per iteration):           15.020 us;          19.208 us;           1.576 us;             120;
+cn2bnProcBuf (per iteration):           33.213 us;          37.583 us;           1.246 us;             120;
+bn2cnProcBuf (per iteration):           33.968 us;          56.500 us;           4.864 us;             120;
+            llrRes2llrOut:            2.108 us;           2.375 us;           0.152 us;              20;
+                  llr2bit:          473.887 us;         487.458 us;           5.373 us;              20;
+             ldpc_encoder:        59501.258 us;       59676.541 us;         125.362 us;              20;
+       ldpc_encoder_optim:          650.504 us;         661.500 us;           7.917 us;              20;
+ldpc_encoder_optim(input):          168.056 us;         175.292 us;           2.332 us;              20;
+ldpc_encoder_optim(parity):          477.864 us;         489.042 us;           7.308 us;              20;
+ldpc_encoder_optim(output):            1.622 us;           2.041 us;           0.173 us;              20;
+             ldpc_decoder:         1439.956 us;        1469.417 us;          18.513 us;              20;
+           llr2llrProcBuf:            3.168 us;           3.667 us;           0.276 us;              20;
+            llr2CnProcBuf:           41.018 us;          42.166 us;           0.725 us;              20;
+   cnProc (per iteration):           46.028 us;          66.208 us;           5.015 us;             120;
+ cnProcPc (per iteration):            2.530 us;          20.000 us;           5.543 us;             100;
+   bnProc (per iteration):           20.954 us;          23.208 us;           2.046 us;             120;
+  bnProcPc(per iteration):           15.024 us;          19.834 us;           1.621 us;             120;
+cn2bnProcBuf (per iteration):           33.314 us;          50.250 us;           1.942 us;             120;
+bn2cnProcBuf (per iteration):           33.676 us;          53.833 us;           4.157 us;             120;
+            llrRes2llrOut:            2.060 us;           2.125 us;           0.083 us;              20;
+                  llr2bit:          475.168 us;         491.292 us;           7.141 us;              20;
+  1429.263 us
+Decoding time std:          12.734 us
+Decoding time max:        1448.667 us
+Linear SNR: 5 0.579267, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 2.400000, BLER 1.000000 (20/20)
+SNR 2.400000, BER 0.002622 (20/20)
+SNR 2.400000, Uncoded BER 0.142081 (20/20)
+SNR 2.400000, Mean iterations: 4.000000
+SNR 2.400000, Std iterations: 0.000000
+SNR 2.400000, Max iterations: 4
+
+Encoding time mean:         650.067 us
+Encoding time std:           7.338 us
+Encoding time max:         666.625 us
+
+Decoding time mean:        1429.987 us
+Decoding time std:          13.817 us
+Decoding time max:        1451.208 us
+Linear SNR: 5 0.606567, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 2.600000, BLER 0.700000 (14/20)
+SNR 2.600000, BER 0.000391 (14/20)
+SNR 2.600000, Uncoded BER 0.135363 (14/20)
+SNR 2.600000, Mean iterations: 4.000000
+SNR 2.600000, Std iterations: 0.000000
+SNR 2.600000, Max iterations: 4
+
+Encoding time mean:         649.777 us
+Encoding time std:           7.179 us
+Encoding time max:         663.000 us
+
+Decoding time mean:        1427.802 us
+Decoding time std:          12.960 us
+Decoding time max:        1455.000 us
+Linear SNR: 5 0.635154, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 2.800000, BLER 0.200000 (4/20)
+SNR 2.800000, BER 0.000047 (4/20)
+SNR 2.800000, Uncoded BER 0.130070 (4/20)
+SNR 2.800000, Mean iterations: 4.000000
+SNR 2.800000, Std iterations: 0.000000
+SNR 2.800000, Max iterations: 4
+
+Encoding time mean:         648.211 us
+Encoding time std:           5.979 us
+Encoding time max:         662.917 us
+
+Decoding time mean:        1429.348 us
+Decoding time std:          12.139 us
+Decoding time max:        1451.208 us
+Linear SNR: 5 0.665087, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 3.000000, BLER 0.050000 (1/20)
+SNR 3.000000, BER 0.000006 (1/20)
+SNR 3.000000, Uncoded BER 0.124552 (1/20)
+SNR 3.000000, Mean iterations: 4.000000
+SNR 3.000000, Std iterations: 0.000000
+SNR 3.000000, Max iterations: 4
+
+Encoding time mean:         649.698 us
+Encoding time std:           6.250 us
+Encoding time max:         661.416 us
+
+Decoding time mean:        1429.898 us
+Decoding time std:          12.799 us
+Decoding time max:        1451.167 us
+Linear SNR: 5 0.696432, 1/3, Kprime 8448
+ldpc_test: codeword_length 8448, n_segments 1, Kprime 8448, BG 1, Zc 384, Kb 22
+nrows: 46
+no_punctured_columns: 0
+removed_bit: 0
+To: 26112
+number of undecoded bits: 25344
+
+
+SNR 3.200000, BLER 0.000000 (0/20)
+SNR 3.200000, BER 0.000000 (0/20)
+SNR 3.200000, Uncoded BER 0.118474 (0/20)
+SNR 3.200000, Mean iterations: 4.000000
+SNR 3.200000, Std iterations: 0.000000
+SNR 3.200000, Max iterations: 4
+
+Encoding time mean:         650.504 us
+Encoding time std:           7.917 us
+Encoding time max:         661.500 us
+
+Decoding time mean:        1439.956 us
+Decoding time std:          18.513 us
+Decoding time max:        1469.417 us
+HMP 8-15

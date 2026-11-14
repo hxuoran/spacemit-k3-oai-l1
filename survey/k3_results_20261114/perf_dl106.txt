@@ -1,0 +1,34 @@
+# machine=k3 6.18.3-generic date=2026-11-14 04:54:47 CST cores=4-7 perf cpu-clock 1999 Hz cmd: ./nr_dlsim -n 300 -s 25 -S 25.2 -e 16 -R 106 -b 106 -x 1 -y 1 -z 1 -P
+    11.59%  libdfts.so                   [.] c16_mul_q15_simd256                             -      -            
+    11.14%  libldpc.so                   [.] nrLDPC_bnProcPc.isra.0                          -      -            
+     8.60%  libldpc.so                   [.] nrLDPC_cnProc_group_2pass_128                   -      -            
+     8.57%  libdfts.so                   [.] swap_complex_pairs_i16_256                      -      -            
+     5.30%  libm.so.6                    [.] sincosf32x                                      -      -            
+     4.86%  libldpc.so                   [.] nrLDPC_bnProc                                   -      -            
+     3.99%  libdfts.so                   [.] dft_split_radix_pure_simd_core.part.0           -      -            
+     3.75%  libdfts.so                   [.] dft8x8_q15_256_dir                              -      -            
+     3.74%  nr_dlsim                     [.] main                                            -      -            
+     3.54%  libdfts.so                   [.] sr_combine_simd                                 -      -            
+     3.43%  nr_dlsim                     [.] nr_channel_compensation                         -      -            
+     2.25%  libc.so.6                    [.] 0x000000000008c362                              -      -            
+     2.24%  libdfts.so                   [.] dft64_avx                                       -      -            
+     2.16%  nr_dlsim                     [.] apply_nr_rotation_symbol_fftshifted_RX          -      -            
+     1.80%  nr_dlsim                     [.] nr_codeword_unscrambling                        -      -            
+     1.65%  libc.so.6                    [.] 0x000000000008c36a                              -      -            
+     1.59%  nr_dlsim                     [.] add_noise_float                                 -      -            
+     1.55%  nr_dlsim                     [.] gaussZiggurat                                   -      -            
+     1.44%  libldpc.so                   [.] nr_deinterleaving_ldpc                          -      -            
+     1.15%  nr_dlsim                     [.] nr_pdsch_channel_estimation                     -      -            
+     1.13%  libldpc.so                   [.] nrLDPC_decoder_core.isra.0                      -      -            
+     1.01%  nr_dlsim                     [.] multipath_channel_float                         -      -            
+     0.95%  nr_dlsim                     [.] base_sequence_36_or_larger                      -      -            
+     0.88%  libldpc.so                   [.] ldpc384_byte                                    -      -            
+     0.82%  nr_dlsim                     [.] nr_16qam_llr                                    -      -            
+     0.75%  libdfts.so                   [.] dft128_stage0_blk_q15_256_dir.isra.0            -      -            
+## by dso
+    34.49%  libdfts.so                 
+    30.42%  libldpc.so                 
+    21.36%  nr_dlsim                   
+     6.68%  libc.so.6                  
+     5.80%  libm.so.6                  
+     1.08%  [kernel.kallsyms]          

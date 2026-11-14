@@ -1,0 +1,40 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:28:33 CST cmd: T0c/commit_and_rebaseline.sh
+status_before: [ M openair1/SIMULATION/NR_PHY/ulsim.c]
+commit_rc=0
+aa374dc k3 T0c: time gNB OFDM demod + RX rotation in nr_ulsim -P
+26c65fc k3 baseline 2026-11-14: RVV LDPC (libldpc_spacemit), HMP helper, riscv64 fixes for oai_dfts.c and segment encoder bit packing
+dfb296a Merge remote-tracking branch 'origin/integration_2026_w45' into develop
+名称	基线	本次	比值
+ul51_rvv	1506.23	1501.37	0.996773
+ul106_rvv	2997.49	3013.10	1.005208
+ul273_rvv	7557.23	7548.69	0.998870
+ul51_rvv_c4	1084.98	1093.89	1.008212
+ul106_rvv_c4	1955.59	1912.10	0.977761
+ul273_rvv_c4	3964.15	3979.34	1.003832
+ul106_simde	6767.01	6764.96	0.999697
+dl106	571.80	575.24	1.006016
+dl273	1318.12	1320.05	1.001464
+ul51_rvv_a100	7987.06	7975.93	0.998606
+ul106_rvv_a100	16317.08	15138.56	0.927774
+ul273_rvv_a100	40897.09	38308.87	0.936714
+VERIFY T0c PASS
+verify_rc=0
+rundir=/opt/oai/k3_port/results/20261114_092833_T0c
+--- name cluster total_phy_proc_rx_us ofdm_demod_us ul_chain_us phy_proc_tx_us
+name	cluster	total_phy_proc_rx_us	ofdm_demod_us	ul_chain_us	phy_proc_tx_us
+ul51_rvv	x100	1501.37	1452.35	2953.72	
+ul106_rvv	x100	3013.10	3286.51	6299.61	
+ul273_rvv	x100	7548.69	7548.77	15097.46	
+ul51_rvv_c4	x100	1093.89	1471.80	2565.69	
+ul106_rvv_c4	x100	1912.10	3318.61	5230.71	
+ul273_rvv_c4	x100	3979.34	7552.27	11531.61	
+ul106_simde	x100	6764.96	3285.20	10050.16	
+dl106	x100				575.24
+dl273	x100				1320.05
+ul51_rvv_a100	a100	7975.93	11032.63	19008.56	
+ul106_rvv_a100	a100	15138.56	24938.49	40077.05	
+ul273_rvv_a100	a100	38308.87	57449.43	95758.30	
+--- baseline.tsv header
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:28:33 CST cmd: verify.sh T0c --set-baseline
+name	cluster	kind	exit_code	round1_errors	round1_trials	total_phy_proc_rx_us	rx_pusch_us	ulsch_channel_estimation_us	rx_pusch_symbol_processing_us	ulsch_total_decoding_us	ulsch_segments_decoding_us	n_codeblocks	phy_proc_tx_us	dlsch_encoding_us	rx_dft_stats_us	compare_us	ofdm_demod_us	ul_chain_us
+status_after: []

@@ -1,0 +1,13 @@
+# machine=k3 6.18.3-generic date=2026-11-14 04:06:39 CST stage=fft
+## X100 cpu4
+cpu=4 fftw=fftw-3.3.10
+N= 512  4.75 us/FFT  (105400 reps)
+N=1024  10.21 us/FFT  (49000 reps)
+N=2048  22.53 us/FFT  (22200 reps)
+N=4096  57.13 us/FFT  (8800 reps)
+## A100 cpu12
+cpu=12 fftw=fftw-3.3.10
+N= 512  13.06 us/FFT  (38400 reps)
+N=1024  29.07 us/FFT  (17400 reps)
+N=2048  71.95 us/FFT  (7000 reps)
+N=4096  188.64 us/FFT  (2800 reps)

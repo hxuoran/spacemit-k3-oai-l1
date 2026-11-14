@@ -1,0 +1,18 @@
+# machine=k3 6.18.3-generic date=2026-11-14 04:50:11 CST
+## X100, taskset -c 4-7
+cpu=7 vlenb=32 (VLEN=256)
+cpu=7 vlenb=32 (VLEN=256)
+cpu=7 vlenb=32 (VLEN=256)
+## a100_exec.py 8-11 (same launcher as the *_a100 runs)
+cpu=9 vlenb=128 (VLEN=1024)
+cpu=9 vlenb=128 (VLEN=1024)
+cpu=9 vlenb=128 (VLEN=1024)
+exit=0
+## plain taskset -c 8-11 without registration (what happens if registration fails)
+taskset: 设置 pid 22038 的亲和力失败: 无效的参数
+exit=1
+## dmesg tail
+[ 1506.120717] hmp_set_ai_thread: pid:20904(python3), vector has been enabled already!!!
+[ 1522.851890] hmp_set_ai_thread: pid:21074(python3), vector has been enabled already!!!
+[ 1533.180349] hmp_set_ai_thread: pid:21182(python3), vector has been enabled already!!!
+[ 1602.630124] hmp_set_ai_thread: pid:22035(python3), vector has been enabled already!!!

@@ -1,0 +1,255 @@
+
+######## tcm / aidma ########
+crw-rw-rw- 1 root root 10, 260 Nov 14 03:54 /dev/tcm
+/sys/class/ai_dma:
+ai_dma
+
+/sys/class/aidma_list:
+aidma_list
+
+/sys/class/udma:
+udma
+riscv-timer
+ai_dma_dev
+dwmac-spacemit-ethqos
+dwmac-spacemit-ethqos-ethercat
+tcm
+udma
+[    0.000000] OF: reserved mem: 0x00000000c0868000..0x00000000c086bfff (16 KiB) nomap non-reusable sram_for_tcm@c0868000
+[    0.775590] tcm 0.tcm: direct mmap phys 0x0 size 0x300000 block_size 0x60000 block_num 8 via /dev/tcm
+/usr/include/media/spacemit
+/usr/lib/riscv64-linux-gnu/samba/libtime-basic-private-samba.so.0
+/usr/lib/riscv64-linux-gnu/libabsl_civil_time.so.20260107
+/usr/lib/riscv64-linux-gnu/libIMECore.so.0
+/usr/lib/riscv64-linux-gnu/libabsl_time.so.20260107.0.0
+/usr/lib/riscv64-linux-gnu/libQt6Multimedia.so.6.10.2
+/usr/lib/riscv64-linux-gnu/libabsl_time_zone.so.20260107
+/usr/lib/riscv64-linux-gnu/libQt6Multimedia.so.6
+/usr/lib/riscv64-linux-gnu/libonnxruntime.so.1.23.2
+/usr/lib/riscv64-linux-gnu/libabsl_kernel_timeout_internal.so.20260107
+/usr/lib/riscv64-linux-gnu/libflite_cmu_time_awb.so.2.2
+/usr/lib/riscv64-linux-gnu/libIMETable.so.0
+/usr/lib/riscv64-linux-gnu/gstreamer-1.0/libgstcodectimestamper.so
+/usr/lib/riscv64-linux-gnu/gstreamer-1.0/libgsttimecode.so
+/usr/lib/riscv64-linux-gnu/libIMEPinyin.so.1.1.14
+/usr/lib/riscv64-linux-gnu/gawk/time.so
+/usr/lib/riscv64-linux-gnu/libabsl_civil_time.so.20260107.0.0
+/usr/lib/riscv64-linux-gnu/libQt6MultimediaWidgets.so.6
+/usr/lib/riscv64-linux-gnu/libKF6IdleTime.so.6
+/usr/lib/riscv64-linux-gnu/libIMETable.so.1.1.14
+/usr/lib/riscv64-linux-gnu/libonnxruntime_providers_shared.so
+bianbu-about-qt:riscv64 0.0.5
+bianbu-accounts 0.1.5
+bianbu-appearance 0.0.7
+bianbu-bluetooth 1.0.2
+bianbu-control-center 0.1.15
+bianbu-control-center-displays 0.1.9
+bianbu-control-center-shell 0.1.15
+bianbu-displays 0.1.9
+bianbu-esos 1.0.5
+bianbu-locale 1.0.8
+bianbu-lxqt 1.553
+bianbu-lxqt-config 1.0.16
+bianbu-lxqt-ethernet-configuration 0.5.1-0ubuntu1bb8
+bianbu-lxqt-wifi-configuration 0.5.1-0ubuntu1bb8
+bianbu-minimal 1.553
+bianbu-star-icons 1.0.11
+bianbu-tray-popup-coordinator 0.0.7
+bianbu-update-backend 0.1.5
+bianbu-update-frontend-qt 0.0.7
+bianbu-widgets-theme:riscv64 1.0.5
+libbianbu-control-center-sdk-widgets1 0.1.10
+linux-firmware-spacemit 0.0.9
+opensbi-spacemit 1.0.5
+sddm-theme-bianbu-star 0.1.6
+spacemit-code-forge 0.0.6
+spacemit-ec-firmware 1:0.0.31
+spacemit-flash-dtbs 1.3.6
+u-boot-spacemit 1.0.5
+/usr/share/doc/bianbu-esos/copyright
+
+######## tools ########
+openssl: /usr/bin/openssl
+perf: /usr/bin/perf
+cyclictest: MISSING
+stress-ng: MISSING
+numactl: MISSING
+hwloc-ls: MISSING
+lstopo: MISSING
+dpdk-testpmd: MISSING
+uhd_find_devices: MISSING
+ptp4l: MISSING
+phc2sys: MISSING
+ethtool: /usr/sbin/ethtool
+tc: /usr/sbin/tc
+turbostat: MISSING
+llama-cli: MISSING
+ollama: MISSING
+python3: /usr/bin/python3
+pip3: /usr/bin/pip3
+git: /usr/bin/git
+make: /usr/bin/make
+gcc: /usr/bin/gcc
+clang: MISSING
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+built on: Sat May 16 09:05:45 2026 UTC
+platform: debian-riscv64
+options:  bn(64,64)
+compiler: gcc -fPIC -pthread -Wa,--noexecstack -Wall -fzero-call-used-regs=used-gpr -Wa,--noexecstack -g -O2 -Werror=implicit-function-declaration -fno-omit-frame-pointer -ffile-prefix-map=/builds/bianbu/rvv/openssl/build-dir=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/builds/bianbu/rvv/openssl/build-dir=/usr/src/openssl-3.5.5-1ubuntu3bb1 -DOPENSSL_USE_NODELETE -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DZLIB -DZSTD -DNDEBUG -Wdate-time -D_FORTIFY_SOURCE=3
+OPENSSLDIR: "/usr/lib/ssl"
+ENGINESDIR: "/usr/lib/riscv64-linux-gnu/engines-3"
+MODULESDIR: "/usr/lib/riscv64-linux-gnu/ossl-modules"
+ModuleNotFoundError: No module named 'numpy'
+ModuleNotFoundError: No module named 'onnxruntime'
+
+######## apt cache: rt kernel / dpdk / uhd / rt-tests / linuxptp (from cached lists, no network) ########
+--- linux-image-6.18.3-rt
+linux-image-6.18.3-rt:
+  已安装：(无)
+  候选： 6.18.3-1.0.10.4
+--- rt-tests
+rt-tests:
+  已安装：(无)
+  候选： 2.9-1ubuntu1
+--- dpdk
+dpdk:
+  已安装：(无)
+  候选： 25.11-2
+--- libuhd-dev
+libuhd-dev:
+  已安装：(无)
+  候选： 4.9.0.1-1ubuntu1
+--- uhd-host
+uhd-host:
+  已安装：(无)
+  候选： 4.9.0.1-1ubuntu1
+--- linuxptp
+linuxptp:
+  已安装：(无)
+  候选： 4.4-0ubuntu1
+--- stress-ng
+stress-ng:
+  已安装：(无)
+  候选： 0.20.01-1
+--- spacemit-ort
+--- llama.cpp
+llama.cpp:
+  已安装：(无)
+  候选： 8681+dfsg-1
+--- spine-runtime
+linux-image-extra-virtual-7.0 - Extra drivers for Virtual Linux kernel image
+linux-image-virtual-7.0 - Virtual Linux kernel image
+linux-image-6.18.3-rt - Linux kernel, version 6.18.3-rt
+linux-image-6.18.3-rt-dbg - Linux kernel debugging symbols for 6.18.3-rt
+linux-image-6.18.3-rt-g3962b3ec1de8 - Linux kernel, version 6.18.3-rt-g3962b3ec1de8
+linux-image-6.18.3-rt-g3962b3ec1de8-dbg - Linux kernel debugging symbols for 6.18.3-rt-g3962b3ec1de8
+linux-image-extra-virtual - Extra drivers for Virtual Linux kernel image
+linux-image-extra-virtual-6.12.16 - Extra drivers for Virtual Linux kernel image
+linux-image-extra-virtual-6.18.3 - Extra drivers for Virtual Linux kernel image
+linux-image-virtual - Virtual Linux kernel image
+bianbu-avator - bianbu_avator - K3 RISC-V digital-human booth
+bianbu-esos - ESOS(Energy Service OS) for SpacemiT platforms
+bibit-filesearch - standalone local file search service for Bianbu devices
+ddr-bw - DDR bandwidth monitoring tool for SpaceMIT platforms
+edk2-spacemit - UEFI firmware FIT image for SpaceMit K3 (Pico-itx/Com260)
+eigen-spacemit - C++ template library for linear algebra optimized for Spacemit
+eigen-spacemit-dbgsym - debug symbols for eigen-spacemit
+esos-spacemit - ESOS(Energy Service OS) for SpacemiT platforms
+keenfox - keenfox - AI-powered local media analysis
+libeigen3-dev - C++ template library for linear algebra optimized for Spacemit
+linux-firmware-spacemit - auto-generated package by debmake
+linux-firmware-spacemit-dbgsym - debug symbols for linux-firmware-spacemit
+llama.cpp-tools-spacemit - auto-generated package by debmake
+llama.cpp-tools-spacemit-dbgsym - debug symbols for llama.cpp-tools-spacemit
+mpp2 - SpacemiT Media Processing Platform
+omc - OMC - Intelligent Security Monitoring System
+openblas-spacemit - Optimized BLAS library for SpacemiT RISC-V processors
+opencv-spacemit - OpenCV optimized for Spacemit platform
+opencv-spacemit-dbgsym - debug symbols for opencv-spacemit
+opensbi-spacemit - RISC-V Open Source Supervisor Binary Interface
+openvml-spacemit - optimized OpenVML math library for SpacemiT RISC-V processors
+python3-spacemit-ort - Python3 package for AI engine based on onnxruntime
+seewise - seewise - intelligent security monitoring system
+seewise-2 - 见智 (Seewise) - intelligent video search system
+sleef-spacemit - optimized SLEEF math library for SpacemiT RISC-V processors
+spacemit-ailab - SpacemiT AI Lab - K Series AI Model Experience Platform
+spacemit-ec-firmware - SpacemiT K3 EC firmware payload and updater
+spacemit-factorytest-k3-com260 - Factory test suite for SpacemiT K3 COM260 board
+spacemit-factorytest-k3-com260-ifx - Factory test suite for SpacemiT K3 COM260 IFX board
+spacemit-factorytest-k3-com260-kit - Factory test suite for SpacemiT K3 COM260 KIT board
+spacemit-factorytest-k3-pico-itx - Factory test suite for SpacemiT K3 Pico-ITX board
+spacemit-flash-dtbs - spacemit-flash-dtbs is a script which will put the dtbs in the boot location of devices.
+spacemit-hardware-support - Metapackage for SpacemiT hardware support
+spacemit-ollama-toolkit - ollama toolkit
+spacemit-onnxruntime - An AI runtime engine based on onnxruntime
+spacemit-runtime - SpacemiT spine runtime
+spacemit-tcm - auto-generated package by debmake
+spacemit-ucie-aptsync - apt sync over UCIe die-to-die link
+spacemit-ucie-netconf - per-die IP configuration for the UCIe ethernet interface
+spacemit-udev-rules - SpacemiT udev rules
+
+######## boot env ########
+knl_name=vmlinuz-6.18.3-generic
+ramdisk_name=initrd.img-6.18.3-generic
+dtb_dir=spacemit/6.18.3-generic
+ramdisk_addr=0x130000000
+loglevel=8
+commonargs=setenv bootargs plymouth.prefer-fbcon plymouth.ignore-serial-consoles splash
+System.map-6.18.3-generic
+bianbu.bmp
+config-6.18.3-generic
+env_k3.txt
+initrd.img-6.18.3-generic
+lost+found
+spacemit
+vmlinuz-6.18.3-generic
+
+######## hmp proc iface ########
+--w--w--w- 1 root root 0 Nov 14 03:59 /proc/set_ai_thread
+sched_autogroup_enabled
+sched_cfs_bandwidth_slice_us
+sched_deadline_period_max_us
+sched_deadline_period_min_us
+sched_rr_timeslice_ms
+sched_rt_period_us
+sched_rt_runtime_us
+sched_schedstats
+base_slice_ns
+debug
+fair_server
+features
+latency_warn_ms
+latency_warn_once
+migration_cost_ns
+nr_migrate
+preempt
+tunable_scaling
+
+######## irq distribution (top lines) ########
+           CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       CPU8       CPU9       CPU10      CPU11      CPU12      CPU13      CPU14      CPU15      
+ 10:      26795      25860      42739      16493      21314      19252      23006      26051         81         80         80         80         79         79         79         80 RISC-V INTC   5 Edg
+ 11:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.
+ 20:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller
+ 45:          0        635          0          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller
+ 46:          0          0          1          0          0          0          0          0          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller
+ 60:          0          0          0          0          0          0          0         32          0          0          0          0          0          0          0          0 APLIC-MSI-e0804000.interrupt-controller
+ 61:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 PCI-MSIX-0002:01:00.0   0 Edge      enP
+ 62:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 PCI-MSIX-0002:01:00.0   1 Edge      enP
+ 63:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 PCI-MSIX-0002:01:00.0   2 Edge      enP
+ 64:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 PCI-MSIX-0002:01:00.0   3 Edge      enP
+ 65:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 PCI-MSIX-0002:01:00.0   4 Edge      enP
+ 66:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 PCI-MSIX-0002:01:00.0   5 Edge      enP
+ 67:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 PCI-MSIX-0002:01:00.0   6 Edge      enP
+ 68:          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0          0 PCI-MSIX-0002:01:00.0   7 Edge      enP
+
+######## oai build targets state ########
+nr_ulsim: remaining_steps=8795 exists=no
+nr_dlsim: remaining_steps=8795 exists=no
+nr_pbchsim: remaining_steps=128 exists=no
+nr_prachsim: remaining_steps=137 exists=no
+nr-softmodem: remaining_steps=10146 exists=no
+nr-uesoftmodem: remaining_steps=7870 exists=no
+polartest: remaining_steps=102 exists=no
+smallblocktest: remaining_steps=65 exists=no
+dftest: remaining_steps=0 exists=no
+PROBE2_DONE

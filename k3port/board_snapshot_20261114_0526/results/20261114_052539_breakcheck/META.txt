@@ -1,0 +1,1 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 05:25:39 CST cmd: verify.sh breakcheck --no-build --break-point ul51_rvv --break-suffix _nosuchlib

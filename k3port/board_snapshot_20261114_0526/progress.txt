@@ -1,0 +1,96 @@
+05:23:08 start baseline ul51_rvv
+05:23:09 done baseline ul51_rvv exit=0
+05:23:09 start baseline ul106_rvv
+05:23:11 done baseline ul106_rvv exit=0
+05:23:11 start baseline ul273_rvv
+05:23:14 done baseline ul273_rvv exit=0
+05:23:14 start baseline ul51_rvv_c4
+05:23:15 done baseline ul51_rvv_c4 exit=0
+05:23:15 start baseline ul106_rvv_c4
+05:23:17 done baseline ul106_rvv_c4 exit=0
+05:23:17 start baseline ul273_rvv_c4
+05:23:20 done baseline ul273_rvv_c4 exit=0
+05:23:20 start baseline ul106_simde
+05:23:22 done baseline ul106_simde exit=0
+05:23:22 start baseline dl106
+05:23:24 done baseline dl106 exit=0
+05:23:24 start baseline dl273
+05:23:29 done baseline dl273 exit=0
+05:23:29 start baseline ul51_rvv_a100
+05:23:33 done baseline ul51_rvv_a100 exit=0
+05:23:33 start baseline ul106_rvv_a100
+05:23:41 done baseline ul106_rvv_a100 exit=0
+05:23:41 start baseline ul273_rvv_a100
+05:23:58 done baseline ul273_rvv_a100 exit=0
+05:23:58 start baseline ul51_rvv
+05:23:59 done baseline ul51_rvv exit=0
+05:24:00 start baseline ul106_rvv
+05:24:01 done baseline ul106_rvv exit=0
+05:24:01 start baseline ul273_rvv
+05:24:04 done baseline ul273_rvv exit=0
+05:24:05 start baseline ul51_rvv_c4
+05:24:05 done baseline ul51_rvv_c4 exit=0
+05:24:06 start baseline ul106_rvv_c4
+05:24:07 done baseline ul106_rvv_c4 exit=0
+05:24:07 start baseline ul273_rvv_c4
+05:24:10 done baseline ul273_rvv_c4 exit=0
+05:24:10 start baseline ul106_simde
+05:24:12 done baseline ul106_simde exit=0
+05:24:12 start baseline dl106
+05:24:14 done baseline dl106 exit=0
+05:24:15 start baseline dl273
+05:24:19 done baseline dl273 exit=0
+05:24:19 start baseline ul51_rvv_a100
+05:24:23 done baseline ul51_rvv_a100 exit=0
+05:24:23 start baseline ul106_rvv_a100
+05:24:31 done baseline ul106_rvv_a100 exit=0
+05:24:31 start baseline ul273_rvv_a100
+05:24:49 done baseline ul273_rvv_a100 exit=0
+05:24:49 start baseline ul51_rvv
+05:24:50 done baseline ul51_rvv exit=0
+05:24:50 start baseline ul106_rvv
+05:24:52 done baseline ul106_rvv exit=0
+05:24:52 start baseline ul273_rvv
+05:24:55 done baseline ul273_rvv exit=0
+05:24:55 start baseline ul51_rvv_c4
+05:24:56 done baseline ul51_rvv_c4 exit=0
+05:24:57 start baseline ul106_rvv_c4
+05:24:58 done baseline ul106_rvv_c4 exit=0
+05:24:58 start baseline ul273_rvv_c4
+05:25:01 done baseline ul273_rvv_c4 exit=0
+05:25:01 start baseline ul106_simde
+05:25:03 done baseline ul106_simde exit=0
+05:25:03 start baseline dl106
+05:25:05 done baseline dl106 exit=0
+05:25:05 start baseline dl273
+05:25:10 done baseline dl273 exit=0
+05:25:10 start baseline ul51_rvv_a100
+05:25:14 done baseline ul51_rvv_a100 exit=0
+05:25:14 start baseline ul106_rvv_a100
+05:25:22 done baseline ul106_rvv_a100 exit=0
+05:25:22 start baseline ul273_rvv_a100
+05:25:38 done baseline ul273_rvv_a100 exit=0
+05:25:39 start breakcheck ul51_rvv
+05:25:40 done breakcheck ul51_rvv exit=255
+05:25:40 start breakcheck ul106_rvv
+05:25:41 done breakcheck ul106_rvv exit=0
+05:25:41 start breakcheck ul273_rvv
+05:25:45 done breakcheck ul273_rvv exit=0
+05:25:45 start breakcheck ul51_rvv_c4
+05:25:46 done breakcheck ul51_rvv_c4 exit=0
+05:25:46 start breakcheck ul106_rvv_c4
+05:25:47 done breakcheck ul106_rvv_c4 exit=0
+05:25:47 start breakcheck ul273_rvv_c4
+05:25:50 done breakcheck ul273_rvv_c4 exit=0
+05:25:50 start breakcheck ul106_simde
+05:25:52 done breakcheck ul106_simde exit=0
+05:25:52 start breakcheck dl106
+05:25:55 done breakcheck dl106 exit=0
+05:25:55 start breakcheck dl273
+05:25:59 done breakcheck dl273 exit=0
+05:25:59 start breakcheck ul51_rvv_a100
+05:26:03 done breakcheck ul51_rvv_a100 exit=0
+05:26:03 start breakcheck ul106_rvv_a100
+05:26:11 done breakcheck ul106_rvv_a100 exit=0
+05:26:11 start breakcheck ul273_rvv_a100
+05:26:29 done breakcheck ul273_rvv_a100 exit=0

@@ -1,0 +1,4 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 09:40:03 CST cmd: verify.sh T2a
+# build=/opt/oai/openairinterface5g/cmake_targets/ran_build/build
+# K3_DFTS_SUFFIX=_spacemit
+# K3_SKIP_A100=<unset>

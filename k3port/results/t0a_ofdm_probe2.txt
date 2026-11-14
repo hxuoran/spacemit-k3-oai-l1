@@ -1,0 +1,118 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 08:45:06 CST cmd: t0a_ofdm_probe2.sh
+===== function containing the demod call =====
+119:int main(int argc, char *argv[])
+===== /opt/oai/openairinterface5g/openair1/SIMULATION/NR_PHY/ulsim.c 1440-1480 =====
+1440:                            slot_length,
+1441:                            slot_offset,
+1442:                            ts,
+1443:                            delay,
+1444:                            apply_phase_noise,
+1445:                            gNB->frame_parms.nb_antennas_rx);
+1446:            stop_meas(&noise_stats);
+1447:          }
+1448:        }
+1449:        /*End input_fd */
+1450:
+1451:        //----------------------------------------------------------
+1452:        //------------------- gNB phy procedures -------------------
+1453:        //----------------------------------------------------------
+1454:        UL_INFO.rx_ind.number_of_pdus = 0;
+1455:        UL_INFO.crc_ind.number_crcs = 0;
+1456:        UL_INFO.srs_ind.number_of_pdus = 0;
+1457:
+1458:        //----------- OFDM Demodulation and RX rotation--------------------------
+1459:        bool was_symbol_used[NR_SYMBOLS_PER_SLOT] = {0};
+1460:        for (int i = 0; i < NR_SYMBOLS_PER_SLOT; i++) {
+1461:          was_symbol_used[i] = true;
+1462:        }
+1463:        nr_ofdm_demod_and_rx_rotation(rxdata,
+1464:                                      gNB->common_vars.rxdataF,
+1465:                                      &gNB->frame_parms,
+1466:                                      gNB->frame_parms.nb_antennas_rx,
+1467:                                      slot,
+1468:                                      0,
+1469:                                      link_type_ul,
+1470:                                      was_symbol_used);
+1471:
+1472:        ul_proc_error = phy_procedures_gNB_uespec_RX(gNB, frame, slot, &UL_INFO);
+1473:
+1474:        if (n_trials == 1 && round == 0) {
+1475:          LOG_M("rxsig0.m", "rx0", &rxdata[0][slot_offset], slot_length, 1, 1 | log_format);
+1476:          LOG_M("rxsigF0.m", "rxsF0", gNB->common_vars.rxdataF[0], 14 * gNB->frame_parms.ofdm_symbol_size, 1, 1 | log_format);
+1477:          if (precod_nbr_layers > 1) {
+1478:            LOG_M("rxsig1.m", "rx1", &rxdata[1][slot_offset], slot_length, 1, 1);
+1479:            LOG_M("rxsigF1.m", "rxsF1", gNB->common_vars.rxdataF[1], 14 * gNB->frame_parms.ofdm_symbol_size, 1, 1 | log_format);
+1480:            if (precod_nbr_layers == 4) {
+===== /opt/oai/openairinterface5g/openair1/SIMULATION/NR_PHY/ulsim.c 1710-1760 =====
+1710:    FILE *fd=fopen("nr_ulsim.log","w");
+1711:    if (fd == NULL) {
+1712:      printf("Problem with filename %s\n", "nr_ulsim.log");
+1713:      exit(-1);
+1714:    }
+1715:    dump_pusch_stats(fd,gNB);
+1716:    fclose(fd);
+1717:
+1718:    if (print_perf==1) 
+1719:    {
+1720:      printf("UE TX\n");
+1721:      for (int i = PHY_PROC_TX; i <= OFDM_MOD_STATS; i++) {
+1722:        printStatIndent(&UE->phy_cpu_stats.cpu_time_stats[i], UE->phy_cpu_stats.cpu_time_stats[i].meas_name);
+1723:      }
+1724:
+1725:      printf("\ngNB RX\n");
+1726:      printDistribution(&gNB->phy_proc_rx, "Total PHY proc rx");
+1727:      printStatIndent(&gNB->rx_pusch_stats, "RX PUSCH time");
+1728:      printStatIndent2(&gNB->ulsch_channel_estimation_stats, "ULSCH channel estimation time");
+1729:      printStatIndent3(&gNB->pusch_channel_estimation_antenna_processing_stats, "Antenna Processing time");
+1730:      printStatIndent2(&gNB->rx_pusch_init_stats, "RX PUSCH Initialization time");
+1731:      printStatIndent2(&gNB->rx_pusch_symbol_processing_stats, "RX PUSCH Symbol Processing time");
+1732:      gNB->pusch_extraction_stats.trials = gNB->rx_pusch_symbol_processing_stats.trials;
+1733:      printStatIndent3(&gNB->pusch_extraction_stats, "RX PUSCH extraction");
+1734:      gNB->pusch_channel_compensation_stats.trials = gNB->rx_pusch_symbol_processing_stats.trials;
+1735:      printStatIndent3(&gNB->pusch_channel_compensation_stats, "RX PUSCH channel compensation");
+1736:      gNB->ulsch_llr_stats.trials = gNB->rx_pusch_symbol_processing_stats.trials;
+1737:      printStatIndent3(&gNB->ulsch_llr_stats, "RX PUSCH LLR");
+1738:      gNB->ulsch_layer_demapping_stats.trials = gNB->rx_pusch_symbol_processing_stats.trials;
+1739:      printStatIndent3(&gNB->ulsch_layer_demapping_stats, "RX PUSCH layer demapping");
+1740:      gNB->ulsch_unscrambling_stats.trials = gNB->rx_pusch_symbol_processing_stats.trials;
+1741:      printStatIndent3(&gNB->ulsch_unscrambling_stats, "RX PUSCH unscrambling");
+1742:      printStatIndent(&gNB->ulsch_decoding_stats,"ULSCH total decoding time");
+1743:      printStatIndent2(&gNB->ts_ldpc_decode, "ULSCH segments decoding time");
+1744:      printStatIndent(&gNB->rx_srs_stats,"RX SRS time");
+1745:      printStatIndent2(&gNB->generate_srs_stats,"Generate SRS sequence time");
+1746:      printStatIndent2(&gNB->get_srs_signal_stats,"Get SRS signal time");
+1747:      printStatIndent2(&gNB->srs_channel_estimation_stats,"SRS channel estimation time");
+1748:      printStatIndent2(&gNB->srs_timing_advance_stats,"SRS timing advance estimation time");
+1749:      printStatIndent2(&gNB->srs_report_tlv_stats,"SRS report TLV build time");
+1750:      printStatIndent3(&gNB->srs_beam_report_stats,"SRS beam report build time");
+1751:      printStatIndent3(&gNB->srs_iq_matrix_stats,"SRS IQ matrix build time");
+1752:
+1753:      if (use_cuda) {
+1754:        printStatIndent(&pipeline_stats, "GPU Channel Pipeline");
+1755:      } else {
+1756:        printStatIndent(&channel_stats, "Multipath Channel (CPU)");
+1757:        printStatIndent(&noise_stats, "Add Noise (CPU)");
+1758:      }
+1759:      printf("\n");
+1760:    }
+===== PRESENT /opt/oai/openairinterface5g/openair1/PHY/MODULATION/nr_modulation.h =====
+103:void nr_ofdm_demod_and_rx_rotation(c16_t **rxdata,
+===== PRESENT /opt/oai/openairinterface5g/openair1/PHY/MODULATION/nr_modulation.c =====
+===== PRESENT /opt/oai/openairinterface5g/openair1/PHY/MODULATION/ofdm_mod.c =====
+===== PRESENT /opt/oai/openairinterface5g/openair1/SCHED_NR/phy_procedures_nr_gNB.c =====
+786:  start_meas(&gNB->generate_srs_stats);
+815:  start_meas(&gNB->get_srs_signal_stats);
+823:    start_meas(&gNB->srs_channel_estimation_stats);
+937:    start_meas(&gNB->srs_timing_advance_stats);
+1046:  start_meas(&gNB->srs_report_tlv_stats);
+1049:      start_meas(&gNB->srs_beam_report_stats);
+1066:      start_meas(&gNB->srs_iq_matrix_stats);
+1110:      start_meas(&gNB->pucch01_proc_rx);
+1121:      start_meas(&gNB->pucch23_proc_rx);
+1182:  start_meas(&gNB->rx_pusch_stats);
+1334:int phy_procedures_gNB_uespec_RX(PHY_VARS_gNB *gNB, int frame_rx, int slot_rx, NR_UL_IND_t *UL_INFO)
+1356:  LOG_D(PHY,"phy_procedures_gNB_uespec_RX frame %d, slot %d\n",frame_rx,slot_rx);
+1379:  START_MEAS_FULL_SLOT(&gNB->phy_proc_rx, slot_type, NR_UPLINK_SLOT);
+1472:    start_meas(&gNB->rx_srs_stats);
+1481:  STOP_MEAS_FULL_SLOT(&gNB->phy_proc_rx, slot_type, NR_UPLINK_SLOT);
+===== ABSENT /opt/oai/openairinterface5g/openair1/SCHED_NR/phy_procedures_nr_gNB.h =====

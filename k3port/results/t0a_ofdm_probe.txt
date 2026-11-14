@@ -1,0 +1,136 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 08:43:51 CST cmd: t0a_finish.sh probe
+# ulsim=/opt/oai/openairinterface5g/openair1/SIMULATION/NR_PHY/ulsim.c
+1826 /opt/oai/openairinterface5g/openair1/SIMULATION/NR_PHY/ulsim.c
+===== includes =====
+5:#include <limits.h>
+6:#include <math.h>
+7:#include <stdbool.h>
+8:#include <stdint.h>
+9:#include <stdio.h>
+10:#include <stdlib.h>
+11:#include <string.h>
+12:#include <errno.h>
+13:#include <bits/getopt_core.h>
+14:#include "common/utils/nr/nr_common.h"
+16:#include "SIMULATION/LTE_PHY/common_sim.h"
+17:#include "common/utils/assertions.h"
+18:#include "executables/softmodem-common.h"
+19:#include "NR_BCCH-BCH-Message.h"
+20:#include "NR_ServingCellConfig.h"
+21:#include "NR_UE-NR-Capability.h"
+22:#include "PHY/CODING/nrLDPC_coding/nrLDPC_coding_interface.h"
+23:#include "PHY/INIT/nr_phy_init.h"
+24:#include "PHY/MODULATION/nr_modulation.h"
+25:#include "PHY/NR_REFSIG/ptrs_nr.h"
+26:#include "PHY/NR_REFSIG/ul_ref_seq_nr.h"
+27:#include "PHY/NR_TRANSPORT/nr_transport_common_proto.h"
+28:#include "PHY/NR_TRANSPORT/nr_ulsch.h"
+29:#include "PHY/NR_UE_TRANSPORT/nr_transport_ue.h"
+30:#include "PHY/TOOLS/tools_defs.h"
+31:#include "PHY/defs_RU.h"
+32:#include "PHY/defs_gNB.h"
+33:#include "PHY/defs_nr_UE.h"
+34:#include "PHY/defs_nr_common.h"
+35:#include "PHY/impl_defs_nr.h"
+36:#include "PHY/phy_vars_nr_ue.h"
+37:#include "SCHED_NR/sched_nr.h"
+38:#include "SCHED_NR_UE/defs.h"
+39:#include "SCHED_NR_UE/fapi_nr_ue_l1.h"
+40:#include "asn_internal.h"
+41:#include "assertions.h"
+42:#include "common/config/config_load_configmodule.h"
+43:#include "common/ngran_types.h"
+44:#include "common/openairinterface5g_limits.h"
+45:#include "common/ran_context.h"
+46:#include "common/utils/LOG/log.h"
+47:#include "common/utils/bits.h"
+48:#include "common/utils/T/T.h"
+49:#include "common/utils/nr/nr_common.h"
+50:#include "common/utils/threadPool/thread-pool.h"
+51:#include "e1ap_messages_types.h"
+52:#include "executables/nr-uesoftmodem.h"
+53:#include "fapi_nr_ue_constants.h"
+54:#include "fapi_nr_ue_interface.h"
+55:#include "nfapi_interface.h"
+56:#include "nfapi_nr_interface_scf.h"
+57:#include "nr_ue_phy_meas.h"
+58:#include "openair1/SIMULATION/NR_PHY/nr_unitary_defs.h"
+59:#include "openair1/SIMULATION/TOOLS/sim.h"
+60:#include "openair2/LAYER2/NR_MAC_UE/mac_proto.h"
+61:#include "openair2/LAYER2/NR_MAC_gNB/mac_proto.h"
+62:#include "openair2/LAYER2/NR_MAC_gNB/nr_mac_cell.h"
+63:#include "openair2/LAYER2/NR_MAC_gNB/nr_radio_config.h"
+64:#include "time_meas.h"
+65:#include "utils.h"
+68:#include <cuda.h>
+69:#include <cuda_runtime.h>
+70:#include "SIMULATION/TOOLS/oai_cuda.h"
+===== ofdm/dft/fft/demod/meas/phy =====
+163:  double effTP;
+447:      cpu_meas_enabled = 1;
+594:  gNB->ofdm_offset_divisor = UINT_MAX;
+917:  double ts = 1.0 / (gNB->frame_parms.subcarrier_spacing * gNB->frame_parms.ofdm_symbol_size);
+1033:    effTP = 0;
+1168:          pusch_pdu->dfts_ofdm.low_papr_group_number = *scc->physCellId % 30; // U as defined in 38.211 section 6.4.1.1.1.2
+1169:          pusch_pdu->dfts_ofdm.low_papr_sequence_number = 0; // V as defined in 38.211 section 6.4.1.1.1.2
+1274:          pusch_config_pdu->dfts_ofdm.low_papr_group_number = *scc->physCellId % 30; // U as defined in 38.211 section 6.4.1.1.1.2
+1275:          pusch_config_pdu->dfts_ofdm.low_papr_sequence_number = 0; // V as defined in 38.211 section 6.4.1.1.1.2
+1302:          /////////////////////////phy_procedures_nr_ue_TX///////////////////////
+1308:          phy_procedures_nrUE_TX(UE, &UE_proc, &phy_data, tx);
+1324:          int symbol_offset = tx_offset + 5 * gNB->frame_parms.ofdm_symbol_size + 4 * gNB->frame_parms.nb_prefix_samples
+1326:          int symbol_length = gNB->frame_parms.ofdm_symbol_size + gNB->frame_parms.nb_prefix_samples;
+1337:              compute_noise_variance(txlev_sum, gNB->frame_parms.ofdm_symbol_size, nb_rb, precod_nbr_layers, SNR, n_trials);
+1375:            start_meas(&pipeline_stats);
+1414:            stop_meas(&pipeline_stats);
+1428:            start_meas(&channel_stats);
+1430:            stop_meas(&channel_stats);
+1435:            start_meas(&noise_stats);
+1446:            stop_meas(&noise_stats);
+1452:        //------------------- gNB phy procedures -------------------
+1458:        //----------- OFDM Demodulation and RX rotation--------------------------
+1463:        nr_ofdm_demod_and_rx_rotation(rxdata,
+1472:        ul_proc_error = phy_procedures_gNB_uespec_RX(gNB, frame, slot, &UL_INFO);
+1476:          LOG_M("rxsigF0.m", "rxsF0", gNB->common_vars.rxdataF[0], 14 * gNB->frame_parms.ofdm_symbol_size, 1, 1 | log_format);
+1479:            LOG_M("rxsigF1.m", "rxsF1", gNB->common_vars.rxdataF[1], 14 * gNB->frame_parms.ofdm_symbol_size, 1, 1 | log_format);
+1483:              LOG_M("rxsigF2.m", "rxsF2", gNB->common_vars.rxdataF[2], 14 * gNB->frame_parms.ofdm_symbol_size, 1, 1 | log_format);
+1484:              LOG_M("rxsigF3.m", "rxsF3", gNB->common_vars.rxdataF[3], 14 * gNB->frame_parms.ofdm_symbol_size, 1, 1 | log_format);
+1494:                &pusch_vars->ul_ch_estimates[0][start_symbol * gNB->frame_parms.ofdm_symbol_size],
+1495:                gNB->frame_parms.ofdm_symbol_size,
+1509:                  &pusch_vars->ul_ch_estimates[3][start_symbol * gNB->frame_parms.ofdm_symbol_size],
+1510:                  gNB->frame_parms.ofdm_symbol_size,
+1525:                  &pusch_vars->ul_ch_estimates[5][start_symbol * gNB->frame_parms.ofdm_symbol_size],
+1526:                  gNB->frame_parms.ofdm_symbol_size,
+1531:                  &pusch_vars->ul_ch_estimates[10][start_symbol * gNB->frame_parms.ofdm_symbol_size],
+1532:                  gNB->frame_parms.ofdm_symbol_size,
+1537:                  &pusch_vars->ul_ch_estimates[15][start_symbol * gNB->frame_parms.ofdm_symbol_size],
+1538:                  gNB->frame_parms.ofdm_symbol_size,
+1682:    effTP = effRate/(double)TBS * (double)100;
+1690:    printf(") Avg round %.2f, Eff Rate %.4f bits/slot, Eff Throughput %.2f, TBS %u bits/slot\n", roundStats,effRate,effTP,TBS);
+1708:      fprintf(csv_file,"%.2f,%.4f,%.2f,%u,(%i,%i,%f)\n", roundStats, effRate, effTP, TBS,min_pusch_delay >> 1, max_pusch_delay >> 1, (double)sum_pusch_delay / (2 * delay_pusch_est_count));
+1721:      for (int i = PHY_PROC_TX; i <= OFDM_MOD_STATS; i++) {
+1722:        printStatIndent(&UE->phy_cpu_stats.cpu_time_stats[i], UE->phy_cpu_stats.cpu_time_stats[i].meas_name);
+1726:      printDistribution(&gNB->phy_proc_rx, "Total PHY proc rx");
+1727:      printStatIndent(&gNB->rx_pusch_stats, "RX PUSCH time");
+1728:      printStatIndent2(&gNB->ulsch_channel_estimation_stats, "ULSCH channel estimation time");
+1729:      printStatIndent3(&gNB->pusch_channel_estimation_antenna_processing_stats, "Antenna Processing time");
+1730:      printStatIndent2(&gNB->rx_pusch_init_stats, "RX PUSCH Initialization time");
+1731:      printStatIndent2(&gNB->rx_pusch_symbol_processing_stats, "RX PUSCH Symbol Processing time");
+1733:      printStatIndent3(&gNB->pusch_extraction_stats, "RX PUSCH extraction");
+1735:      printStatIndent3(&gNB->pusch_channel_compensation_stats, "RX PUSCH channel compensation");
+1737:      printStatIndent3(&gNB->ulsch_llr_stats, "RX PUSCH LLR");
+1739:      printStatIndent3(&gNB->ulsch_layer_demapping_stats, "RX PUSCH layer demapping");
+1741:      printStatIndent3(&gNB->ulsch_unscrambling_stats, "RX PUSCH unscrambling");
+1742:      printStatIndent(&gNB->ulsch_decoding_stats,"ULSCH total decoding time");
+1743:      printStatIndent2(&gNB->ts_ldpc_decode, "ULSCH segments decoding time");
+1744:      printStatIndent(&gNB->rx_srs_stats,"RX SRS time");
+1745:      printStatIndent2(&gNB->generate_srs_stats,"Generate SRS sequence time");
+1746:      printStatIndent2(&gNB->get_srs_signal_stats,"Get SRS signal time");
+1747:      printStatIndent2(&gNB->srs_channel_estimation_stats,"SRS channel estimation time");
+1748:      printStatIndent2(&gNB->srs_timing_advance_stats,"SRS timing advance estimation time");
+1749:      printStatIndent2(&gNB->srs_report_tlv_stats,"SRS report TLV build time");
+1750:      printStatIndent3(&gNB->srs_beam_report_stats,"SRS beam report build time");
+1751:      printStatIndent3(&gNB->srs_iq_matrix_stats,"SRS IQ matrix build time");
+1754:        printStatIndent(&pipeline_stats, "GPU Channel Pipeline");
+1756:        printStatIndent(&channel_stats, "Multipath Channel (CPU)");
+1757:        printStatIndent(&noise_stats, "Add Noise (CPU)");
+1766:    if (srs_ret == 0 && uci_errors == 0 && (float)effTP >= eff_tp_check) {

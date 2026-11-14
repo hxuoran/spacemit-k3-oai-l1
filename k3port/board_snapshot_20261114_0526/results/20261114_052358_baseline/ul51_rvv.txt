@@ -1,0 +1,65 @@
+# machine=k3 kernel=6.18.3-generic date=2026-11-14 05:23:58 CST cores=4-7 cmd: ./nr_ulsim -n 100 -s 25 -S 25.2 -m 16 -R 51 -r 51 -W 1 -y 1 -z 1 -P --loader.ldpc.shlibversion _spacemit
+CMDLINE: "./nr_ulsim" "-n" "100" "-s" "25" "-S" "25.2" "-m" "16" "-R" "51" "-r" "51" "-W" "1" "-y" "1" "-z" "1" "-P" "--loader.ldpc.shlibversion" "_spacemit" 
+Initializing random number generator, seed 9848601872756987035
+Setting SNR0 to 25.000000
+Setting SNR1 to 25.200000
+AWGN: ricean_factor 0.000000
+Pre-allocating padded host memory for the CPU channel pipeline...
+[ULSIM]: length_dmrs: 1, l_prime_mask: 1	number_dmrs_symbols: 1, mapping_type: 1 add_pos: 0 
+[ULSIM]: CDM groups: 1, dmrs_config_type: 0, num_rbs: 51, nb_symb_sch: 12, start_symbol 0
+[ULSIM]: MCS: 16, mod order: 4, code_rate: 6580
+[ULSIM]: VALUE OF G: 28152, TBS: 17928
+*****************************************
+SNR 25.000000: n_errors (0/100,0/0,0/0,0/0) (negative CRC), false_positive 0/100, errors_scrambling (0/2815200,0/0,0/0,0/0)
+
+SNR 25.000000: Channel BLER (0.000000e+00,nan,nan,nan Channel BER (0.000000e+00,nan,nan,nan) Avg round 1.00, Eff Rate 17928.0000 bits/slot, Eff Throughput 100.00, TBS 17928 bits/slot
+DMRS-PUSCH delay estimation: min 0, max 0, average 0.0
+*****************************************
+
+UE TX
+|__ PHY_PROC_TX                            1403.72 us (100 trials)		(140371.92 total [ms])
+|__ PUSCH_PROC_STATS                       269.44 us (100 trials)		(26943.63 total [ms])
+|__ UCI_ON_PUSCH_MAPPING                     0.00 us (  0 trials)		(  0.00 total [ms])
+|__ ULSCH_LDPC_ENCODING_STATS              168.59 us (100 trials)		(16859.33 total [ms])
+|__ ULSCH_ENCODING_STATS                   205.59 us (100 trials)		(20558.59 total [ms])
+|__ OFDM_MOD_STATS                         1133.56 us (100 trials)		(113356.08 total [ms])
+
+gNB RX
+Total PHY proc rx                           1503.43 us (100 trials)
+ Statistics std=28.44, min=1492.54, q1=1495.42, median=1498.12, q3=1504.58, max=1531.17 µs (on 100 trials)
+|__ RX PUSCH time                          565.75 us (100 trials)		(56574.58 total [ms])
+    |__ ULSCH channel estimation time      171.17 us (100 trials)		(17117.42 total [ms])
+        |__ Antenna Processing time        146.24 us (100 trials)
+    |__ RX PUSCH Initialization time        13.87 us (100 trials)		(1386.54 total [ms])
+    |__ RX PUSCH Symbol Processing time    379.42 us (100 trials)		(37942.00 total [ms])
+        |__ RX PUSCH extraction              0.69 us (100 trials)
+        |__ RX PUSCH channel compensation    0.00 us (100 trials)
+        |__ RX PUSCH LLR                     0.00 us (100 trials)
+        |__ RX PUSCH layer demapping         0.00 us (100 trials)
+        |__ RX PUSCH unscrambling            0.00 us (100 trials)
+|__ ULSCH total decoding time              936.62 us (100 trials)		(93662.00 total [ms])
+    |__ ULSCH segments decoding time       242.79 us (300 trials)		(72836.78 total [ms])
+|__ RX SRS time                              0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ Generate SRS sequence time           0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ Get SRS signal time                  0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS channel estimation time          0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS timing advance estimation time   0.00 us (  0 trials)		(  0.00 total [ms])
+    |__ SRS report TLV build time            0.00 us (  0 trials)		(  0.00 total [ms])
+        |__ SRS beam report build time       0.00 us (  0 trials)
+        |__ SRS IQ matrix build time         0.00 us (  0 trials)
+|__ Multipath Channel (CPU)                 99.56 us (100 trials)		(9955.75 total [ms])
+|__ Add Noise (CPU)                        339.36 us (100 trials)		(33935.79 total [ms])
+
+*************
+PUSCH test OK
+*************
+
+Num RB:	51
+Num symbols:	12
+MCS:	16
+DMRS config type:	0
+DMRS add pos:	0
+PUSCH mapping type:	1
+DMRS length:	1
+DMRS CDM gr w/o data:	1
+exit=0
