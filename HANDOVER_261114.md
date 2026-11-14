@@ -101,6 +101,7 @@ DFT 库本身（含 int16/float 转换），X100：2048 点 203.9 → 29.4 µs�
 2. 把 T4a 那三个文件提交到 `k3-port`。提交前再看一眼 `git diff`，只应有 CRC。
 3. 把 T3a 接进 OAI：`python3 /opt/oai/k3_port/T3a/apply_T3a.py`。启用只加 `-DK3_RVV_FRONTEND`。k3 的 gcc 默认架构已经带 V，**不要再给这些文件换 `-march`**。然后跑 `verify.sh`，比较对象仍是现有基线。T1 没结束就不要跑。
 4. T6 接到 OAI 线程池之前，先读第 7 节的实验结论。库挡不住“调用方在库外面用过向量指令”。
+5. **A100 的算法和核按 VLEN 1024 手写**（2026-11-14 16:06 用户定）。不要再拿 T3a 那种可变长度二进制在 A100 上的成绩当宽向量结果。新核编译 `-march=rv64gcv_zvl1024b_... -mrvv-vector-bits=zvl`，只在 A100 上加载。顺序：三个前端函数的 1024 位版、定点 FFT（T2b）、LDPC 分层译码（T5，Z=384 对 6 条 `int16` 向量）。X100 继续用现有的可变长度核和 T2a。细则在 `AGENTS.md`。
 
 连板（在 HXTJThinkPad 的 PowerShell 里）：
 

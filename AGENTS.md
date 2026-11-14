@@ -38,7 +38,10 @@ ssh @o root@192.168.77.1 "hostname"
   - `build_and_test.sh`：**以后在 k3 上运行**的脚本，自己编译、自己跑（X100 用 `taskset -c 4-7`，A100 用 `python3 /opt/oai/k3_tests/a100_exec.py 8-11 <程序>`），最后一行严格输出 `SELFTEST <卡名> PASS` 或 `SELFTEST <卡名> FAIL: <原因>`，退出码 0 或 1；开头写 `exec </dev/null`；板上 OAI 树在 `/opt/oai/openairinterface5g`，头文件从那里取；
   - 需要改 OAI 源码才能接入的，写成幂等的补丁脚本 `apply_<卡名>.py`（照 `oai-patch/scripts/apply_segenc_riscv_shift.py` 的写法：找不到锚点就退出不改、留 `.orig_k3` 备份、已打过就跳过），**离线阶段不执行**；
   - `NOTES.md`：做了什么、每个文件的状态（已写未编译）、你不确定的地方、上板后第一步该跑什么。
-- RVV 代码用可变向量长度写法（`__riscv_vsetvl_*`），不假设 VLEN 是 256 还是 1024，同一份二进制要能在两类核上跑。编译选项统一用 `-O2 -march=rv64gcv_zba_zbb_zbc_zbs_zvbb_zvbc`。原实现保留，新实现用宏开关选择。
+- **两套核，不要合成一份二进制**（2026-11-14 16:06 用户定）。
+  - X100（VLEN 256）继续用可变向量长度：`__riscv_vsetvl_*`，`-O2 -march=rv64gcv_zba_zbb_zbc_zbs_zvbb_zvbc`。同一份可以在 A100 上跑，但那只是对照，不拿来证明宽向量。
+  - A100（VLEN 1024）另写一套，算法按 1024 位排满：一个向量寄存器装 64 个 `int16`（32 个复数 `int16`），或 128 个 `int8`。编译 `-O2 -march=rv64gcv_zvl1024b_zba_zbb_zbc_zbs_zvbb_zvbc -mrvv-vector-bits=zvl`。这套二进制在 X100 上不正确，自测和加载都只许走 A100（先 `enter_a100`，再用 `a100_exec.py`）。不要把 `-mrvv-vector-bits=zvl` 加进 X100 的库。
+  - 原实现保留。X100 核与 A100 核用不同的宏或不同的 `.so` 选择。
 - 逐位对比做不到的（例如浮点 FFT 对定点 FFT），自测程序改为输出误差统计，门限留到上板后由编排会话定，不要自己定一个让它通过。
 
 ## 写完文件必须回读文件尾（2026-11-14 加）
