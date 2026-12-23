@@ -1,6 +1,6 @@
 # OpenAirInterface 5G NR L1 on SpacemiT K3 (RISC-V RVV 1.0)
 
-[![Platform](https://img.shields.io/badge/ISA-RISC--V%20RVV%201.0-003366)](https://github.com/ab8266339/spacemit-k3-oai-l1)
+[![Platform](https://img.shields.io/badge/ISA-RISC--V%20RVV%201.0-003366)](https://github.com/hxuoran/spacemit-k3-oai-l1)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 Hardware measurements, RVV 1.0 vector kernels, FFTW-backed DFT shared-library integration, and heterogeneous core-scheduling runtime (`libk3rt`) for **OpenAirInterface (OAI) 5G NR L1** on the **SpacemiT K3** RISC-V SoC (`8x X100 @ 2.2 GHz, VLEN=256` + `8x A100 @ 1.8 GHz, VLEN=1024`, Bianbu Linux 4.0.4, kernel `6.18.3-generic`).
