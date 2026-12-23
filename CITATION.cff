@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these RISC-V RVV 1.0 kernels or measurements, please cite as below."
+title: "OpenAirInterface 5G NR L1 on SpacemiT K3 (RISC-V RVV 1.0)"
+type: software
+authors:
+  - family-names: Xu
+    given-names: Hao
+    orcid: "https://orcid.org/0000-0001-7237-7905"
+    affiliation: "Tongji University"
+license: Apache-2.0
+repository-code: "https://github.com/ab8266339/spacemit-k3-oai-l1"
+keywords:
+  - OpenAirInterface
+  - 5G NR
+  - O-RAN
+  - RISC-V
+  - RVV 1.0
+  - SpacemiT K3
