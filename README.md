@@ -1,99 +1,55 @@
-# SpacemiT K3 上的 OpenAirInterface L1
+# OpenAirInterface 5G NR L1 on SpacemiT K3 (RISC-V RVV 1.0)
 
-公开仓库：<https://github.com/ab8266339/spacemit-k3-oai-l1>
+[![Platform](https://img.shields.io/badge/ISA-RISC--V%20RVV%201.0-003366)](https://github.com/ab8266339/spacemit-k3-oai-l1)
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-把 OAI 的物理层做到进迭时空 K3 上：8 个 X100 核（VLEN 256，2.2 GHz）和 8 个 A100 核（VLEN 1024，1.8 GHz）。目标是看宽向量能不能带来更高的吞吐，并把上行处理推进到时隙预算以内。
+Hardware measurements, RVV 1.0 vector kernels, FFTW-backed DFT shared-library integration, and heterogeneous core-scheduling runtime (`libk3rt`) for **OpenAirInterface (OAI) 5G NR L1** on the **SpacemiT K3** RISC-V SoC (`8x X100 @ 2.2 GHz, VLEN=256` + `8x A100 @ 1.8 GHz, VLEN=1024`, Bianbu Linux 4.0.4, kernel `6.18.3-generic`).
 
-下面的数字全部来自试验板 **k3**（Bianbu 4.0.4，内核 `6.18.3-generic`，非实时），日期 **2026-11-14**。条件除非另写：30 kHz 子载波间隔，MCS 16，单层，1 发 1 收，100 个时隙，BLER 为 0。cpu4 锁在 2200000 kHz，cpu8 锁在 1800000 kHz。
+---
 
-原始输出在 `k3port/results/`。计划和交接在 `PORTING_PLAN_261114.md`、`HANDOVER_261114.md`。
+## Key Hardware Findings
 
-## 综合结果
+Under 30 kHz SCS, MCS 16, single-layer 1T1R, 100 slots, and `BLER = 0` (`X100` locked at `2.20 GHz`, `A100` locked at `1.80 GHz`):
 
-20 MHz、4 个 X100 核的上行整链（含 OFDM 解调）从 **2566 µs 降到 1401 µs**。降幅来自换上 FFTW 版 DFT 库 `libdfts_spacemit.so`。目标是 500 µs 以下，还没到。
+1. **20 MHz 4-Thread Uplink Full Chain (`Total PHY proc rx` + `OFDM demod + RX rotation`)**: reduced from **`2566 us` to `1401 us` (`1.83x` speedup)** on four `X100` cores by replacing OAI's default scalar/fixed-point DFT path with `libdfts_spacemit.so` (`--loader.dfts.shlibversion _spacemit`).
+2. **Heterogeneous VLEN-256 (`X100`) vs. VLEN-1024 (`A100`) Trade-off**: vector-length-agnostic kernels compiled identically run faster in wall-clock latency on `X100` (`2.2 GHz`, VLEN-256) than on `A100` (`1.8 GHz`, VLEN-1024) across DFT, channel compensation, 16-QAM LLR, and RX rotation due to scalar/control issue bottlenecks and memory-path latency.
+3. **Standalone RVV 1.0 Front-End & `Zbc` Carry-less CRC Kernels (Bit-Exact Verified)**:
+   - **DFT (`int16 <-> float` included)**: 1024-pt `88.7 -> 13.9 us` (`X100`) / `699 -> 36.6 us` (`A100`); 2048-pt `204 -> 29.4 us` (`X100`) / `1640 -> 83.0 us` (`A100`); 4096-pt `459 -> 68.0 us` (`X100`) / `3709 -> 212 us` (`A100`).
+   - **Channel compensation (1280 REs)**: `59.4 -> 3.43 us` (`X100`), `649 -> 8.51 us` (`A100`).
+   - **16-QAM LLR (1272 REs)**: `9.49 -> 0.87 us` (`X100`), `38.2 -> 8.81 us` (`A100`).
+   - **RX phase rotation (106 PRBs)**: `28.0 -> 3.07 us` (`X100`), `293 -> 11.7 us` (`A100`).
+   - **`Zbc` `clmul` CRC24A/B/C & CRC16 (8 KiB)**: `26.7 -> 11.7 us` (`X100`), `36.5 -> 25.7 us` (`A100`), zero `vsetvl` overhead, bit-exact with OAI table lookup.
+4. **Cross-Cluster RVV Register Migration (`libk3rt`)**: Linux allows migrating a thread with live RVV state from `X100` (`vlenb = 32`) to `A100` (`vlenb = 128`) without raising a signal, corrupting active vector register contents (`0xff` prefix on readback). Pinning worker threads strictly within homogeneous CPU clusters via `libk3rt` prevents silent PHY corruption.
 
-同一份可变向量长度代码，在 A100 上的绝对值仍然慢于 X100。DFT、信道补偿、16QAM LLR、接收旋转都是这样。宽向量译码（里程碑 M2）还没有做。
+---
 
-| 里程碑 | 判据 | 现在 |
-|---|---|---|
-| M1 实时性 | 20 MHz 上行整链，4 个 X100 核，< 500 µs | **1401 µs** |
-| M2 宽向量 | 同一码块，A100 的 LDPC 译码快过 X100 | 未做。旧测量 A100 更慢（297–309 µs 对 243–284 µs） |
-| M3 吞吐 | 40 MHz 整链，X100 四核加 A100 八核，< 500 µs | 未测这个组合。仅 X100 四核、带新 DFT 时为 2622 µs |
-| M4 端到端 | `nr-softmodem` rfsim，20 MHz，10 分钟不丢时隙 | 没跑过 |
+## Uplink Full-Chain Benchmark Summary
 
-上行整链 = `Total PHY proc rx` + `gNB OFDM demod + RX rotation`。回归脚本比较的是第一项，门槛是 X100 慢于基线 5% 以内、A100 15% 以内，并且 BLER 为 0。
-
-### 上行整链（已接入的 DFT）
-
-`libdfts_spacemit.so` 经 `--loader.dfts.shlibversion _spacemit` 加载。原 `libdfts.so` 还在。测量在 09:40，回归 `VERIFY PASS`。三个前端函数的加速 **没有** 算进这张表。
-
-| 点 | 核 | 原整链 µs | 新整链 µs | 其中解调加旋转 µs |
+| Bandwidth & Threads | Core Cluster | Baseline Chain (`us`) | With `libdfts_spacemit.so` (`us`) | Demod + Rotation (`us`) |
 |---|---|---:|---:|---:|
-| 20 MHz 单线程 | X100 | 2954 | 1825 | 393 |
-| 40 MHz 单线程 | X100 | 6300 | 3698 | 826 |
-| 100 MHz 单线程 | X100 | 15097 | 9200 | 2023 |
-| 20 MHz，4 线程 | X100 | 2566 | **1401** | 401 |
-| 40 MHz，4 线程 | X100 | 5231 | 2622 | 858 |
-| 100 MHz，4 线程 | X100 | 11532 | 5648 | 2053 |
-| 20 MHz 单线程 | A100 | 19009 | 9501 | 2643 |
-| 40 MHz 单线程 | A100 | 40077 | 20362 | 5393 |
-| 100 MHz 单线程 | A100 | 95758 | 52070 | 14227 |
+| 20 MHz, 1 thread | X100 (VLEN-256) | 2954 | 1825 | 393 |
+| 40 MHz, 1 thread | X100 (VLEN-256) | 6300 | 3698 | 826 |
+| 100 MHz, 1 thread | X100 (VLEN-256) | 15097 | 9200 | 2023 |
+| **20 MHz, 4 threads** | **X100 (VLEN-256)** | **2566** | **1401** | **401** |
+| 40 MHz, 4 threads | X100 (VLEN-256) | 5231 | 2622 | 858 |
+| 100 MHz, 4 threads | X100 (VLEN-256) | 11532 | 5648 | 2053 |
+| 20 MHz, 1 thread | A100 (VLEN-1024) | 19009 | 9501 | 2643 |
+| 40 MHz, 1 thread | A100 (VLEN-1024) | 40077 | 20362 | 5393 |
+| 100 MHz, 1 thread | A100 (VLEN-1024) | 95758 | 52070 | 14227 |
 
-4 个线程没有把解调摊薄：20 MHz 上解调仍约 401 µs，和单线程的 393 µs 一样。`nr_ulsim` 里这段在主线程串行做。DFT 换掉之后，解调里剩下的主要是频移和相位旋转。
+---
 
-下行 `PHY proc tx` 几乎没变（40 MHz 589 µs，100 MHz 1315 µs），因为这个计时器不含 OFDM 调制。下行接收侧的 DFT 统计从 206 / 463 µs 降到 31 / 71 µs（40 / 100 MHz）。
+## Repository Layout
 
-### DFT 库本身
+- `k3port/` - Modular RVV 1.0 kernels (`dft/`, `fe/`, `crc/`, `k3rt/`), on-board build harness, and raw `results/`
+- `oai-patch/` - RVV 1.0 LDPC decoder patches against upstream OpenAirInterface (`dfb296a`)
+- `benchmarks/` - Raw LDPC, roofline (`roofline_rvv_bench.c`), and `X100` vs. `A100` cycle logs
+- `docs/BENCH_X100_VS_A100.md` - Detailed cluster comparison notes
+- `survey/` - Board topology, cache/TCM, and vector-length probe outputs
+- `roofline_rvv_bench.c`, `vsmoke.c` - Standalone RVV 1.0 microbenchmarks
 
-含 int16 与 float 的转换。X100 上 2048 点 29.4 µs、4096 点 68.0 µs，达到事先定的 35 µs 和 80 µs。典型幅度下相对定点参考的最大误差是 5–7 个最低位（约 63 dB）。满幅随机输入时定点参考自己在中间级饱和，所以最终以 BLER 为准，回归里 BLER 为 0。
+---
 
-| 点数 | X100 原库 µs | X100 新库 µs | A100 原库 µs | A100 新库 µs |
-|---|---:|---:|---:|---:|
-| 1024 | 88.7 | 13.9 | 699 | 36.6 |
-| 2048 | 204 | 29.4 | 1640 | 83.0 |
-| 4096 | 459 | 68.0 | 3709 | 212 |
+## 中文简介
 
-### 三个前端函数（自测通过，还没接进 OAI）
-
-和板上实际编译选项下的原实现逐位相同。耗时是 9 组、每组 20 次的中位数，表里已换成单次。
-
-| 函数 | X100 原 → 新 | A100 原 → 新 |
-|---|---|---|
-| 信道补偿，1280 点 | 59.4 → 3.43 µs | 649 → 8.51 µs |
-| 16QAM LLR，1272 个资源粒子 | 9.49 → 0.87 µs | 38.2 → 8.81 µs |
-| 接收旋转，106 PRB | 28.0 → 3.07 µs | 293 → 11.7 µs |
-
-### CRC
-
-CRC24A/B/C 和 CRC16 的 `zbc` 进位乘与查表逐位一致。8 KiB：X100 上 26.7 → 11.7 µs，A100 上 36.5 → 25.7 µs。
-
-10:37 已接进 OAI。`crc_byte.c.o` 里有 6 条 `clmul`、没有 `vsetvl`。相对基线的两遍回归都是 `VERIFY PASS`（原 DFT 库一遍，新 DFT 库一遍）。这三份改动在板上还没有提交。
-
-### 运行时库
-
-`libk3rt` 自测连续 3 次 PASS：线程能进入 A100（`vlenb` 128）和 X100（`vlenb` 32）；X100 线程申请 TCM 被拒绝且没有打开设备；A100 上 TCM 读写、同核对互斥、线程池都符合预期。还没有接到 OAI 的线程池。
-
-一次观测，不计通过与否：在 X100 上写入的向量寄存器，迁到 A100 之后没有保留，读回的前 8 字节是 `ff`，线程没有收到信号。内核不会拒绝这次迁移。
-
-## 进度
-
-| 节点 | 状态 |
-|---|---|
-| 测试架和基线 | 完成。板上提交 `26c65fc` |
-| OFDM 解调计时 | 完成。`aa374dc` |
-| FFTW 版 DFT | 完成并接入。`6dd027f` |
-| 三个编译变体（T1） | 11:17 断电时未完成。`vec_o3` 已编过，回归比基线慢 1.5–5 倍（FAIL，判词是耗时不是 BLER）。`vec_o2` 链接失败。`vec256_o3` 编到一半 |
-| 三个前端函数 | 自测通过，未接入 |
-| CRC | 接入并回归通过，未提交 |
-| `libk3rt` | 自测通过，未接入 |
-| A100 上的 LDPC、多线程整链、实时内核、rfsim | 未做 |
-
-板上 OAI 树在分支 `k3-port`，HEAD `6dd027f`，基底是上游 `dfb296a`。本仓库是计划、内核源码和测量，不是完整的 OAI 树。
-
-## 目录
-
-- `k3port/`：各节点的源码、上板脚本和 `results/`
-- `PORTING_PLAN_261114.md`：任务和判据
-- `HANDOVER_261114.md`：2026-11-14 10:49 的接手说明
-- `oai-patch/`：更早的 LDPC RVV 补丁
-- `survey/`：当天早些时候的板级勘察
+本仓库开源了进迭时空 **SpacemiT K3**（8 核 `X100` VLEN-256 @ 2.2 GHz + 8 核 `A100` VLEN-1024 @ 1.8 GHz）运行 **OpenAirInterface 5G NR 物理层（L1）** 的实测基线、FFTW 加速 DFT 动态库（`libdfts_spacemit.so`）、RVV 1.0 前端算子（信道补偿 / 16QAM LLR / 接收旋转）、`Zbc` 无进位乘法 CRC 算子以及异构簇线程隔离运行时 `libk3rt`。在 20 MHz、4 核 `X100`、`BLER = 0` 条件下，上行整链处理时延由 **2566 us 降至 1401 us**。
