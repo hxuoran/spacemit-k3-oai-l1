@@ -94,6 +94,8 @@ static inline void nrLDPC_cnProc_group_deg3_rvv(int8_t *cnProcBuf,
     vuint8m4_t m2 = __riscv_vmaxu_vv_u8m4(u0, u1, vl);
     vuint8m4_t n1 = __riscv_vminu_vv_u8m4(m1, u2, vl);
     vuint8m4_t n2 = __riscv_vminu_vv_u8m4(m2, __riscv_vmaxu_vv_u8m4(m1, u2, vl), vl);
+    n1 = __riscv_vminu_vx_u8m4(n1, 127, vl);
+    n2 = __riscv_vminu_vx_u8m4(n2, 127, vl);
     vint8m4_t vmin1 = __riscv_vreinterpret_v_u8m4_i8m4(n1);
     vint8m4_t vmin2 = __riscv_vreinterpret_v_u8m4_i8m4(n2);
 
@@ -135,6 +137,8 @@ static inline void nrLDPC_cnProc_group_deg4_rvv(int8_t *cnProcBuf,
     m2 = n2;
     n1 = __riscv_vminu_vv_u8m4(m1, u3, vl);
     n2 = __riscv_vminu_vv_u8m4(m2, __riscv_vmaxu_vv_u8m4(m1, u3, vl), vl);
+    n1 = __riscv_vminu_vx_u8m4(n1, 127, vl);
+    n2 = __riscv_vminu_vx_u8m4(n2, 127, vl);
     vint8m4_t vmin1 = __riscv_vreinterpret_v_u8m4_i8m4(n1);
     vint8m4_t vmin2 = __riscv_vreinterpret_v_u8m4_i8m4(n2);
     nrLDPC_cn_emit_m4(cnProcBufRes + i, v0, vmin1, vmin2, vsgn, vl);
